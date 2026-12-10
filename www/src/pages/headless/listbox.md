@@ -155,7 +155,7 @@ listbox<String> {
 
 ## Open State
 
-Listbox is an [`OpenClose` component](#closable-content---openclose). There are different `Flow`s and `Handler`
+Listbox is an [`OpenClose` component](/headless/#closable-content---openclose). There are different `Flow`s and `Handler`
 like `opened` in its scope available to control the open state of a list box based on state changes.
 
 The opening state of the list box can be bound to an external `store` via data binding, e.g. to always display the list
@@ -186,7 +186,7 @@ listboxItems {
 
 ## Positioning
 
-`listboxItems` is a [`PopUpPanel`](#floating-content---popuppanel) and therefore provides in its scope some
+`listboxItems` is a [`PopUpPanel`](/headless/#floating-content---popuppanel) and therefore provides in its scope some
 configuration options, e.g. to control the position or distance of the list box from the `listboxButton`
 as a reference element:
 

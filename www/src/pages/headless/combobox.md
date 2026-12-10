@@ -188,7 +188,7 @@ combobox<String> {
 
 ## Open State
 
-Combobox is an [`OpenClose` component](#closable-content---openclose). There are different `Flow`s and `Handler`s
+Combobox is an [`OpenClose` component](/headless/#closable-content---openclose). There are different `Flow`s and `Handler`s
 like `opened` available in its scope to control the open state of the combo box based on state changes.
 
 Most of the time, the open state managed by the component itself should be enough for all use cases, though.
@@ -258,7 +258,7 @@ comboboxItems {
 
 ## Positioning
 
-`comboboxItems` is a [`PopUpPanel`](#floating-content---popuppanel) and therefore provides a set of
+`comboboxItems` is a [`PopUpPanel`](/headless/#floating-content---popuppanel) and therefore provides a set of
 configuration options to control the position or distance of the list box from the `comboboxButton`
 as a reference element:
 
