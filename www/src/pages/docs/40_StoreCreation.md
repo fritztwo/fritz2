@@ -552,7 +552,7 @@ showSection.renderIf({it}) {
 
 ### Extend None Custom (Local) Stores 
 
-Sometimes creating a [custom store](#custom-stores) is a bit overkill, or it's simply more feasible to rely on 
+Sometimes creating a [custom store](#custom-store) is a bit overkill, or it's simply more feasible to rely on 
 [store-mapping](/docs/storemapping/) which implies there is no custom store available.
 
 In those cases - often in some small local code area - it is totally fine to customize a standard store created by 
