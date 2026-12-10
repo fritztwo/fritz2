@@ -1,5 +1,7 @@
 import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsPlugin
 import org.jetbrains.kotlin.gradle.targets.js.nodejs.NodeJsPlugin.Companion.kotlinNodeJsEnvSpec
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnPlugin
+import org.jetbrains.kotlin.gradle.targets.js.yarn.YarnRootExtension
 
 plugins {
     id(libs.plugins.kotlin.multiplatform.get().pluginId) apply false
@@ -16,16 +18,36 @@ allprojects {
         mavenCentral()
     }
 
-    // We use a fixed NodeJS LTS version since there are NPM dependencies that are not yet
-    // compatible with newer node versions. In our case, this is cliui.
+    // We use a fixed NodeJS LTS version, the same major version as in the GitHub workflows.
     // Have a look at https://nodejs.org/en/about/previous-releases for the available node
-    // versions. 
-    // NodeJS v20 is supported until April 2026.
+    // versions.
+    // NodeJS v24 is supported until April 2028.
     plugins.withType<NodeJsPlugin> {
         kotlinNodeJsEnvSpec.apply {
-            version = "20.19.6"
+            version = "24.24.0"
             download = true
         }
+    }
+}
+
+// The Kotlin Gradle plugin generates `kotlin-js-store/yarn.lock` and pins some of the JS
+// tooling (webpack, webpack-dev-server, karma, mocha) itself. These resolutions lift
+// transitive dependencies of this tooling to versions without known vulnerabilities
+// (GitHub Dependabot alerts), as long as the Kotlin version in use does not bring them.
+// After changing them, regenerate the lock file: delete `kotlin-js-store/yarn.lock` and
+// run `./gradlew kotlinUpgradeYarnLock`.
+// Check each entry on every Kotlin upgrade and drop it once KGP brings a fixed version.
+plugins.withType<YarnPlugin> {
+    the<YarnRootExtension>().apply {
+        // pinned by KGP
+        resolution("webpack", "^5.104.1")
+        resolution("webpack-dev-server", "^5.2.6")
+        // mocha
+        resolution("diff", "^8.0.3")
+        resolution("serialize-javascript", "^7.0.5")
+        // webpack-dev-server -> sockjs; uuid 11 is the last major with a CommonJS build
+        resolution("uuid", "^11.1.1")
+        resolution("websocket-driver", "^0.8.2")
     }
 }
 
