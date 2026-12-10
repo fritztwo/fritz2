@@ -972,3 +972,21 @@ fun WithJob.myFunction() {
     flowOf("ABC") handledBy MyStore.update
 }
 ```
+
+For other stores, e.g. an object implementing a `Store` interface by delegation, which is no `RootStore` and
+therefore has no `handledBy` on its own, create the `WithJob`-context explicitly by `WithJob(job)`:
+```kotlin
+object PersonStore : Store<Person> by storeOf(Person(), job = Job()) {
+    init {
+        WithJob(job).run { flowOf(Person("Chris")) handledBy update }
+        //      ^^^
+        //      the job of the store: the connection lives as long as the store
+    }
+}
+```
+As everywhere outside a `RenderContext`, the job must be given explicitly, so choose the one that defines how long the
+connection should live. Within a `RenderContext` use its own context instead: a job of a store or a new `Job()` is not
+cancelled by re-rendering.
+
+Beware that overriding `errorHandler` in such a delegating object does not affect handlers created by `handle`: they
+belong to the delegate and report to its `errorHandler`. If you need your own error handling, derive from `RootStore`.
