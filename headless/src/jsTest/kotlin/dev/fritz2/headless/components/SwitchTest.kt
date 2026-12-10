@@ -6,7 +6,9 @@ import dev.fritz2.core.RenderContext
 import dev.fritz2.core.render
 import dev.fritz2.headless.*
 import dev.fritz2.headless.model.TestModel
-import dev.fritz2.validation.storeOf
+import dev.fritz2.validation.ValidationTrigger
+import dev.fritz2.validation.skipInitialState
+import dev.fritz2.validation.validatingStoreOf
 import kotlinx.coroutines.delay
 import org.w3c.dom.HTMLButtonElement
 import org.w3c.dom.HTMLDivElement
@@ -22,7 +24,7 @@ class SwitchTest {
     fun testSwitch() = runTest {
         val name = "switch"
         val componentId = "$name-${Id.next()}"
-        val componentState = storeOf(TestModel(), validation = TestModel.validation).map(TestModel.switch)
+        val componentState = validatingStoreOf(TestModel(), TestModel.validation, ValidationTrigger.onEachChange(Unit).skipInitialState()).map(TestModel.switch)
 
         render {
             switchWithLabel("classes", componentId, { set(scopeTestKey, scopeTestValue) }, RenderContext::button) {

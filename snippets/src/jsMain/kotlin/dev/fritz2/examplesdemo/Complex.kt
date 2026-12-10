@@ -2,7 +2,7 @@ package dev.fritz2.examplesdemo
 
 import dev.fritz2.core.*
 import dev.fritz2.validation.ValidationMessage
-import dev.fritz2.validation.storeOf
+import dev.fritz2.validation.validatingStoreOf
 import dev.fritz2.validation.validation
 
 fun RenderContext.complex() {
@@ -17,7 +17,7 @@ fun RenderContext.complex() {
             add(Message(it.path,"Not a valid mail address"))
     }
 
-    val store = storeOf("", validation = validation)
+    val store = validatingStoreOf("", validation = validation)
 
     div("p-4 text-sm font-medium text-gray-700") {
         input(id = store.id, baseClass = "block w-full shadow-xs border-gray-300 rounded-md focus:ring-blue-700 focus:border-blue-700") {
