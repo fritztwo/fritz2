@@ -48,11 +48,16 @@ tasks.dokkaHtmlMultiModule.configure {
 }
 
 tasks.register("metadataToWww") {
+    val fritz2Version: String = subprojects.find { it.name == "core" }?.version?.toString() ?: ""
+    val kotlinVersion: String = libs.versions.kotlin.get()
+    val kspVersion: String = libs.versions.ksp.get()
     doLast {
         File(rootDir.resolve("www/src/_data"), "fritz2.json").writeText(
             """
                 {
-                    "version": "${subprojects.find { it.name == "core" }?.version ?: ""}"
+                    "version": "$fritz2Version",
+                    "kotlinVersion": "$kotlinVersion",
+                    "kspVersion": "$kspVersion"
                 }
             """.trimIndent()
         )

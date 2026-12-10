@@ -36,7 +36,7 @@ layout: layouts/page.njk
 {#              </svg>#}
 {#            </div>#}
 {#            <input id="search" name="search"#}
-{#                   class="block w-full pl-10 pr-3 py-2 border border-fg rounded-md leading-5 bg-bg-highlight bg-opacity-25 text-fg-highlight placeholder-fg focus:outline-none focus:bg-focus focus:ring-0 focus:placeholder-fg-highlight focus:text-fg-highlight text-sm"#}
+{#                   class="block w-full pl-10 pr-3 py-2 border border-fg rounded-md leading-5 bg-bg-highlight/25 text-fg-highlight placeholder-fg focus:outline-hidden focus:bg-focus focus:ring-0 focus:placeholder-fg-highlight focus:text-fg-highlight text-sm"#}
 {#                   placeholder="Search projects" type="search">#}
 {#          </div>#}
 {#        </div>#}
@@ -45,7 +45,7 @@ layout: layouts/page.njk
     <div class="-mr-2 flex items-center md:hidden">
       <!-- Mobile menu button -->
       <button type="button" id="mobile-menu-button" onclick="toggleMenu()"
-              class="p-2 inline-flex items-center justify-center bg-gray-800 rounded-md text-gray-400 hover:bg-gray-900 focus:outline-none focus:ring-1 focus-ring-inset focus:ring-gray-400"
+              class="p-2 inline-flex items-center justify-center bg-gray-800 rounded-md text-gray-400 hover:bg-gray-900 focus:outline-hidden focus:ring-1 focus:ring-inset focus:ring-gray-400"
               aria-controls="mobile-menu" aria-expanded="false">
         <span class="sr-only">Open menu</span>
         <span class="mobile-icon block h-6 w-6">
@@ -60,7 +60,7 @@ layout: layouts/page.njk
     <div class="hidden md:block w-24 md:w-48 lg:w-64 ">
       <div class="flex items-center justify-end hover:text-gray-200">
         <!-- Github -->
-        <div class="ml-4 relative flex-shrink-0">
+        <div class="ml-4 relative shrink-0">
           <div>
             <a target="_blank" href="https://github.com/fritztwo/fritz2">
               <svg class="mr-1 h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
@@ -83,7 +83,7 @@ layout: layouts/page.njk
   </div>
 
   <!-- 3 column wrapper -->
-<div class="mt-16 h-[calc(100vh-4rem)] flex-grow w-full mx-auto md:flex">
+<div class="mt-16 h-[calc(100vh-4rem)] grow w-full mx-auto md:flex">
   <!-- Left sidebar & main wrapper -->
     <div class="min-w-fit h-full overscroll-none overflow-y-auto w-64 xl:border-b-0 bg-bg hidden md:block">
         <!-- Start left column area -->

@@ -1,3 +1,5 @@
 {
-  "version": "local"
+    "version": "local",
+    "kotlinVersion": "2.3.0",
+    "kspVersion": "2.3.4"
 }

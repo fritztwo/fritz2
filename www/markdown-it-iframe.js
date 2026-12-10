@@ -1,8 +1,6 @@
 // allow iframes in markdown
 // for more info see https://github.com/rjriel/markdown-it-iframe
-"use strict"
-
-module.exports = function iframe_plugin(md, options) {
+export default function iframe_plugin(md, options) {
     let attrs = [];
     options = options || {}
 

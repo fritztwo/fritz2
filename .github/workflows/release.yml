@@ -31,9 +31,9 @@ jobs:
           ORG_GRADLE_PROJECT_mavenCentralPassword: ${{ secrets.OSSRH_PASSWORD }}
 
       - name: Set up Nodejs
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Generating API docs
         run: ./gradlew dokkaGenerateHtml
@@ -43,7 +43,7 @@ jobs:
 
       - name: Build Webpage
         working-directory: ./www
-        run: export NODE_OPTIONS=--openssl-legacy-provider && npm install && npm run build
+        run: npm ci && npm run build
 
       - name: Copy api docs to webpage
         run: mkdir -p ./www/_site/api && cp -r ./build/dokka/html/* ./www/_site/api
