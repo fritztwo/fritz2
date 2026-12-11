@@ -58,8 +58,9 @@ After the `Session` was closed by either client or server, no further messages c
 throws a `SendException`.
 
 
-You can synchronize the content of a `Store` with a server via websockets. You can use a function like 
-`syncWith(socket: Socket, resource: Resource<T, I>)` in the following example:
+You can synchronize the content of a `Store` with a server via websockets. The following example defines an
+extension function `Store<Person>.syncWith(socket: Socket)`, which sends each change of the `Store`'s data to the
+server and updates the `Store` with each message received from the server:
 
 ```kotlin
 @Lenses
@@ -86,12 +87,12 @@ val socket = websocket("ws://...")
 
 val entityStore = object : RootStore<Person>(Person(), job = Job()) {
     init {
-        syncWith(socket, PersonResource)
+        syncWith(socket)
     }
     // your handlers...
 }
 ```
 
 When the model in the `Store` changes, it will be sent to the server via Websockets, and vice versa of course.
-For a full working example have a look at our [Ktor Chat](https://github.com/jamowei/fritz2-ktor-chat) 
+For a full working example have a look at the (archived) [Ktor Chat](https://github.com/jamowei/fritz2-ktor-chat) 
 project.

@@ -5,7 +5,7 @@
         Getting Started
     </div>
     <div class="p-4">
-        <p class="pb-4 prose max-w-prose">
+        <p class="pb-4 prose max-w-[100ch]">
             Let's start with creating our first elements, or <em>tags</em> as we call them, using the DSL.
             First we need to call the <code>render</code> function in order to create a <code>RenderContext</code>
             for our tags. Every tag is just a function representing an HTML-element, <code>&lt;div&gt;</code> in this case.
@@ -41,7 +41,7 @@ fun main() {
         Structuring your UI
     </div>
     <div class="p-4">
-        <p class="pb-4 prose max-w-prose">
+        <p class="pb-4 prose max-w-[100ch]">
             To divide your code into reusable fragments, simply write functions with a <code>RenderContext</code> receiver
             - they can be called from inside any render-context.
             In this example we create a <code>greet</code> function and call it multiple times with different <code>name</code>s.
@@ -80,7 +80,7 @@ render {
         Getting Reactive
     </div>
     <div class="p-4">
-        <p class="pb-4 prose max-w-prose">
+        <p class="pb-4 prose max-w-[100ch]">
             Let's get a little more reactive by using a <code>Store</code> to store our data.
             Stores are needed for two-way data binding in fritz2.
             Access the store's data as a <code>Flow</code> by calling <code>store.data</code>,
@@ -123,12 +123,12 @@ render {
         Validation
     </div>
     <div class="p-4">
-        <p class="pb-4 prose max-w-prose">
+        <p class="pb-4 prose max-w-[100ch]">
             As you have seen, fritz2 considers data-handling a first class citizen of any reactive web-app.
             Think of the UI as a rule driven, derived representation of the application data.
             That's why our framework also natively supports validation as part of the data-handling.
         </p>
-        <p class="pb-4 prose max-w-prose">
+        <p class="pb-4 prose max-w-[100ch]">
             In order to evaluate data correctness, create a container for the messages by implementing
             <code>ValidationMessage</code>. You also have to provide a <code>Validation</code> instance by using the factory
             function <code>validation</code>. The latter contains all the domain rules to check the validity state. 

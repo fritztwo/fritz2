@@ -26,9 +26,9 @@ jobs:
         uses: gradle/gradle-build-action@v2
 
       - name: Set up Nodejs
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
@@ -51,9 +51,9 @@ jobs:
           path: test-server/build/server.log
 
       - name: Install Node
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
 
       - name: Find
         run: find .
@@ -80,7 +80,7 @@ jobs:
 
       - name: Build with 11ty
         working-directory: ./www
-        run: export NODE_OPTIONS=--openssl-legacy-provider && npm install && npm run build
+        run: npm ci && npm run build
 
   update_api:
     runs-on: ubuntu-latest

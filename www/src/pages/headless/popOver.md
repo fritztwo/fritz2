@@ -59,7 +59,7 @@ Do not forget to include a `portalRoot()`-call at the end of your initial `Rende
 
 ## Open State
 
-PopOver is an [`OpenClose` component](#closable-content---openclose). There are different `Flow`s and `Handler`
+PopOver is an [`OpenClose` component](/headless/#closable-content---openclose). There are different `Flow`s and `Handler`
 like `opened` in its scope available to control the open state of a popover panel on state changes.
 
 The opening state of the PopOver can be bound to an external `store` via data binding, e.g. to always display the
@@ -94,7 +94,7 @@ popOverPanel {
 
 ## Positioning
 
-`popOverPanel` is a [`PopUpPanel`](#floating-content---popuppanel) and therefore provides in its scope some
+`popOverPanel` is a [`PopUpPanel`](/headless/#floating-content---popuppanel) and therefore provides in its scope some
 configuration options, e.g. to control the position or distance of the list box from the `popOverButton`
 as a reference element:
 

@@ -334,7 +334,7 @@ As a direct consequence of the last fact, we recommend keeping the reactive UI-f
 since re-rendering a subtree is work for the browser. 
 
 fritz2 supports you in doing so, for example by
-- [precisely rendering complex / hierarchical data structure](#minimize-dom-structure-changes-within-reactive-updates-aka-precise-rendering) 
+- [precisely rendering complex / hierarchical data structure](#minimize-dom-structure-changes-within-reactive-updates%3A-precise-rendering) 
 - [efficiently rendering lists](#reactive-rendering-of-lists-of-value-objects)
 - 
 As rule of thumb, the smaller the changing parts are, the faster the result will be.
@@ -870,7 +870,7 @@ So we only need to react to changes of one portion of the `Person` model: the `a
 :::info
 The following example uses some concepts that have not yet been explained.
 
-The function of [handlers]((/docs/createstores/#custom-handler-in-depth)) and custom
+The function of [handlers](/docs/createstores/#custom-handler-in-depth) and custom
 [data-flows](/docs/createstores/#custom-data-flow-property) are explained in the upcoming chapter
 [Store Creation](/docs/createstores). We do need to tease these functions here in order to show a working example.
 Please accept their function without a deeper understanding of those techniques for now. It's sufficient to

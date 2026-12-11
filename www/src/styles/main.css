@@ -1,8 +1,50 @@
-@import "prism-dracula.css";
+@import "tailwindcss" source(none);
+@import "./prism-dracula.css";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@plugin "@tailwindcss/typography";
+
+/* only scan our own templates and content, not the vendored assets */
+@source "../_includes";
+@source "../blog";
+@source "../pages";
+@source "../index.njk";
+
+@theme {
+    --font-nunito: Nunito, sans-serif;
+    --font-sans: Inter, sans-serif;
+
+    --color-bg: var(--color-gray-900);
+    --color-bg-highlight: var(--color-gray-800);
+    --color-bg-focus: var(--color-gray-400);
+    --color-bg-end: #87AEBA; /* primary[500] */
+    --color-bg-start: #50738B; /* primary[700] */
+
+    --color-fg: #50738B; /* primary[700] */
+    --color-fg-highlight: #D5E7E6; /* primary[200] */
+    --color-fg-focus: #BBD6D8; /* primary[300] */
+
+    --color-relaxed: var(--color-gray-400);
+    --color-relaxed-highlight: var(--color-gray-50);
+}
+
+/*
+ * Tailwind 4 uses `currentColor` as default border color, Tailwind 3 used gray-200.
+ * Keep the old default, so borders without explicit color look as before.
+ */
+@layer base {
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+}
 
 a {
     outline: 0;
@@ -11,15 +53,15 @@ a {
 @layer components {
 
     .landing pre[class*="language-"] {
-        @apply !m-0
+        @apply m-0!;
     }
 
     .landing code:not([class]) {
-        @apply bg-gray-200 rounded px-1.5 py-1
+        @apply bg-gray-200 rounded-sm px-1.5 py-1;
     }
 
     .content code:not([class]) {
-        @apply bg-bg-highlight rounded px-1.5 py-1
+        @apply bg-bg-highlight rounded-sm px-1.5 py-1;
     }
 
     code:not([class])::before, code:not([class])::after {
@@ -27,45 +69,45 @@ a {
     }
 
     .content table {
-        @apply w-full
+        @apply w-full;
     }
 
     .content th {
-        @apply font-semibold text-sm text-fg-highlight text-left leading-7 py-2
+        @apply font-semibold text-sm text-fg-highlight text-left leading-7 py-2;
     }
 
     .content tr {
-        @apply border-b border-fg leading-7
+        @apply border-b border-fg leading-7;
     }
 
     .content td {
-        @apply text-sm text-relaxed leading-7 py-2 pr-2
+        @apply text-sm text-relaxed leading-7 py-2 pr-2;
     }
 
     .content kbd {
-        @apply py-1 px-2 bg-gray-500 text-sm text-gray-50 rounded
+        @apply py-1 px-2 bg-gray-500 text-sm text-gray-50 rounded-sm;
     }
 
     .content .info {
-        @apply border-green-500 border-l-8 rounded-sm my-4 py-2 px-4 bg-gray-800
+        @apply border-green-500 border-l-8 rounded-xs my-4 py-2 px-4 bg-gray-800;
     }
 
     .content .warning {
-        @apply border-yellow-500 border-l-8 rounded-sm my-4 py-2 px-4 bg-gray-800
+        @apply border-yellow-500 border-l-8 rounded-xs my-4 py-2 px-4 bg-gray-800;
     }
 
     nav.toc a {
-        @apply block py-2 rounded-md text-sm text-relaxed hover:text-relaxed-highlight
+        @apply block py-2 rounded-md text-sm text-relaxed hover:text-relaxed-highlight;
     }
 
     /* indent second level */
     nav.toc li ul {
-        @apply ml-4
+        @apply ml-4;
     }
 
     /* indent third level */
     nav.toc li ul li ul {
-        @apply ml-4
+        @apply ml-4;
     }
 
 }
