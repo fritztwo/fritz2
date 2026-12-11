@@ -107,6 +107,22 @@ layout: layouts/page.njk
                     <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
                         <div class="flex items-center mx-auto max-w-md sm:max-w-2xl px-6 lg:px-0">
                             <div class="font-nunito lg:py-24">
+                                {% set latestPost = collections.posts | last %}
+                                {% if latestPost.data.teaser %}
+                                <!-- Teaser for the latest blog article, only for posts with `teaser: true` -->
+                                <a href="{{ latestPost.url | url }}"
+                                   class="group inline-flex items-center gap-3 rounded-full bg-gray-800 p-1 pr-4 ring-1 ring-gray-700 hover:bg-gray-700 focus:outline-hidden focus:ring-2 focus:ring-fg-highlight">
+                                    <span class="rounded-full bg-gradient-to-r from-bg-start to-bg-end px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-white">
+                                        New
+                                    </span>
+                                    <span class="text-sm text-gray-300 group-hover:text-white">
+                                        {{ latestPost.data.title }}
+                                    </span>
+                                    <span class="h-5 w-5 shrink-0 text-gray-400 group-hover:text-white">
+                                        {% heroicon "solid", "chevron-right" %}
+                                    </span>
+                                </a>
+                                {% endif %}
                                 <h1 class="mt-4 text-4xl tracking-tight font-extrabold text-white sm:mt-5 sm:text-6xl lg:mt-6 xl:text-6xl">
                                     <span class="hidden lg:block">fritz2</span>
                                     <span class="pb-3 block bg-clip-text text-3xl text-transparent bg-gradient-to-r from-bg-start to-bg-end sm:pb-5">
@@ -496,8 +512,8 @@ layout: layouts/page.njk
             <div class="relative bg-gray-900 mt-16 sm:mt-24 lg:mt-32">
                 <div class="relative h-56 sm:h-72 md:absolute md:left-0 md:h-full md:w-1/2">
                     <img class="w-full h-full object-cover"
-                         src="/img/yesterday-today-tomorrow.png"
-                         alt="paradigm shift for components">
+                         src="/img/{{ latestPost.data.image }}"
+                         alt="title image of the latest blog article">
                 </div>
                 <div class="relative mx-auto max-w-md px-4 py-12 sm:max-w-7xl sm:px-6 sm:py-20 md:py-28 lg:px-8 lg:py-32">
                      <div class="md:ml-auto md:w-1/2 md:pl-10">
@@ -505,15 +521,14 @@ layout: layouts/page.njk
                             Latest Blog Article
                         </h2>
                         <p class="mt-2 text-white text-3xl font-extrabold tracking-tight sm:text-4xl">
-                            fritz2's development has moved from a single project into a dedicated organization.
+                            {{ latestPost.data.title }}
                         </p>
                         <p class="mt-3 text-lg text-gray-300">
-                            We want to explain and inform the community about the reasons and chances about this change.
-                             TL;TR: The development continues and there should be no impact for you as user!"
+                            {{ latestPost.data.description }}
                         </p>
                         <div class="mt-8">
                             <div class="inline-flex rounded-md shadow-sm">
-                                <a href="/blog/posts/yesterday-today-tomorrow/"
+                                <a href="{{ latestPost.url | url }}"
                                    class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-gray-900 bg-white hover:bg-gray-50">
                                     Read the full article
                                     <span class="-mr-1 ml-3 h-5 w-5 text-gray-400">
