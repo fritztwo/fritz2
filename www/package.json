@@ -22,13 +22,13 @@
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
-    "eleventy-plugin-heroicons": "^1.1.0",
-    "markdown-it": "^14.3.3",
-    "markdown-it-anchor": "^9.2.1",
+    "eleventy-plugin-heroicons": "^2.1.5",
+    "markdown-it": "^15.0.3",
+    "markdown-it-anchor": "^10.1.0",
     "markdown-it-container": "^4.0.0",
     "markdown-it-imsize": "^2.0.1",
     "markdown-it-kbd": "^3.0.2",
-    "npm-run-all2": "^8.0.4",
+    "npm-run-all2": "^9.1.0",
     "tailwindcss": "^4.3.5"
   },
   "overrides": {
