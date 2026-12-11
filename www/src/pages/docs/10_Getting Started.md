@@ -22,10 +22,12 @@ To use fritz2, set up a Kotlin multiplatform-project using one of these options:
 ## Setup Gradle Build
 
 ```kotlin
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
+
 plugins {
-    kotlin("multiplatform") version "2.2.20"
+    kotlin("multiplatform") version "{{ fritz2.kotlinVersion }}"
     // KSP support needed for Lens generation
-    id("com.google.devtools.ksp") version "2.2.20-2.0.4"
+    id("com.google.devtools.ksp") version "{{ fritz2.kspVersion }}"
 }
 
 repositories {
@@ -64,7 +66,7 @@ kotlin {
 
 // KSP support for Lens generation
 dependencies {
-    kspCommonMainMetadata(project("dev.fritz2:lenses-annotation-processor:$fritz2Version"))
+    kspCommonMainMetadata("dev.fritz2:lenses-annotation-processor:$fritz2Version")
 }
 
 project.tasks.withType(KotlinCompilationTask::class.java).configureEach {
