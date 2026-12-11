@@ -1,0 +1,524 @@
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" charset="UTF-8">
+    <title>ValidatingStore</title>
+<link href="../../../images/logo-icon.svg" rel="icon" type="image/svg"><script>var pathToRoot = "../../../";</script>
+    <script>document.documentElement.classList.replace("no-js", "js");</script>
+    <script>const storage = localStorage.getItem("dokka-dark-mode")
+      if (storage == null) {
+        const osDarkSchemePreferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (osDarkSchemePreferred === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      } else {
+        const savedDarkMode = JSON.parse(storage)
+        if (savedDarkMode === true) {
+          document.getElementsByTagName("html")[0].classList.add("theme-dark")
+        }
+      }
+    </script>
+<script type="text/javascript" src="https://unpkg.com/kotlin-playground@1/dist/playground.min.js" async></script>
+<script type="text/javascript" src="../../../scripts/sourceset_dependencies.js" async></script>
+<link href="../../../styles/style.css" rel="Stylesheet">
+<link href="../../../styles/main.css" rel="Stylesheet">
+<link href="../../../styles/prism.css" rel="Stylesheet">
+<link href="../../../styles/logo-styles.css" rel="Stylesheet">
+<link href="../../../ui-kit/ui-kit.min.css" rel="Stylesheet">
+<script type="text/javascript" src="../../../scripts/safe-local-storage_blocking.js"></script>
+<script type="text/javascript" src="../../../scripts/navigation-loader.js" async></script>
+<script type="text/javascript" src="../../../scripts/platform-content-handler.js" async></script>
+<script type="text/javascript" src="../../../scripts/main.js" defer></script>
+<script type="text/javascript" src="../../../scripts/prism.js" async></script>
+<script type="text/javascript" src="../../../ui-kit/ui-kit.min.js" defer></script></head>
+<body>
+<div class="root">
+    <header class="navigation theme-dark" id="navigation-wrapper" role="banner">
+<a class="library-name--link" href="../../../index.html" tabindex="1">
+                    fritz2
+            </a>        <button class="navigation-controls--btn navigation-controls--btn_toc ui-kit_mobile-only" id="toc-toggle" type="button">Toggle table of contents
+        </button>
+        <div class="navigation-controls--break ui-kit_mobile-only"></div>
+        <div class="library-version" id="library-version">
+        </div>
+        <div class="navigation-controls">
+        <ul class="filter-section filter-section_loading" id="filter-section" aria-label="Target filter">
+                <button class="platform-tag platform-selector js-like" data-active="" aria-pressed="true" data-filter=":core/jsMain">js</button>
+            <div class="dropdown filter-section--dropdown" data-role="dropdown" id="filter-section-dropdown">
+                <button class="button button_dropdown filter-section--dropdown-toggle" role="combobox" data-role="dropdown-toggle" aria-controls="platform-tags-listbox" aria-haspopup="listbox" aria-expanded="false" aria-label="Toggle source sets"></button>
+                <ul role="listbox" id="platform-tags-listbox" class="dropdown--list" data-role="dropdown-listbox" aria-label="Target filter">
+                    <div class="dropdown--header"><span>Target filter</span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close target filter">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                        <li role="option" class="dropdown--option platform-selector-option js-like" tabindex="0">
+                            <label class="checkbox">
+                                <input type="checkbox" class="checkbox--input" id=":core/jsMain" data-filter=":core/jsMain">
+                                <span class="checkbox--icon"></span>
+                                js
+                            </label>
+                        </li>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </ul>
+            <button class="navigation-controls--btn navigation-controls--btn_theme" id="theme-toggle-button" type="button">Switch theme
+            </button>
+            <div class="navigation-controls--btn navigation-controls--btn_search" id="searchBar" role="button">Search in
+                API
+            </div>
+        </div>
+    </header>
+    <div id="container">
+        <nav id="leftColumn" class="sidebar" data-item-type="SECTION" data-item-config="{&quot;defaultSize&quot;: 280, &quot;minSize&quot;: 200, &quot;maxSize&quot;: 400}">
+            <a class="toc--skip-link" href="#main">Skip to content</a>
+            <div class="dropdown theme-dark_mobile" data-role="dropdown" id="toc-dropdown">
+                <ul role="listbox" id="toc-listbox" class="dropdown--list dropdown--list_toc-list" data-role="dropdown-listbox" aria-label="Table of contents">
+                    <div class="dropdown--header">
+                            <span>
+                                    fritz2
+                            </span>
+                        <button class="button" data-role="dropdown-toggle" aria-label="Close table of contents">
+                            <i class="ui-kit-icon ui-kit-icon_cross"></i>
+                        </button>
+                    </div>
+                    <div class="sidebar--inner" id="sideMenu"></div>
+                </ul>
+                <div class="dropdown--overlay"></div>
+            </div>
+        </nav>
+        <div id="resizer" class="resizer" data-item-type="BAR"></div>
+        <div id="main" data-item-type="SECTION" role="main">
+<div class="main-content" data-page-type="classlike" id="content" pageids="core::dev.fritz2.validation/ValidatingStore///PointingToDeclaration//-828866420">
+  <div class="breadcrumbs"><a href="../../index.html">core</a><span class="delimiter">/</span><a href="../index.html">dev.fritz2.validation</a><span class="delimiter">/</span><span class="current">ValidatingStore</span></div>
+  <div class="cover ">
+    <h1 class="cover"><span>Validating</span><wbr><span><span>Store</span></span></h1>
+    <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+      <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">interface </span><a href="index.html">ValidatingStore</a><span class="token operator">&lt;</span><a href="index.html">D</a><span class="token punctuation">, </span><a href="index.html">T</a><span class="token punctuation">, </span><a href="index.html">M</a><span class="token operator">&gt;</span> : <a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><a href="index.html">D</a><span class="token operator">&gt; </span></div><p class="paragraph">A <a href="index.html">ValidatingStore</a> is a <a href="../../dev.fritz2.core/-store/index.html">Store</a> that validates its current state and keeps the result as observable state.</p><p class="paragraph">It offers exactly two things on top of a <a href="../../dev.fritz2.core/-store/index.html">Store</a>:</p><ul><li><p class="paragraph"><a href="messages.html">messages</a>: the result of the latest validation as <span data-unresolved-link="kotlinx.coroutines.flow/StateFlow///PointingToDeclaration/">StateFlow</span>. Late subscribers receive the current list immediately, and <span data-unresolved-link="kotlinx.coroutines.flow/StateFlow/value/#/PointingToDeclaration/">StateFlow.value</span> offers a synchronous view, e.g. to decide inside a DOM event handler.</p></li><li><p class="paragraph"><a href="validate.html">validate</a>: an <a href="../../dev.fritz2.core/-emitting-handler/index.html">EmittingHandler</a> that validates the <i>current</i> state with the given metadata inside the update queue of the store, publishes the result to <a href="messages.html">messages</a> and emits it as event.</p></li></ul><p class="paragraph">Contract for every implementation: <a href="messages.html">messages</a> and <a href="validate.html">validate</a> are based on the <strong>same</strong> <a href="../../../core/dev.fritz2.validation/-validation/index.html">Validation</a>, and <a href="messages.html">messages</a> always holds the result of the latest validation, automatic or explicit. <a href="validate.html">validate</a> emits only the results of <i>explicit</i> runs, so <code class="lang-kotlin">validate.filter { it.valid } handledBy save</code> reacts to requests only and not to every valid change of the state.</p><p class="paragraph">Use one of the <a href="../validating-store-of.html">validatingStoreOf</a> factories to create an instance. By default, the created store validates its initial state and every following change of its state (and of its metadata, if a <span data-unresolved-link="kotlinx.coroutines.flow/Flow///PointingToDeclaration/">Flow</span> is provided). Use a <a href="../-validation-trigger/index.html">ValidationTrigger</a> to customize this, e.g. <a href="../skip-initial-state.html">skipInitialState</a> to restore the behaviour of the former class-based store:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">val person: ValidatingStore&lt;Person, Unit, Message&gt; = validatingStoreOf(Person(), Person.validate)<br><br>render {<br>    person.messages.renderEach { message -&gt; p { +message.text } }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">If you need to extend the created store with custom handlers, use Kotlin's delegation. As <code class="lang-kotlin">handledBy</code> is not part of the <a href="../../dev.fritz2.core/-store/index.html">Store</a> interface, create a <a href="../../dev.fritz2.core/-with-job/index.html">WithJob</a>-context for the job of the store explicitly:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">object PersonStore : ValidatingStore&lt;Person, Unit, Message&gt; by validatingStoreOf(<br>    Person(), Person.validate, Job()<br>) {<br>    val save: Handler&lt;Unit&gt; = handle { person -&gt; PersonListStore.add(person); Person() }<br><br>    init {<br>        // save only, if an explicit validation succeeds<br>        WithJob(job).run { validate.filter { messages -&gt; messages.valid }.map { } handledBy save }<br>    }<br>}<br><br>render {<br>    button { clicks handledBy PersonStore.validate }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div><p class="paragraph">If you need full control (e.g. overriding <a href="../../dev.fritz2.core/-store/error-handler.html">RootStore.errorHandler</a>), implement the interface yourself:</p><div class="sample-container"><pre><code class="block lang-kotlin" theme="idea">class MyValidatingStore&lt;D, T, M&gt;(<br>    initialData: D,<br>    validation: Validation&lt;D, T, M&gt;,<br>    metadata: Flow&lt;T&gt;,<br>    job: Job,<br>    id: String = Id.next(),<br>) : RootStore&lt;D&gt;(initialData, job, id), ValidatingStore&lt;D, T, M&gt; {<br>    private val latest: MutableStateFlow&lt;List&lt;M&gt;&gt; = MutableStateFlow(emptyList())<br><br>    override val messages: StateFlow&lt;List&lt;M&gt;&gt; = latest.asStateFlow()<br><br>    override val validate: EmittingHandler&lt;T, List&lt;M&gt;&gt; = handleOnlyEmit { state, meta -&gt;<br>        validation(state, meta).also { result -&gt; latest.value = result; emit(result) }<br>    }<br><br>    // automatic validations update `messages` only and must not emit on `validate`<br>    private val validateAutomatically: Handler&lt;T&gt; = handle { state, meta -&gt;<br>        latest.value = validation(state, meta)<br>        state<br>    }<br><br>    init {<br>        combine(data, metadata) { _, meta -&gt; meta } handledBy validateAutomatically<br>    }<br>}</code></pre><span class="copy-tooltip"><div class="copy-popup-wrapper popup-to-left"><span class="copy-popup-icon"></span><span>Content copied to clipboard</span></div><span class="copy-icon"></span></span></div></div>    </div>
+  </div>
+  <div class="tabbedcontent">
+    <div class="tabs-section" tabs-section="tabs-section"><button class="section-tab" data-active="" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION">Members</button><button class="section-tab" data-togglable="CONSTRUCTOR,TYPE,PROPERTY,FUNCTION,EXTENSION_PROPERTY,EXTENSION_FUNCTION">Members &amp; Extensions</button></div>
+    <div class="tabs-section-body">
+      <div data-togglable="PROPERTY">
+        <h2 class="tableheader">Properties</h2>
+        <div class="table"><a data-name="1014333340%2FProperties%2F-828866420" anchor-label="current" id="1014333340%2FProperties%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/-store/current.html"><span><span>current</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1014333340%2FProperties%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="../../dev.fritz2.core/-store/current.html">current</a><span class="token operator">: </span><a href="index.html">D</a></div><div class="brief "><p class="paragraph">represents the current value of the <a href="../../dev.fritz2.core/-store/index.html">Store</a></p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1526407963%2FProperties%2F-828866420" anchor-label="data" id="1526407963%2FProperties%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/-store/data.html"><span><span>data</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1526407963%2FProperties%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="../../dev.fritz2.core/-store/data.html">data</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/Flow///PointingToDeclaration/">Flow</span><span class="token operator">&lt;</span><a href="index.html">D</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">the <span data-unresolved-link="kotlinx.coroutines.flow/Flow///PointingToDeclaration/">Flow</span> representing the current value of the <a href="../../dev.fritz2.core/-store/index.html">Store</a>. Use this to bind it to ui-elements or derive calculated values by using <a href="../../dev.fritz2.core/-store/map.html">map</a> for example.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1013536566%2FProperties%2F-828866420" anchor-label="id" id="-1013536566%2FProperties%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/-store/id.html"><span><span>id</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1013536566%2FProperties%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="../../dev.fritz2.core/-store/id.html">id</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph"><a href="../../dev.fritz2.core/-store/id.html">id</a> of this <a href="../../dev.fritz2.core/-store/index.html">Store</a>. ids of depending <a href="../../dev.fritz2.core/-store/index.html">Store</a>s are concatenated and separated by a dot.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1417138648%2FProperties%2F-828866420" anchor-label="job" id="1417138648%2FProperties%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/-store/job.html"><span><span>job</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1417138648%2FProperties%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="../../dev.fritz2.core/-store/job.html">job</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines/Job///PointingToDeclaration/">Job</span></div><div class="brief "><p class="paragraph"><span data-unresolved-link="kotlinx.coroutines/Job///PointingToDeclaration/">Job</span> for launching coroutines in.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-282024384%2FProperties%2F-828866420" anchor-label="messages" id="-282024384%2FProperties%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="messages.html"><span><span>messages</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-282024384%2FProperties%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="messages.html">messages</a><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/StateFlow///PointingToDeclaration/">StateFlow</span><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="index.html">M</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Result of the latest validation of the current state, automatic or explicit.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1470832384%2FProperties%2F-828866420" anchor-label="path" id="1470832384%2FProperties%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/-store/path.html"><span><span>path</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1470832384%2FProperties%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="../../dev.fritz2.core/-store/path.html">path</a><span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-string/index.html">String</a></div><div class="brief "><p class="paragraph">Path of this <a href="../../dev.fritz2.core/-store/index.html">Store</a> derived from the underlying model. Paths of depending <a href="../../dev.fritz2.core/-store/index.html">Store</a>s are concatenated and separated by a dot.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="740767964%2FProperties%2F-828866420" anchor-label="update" id="740767964%2FProperties%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/-store/update.html"><span><span>update</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="740767964%2FProperties%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="../../dev.fritz2.core/-store/update.html">update</a><span class="token operator">: </span><a href="../../dev.fritz2.core/-handler/index.html">Handler</a><span class="token operator">&lt;</span><a href="index.html">D</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">a simple <a href="../../dev.fritz2.core/-simple-handler/index.html">SimpleHandler</a> that just takes the given action-value as the new value for the <a href="../../dev.fritz2.core/-store/index.html">Store</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1160772170%2FProperties%2F-828866420" anchor-label="validate" id="-1160772170%2FProperties%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="validate.html"><span><span>validate</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1160772170%2FProperties%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">val </span><a href="validate.html">validate</a><span class="token operator">: </span><a href="../../dev.fritz2.core/-emitting-handler/index.html">EmittingHandler</a><span class="token operator">&lt;</span><a href="index.html">T</a><span class="token punctuation">, </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="index.html">M</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Validates the current state with the given metadata, updates <a href="messages.html">messages</a> and emits the result.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-togglable="FUNCTION">
+        <h2 class="tableheader">Functions</h2>
+        <div class="table"><a data-name="2063177212%2FFunctions%2F-828866420" anchor-label="enqueue" id="2063177212%2FFunctions%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/-store/enqueue.html"><span><span>enqueue</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2063177212%2FFunctions%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">abstract </span><span class="token keyword">suspend </span><span class="token keyword">fun </span><a href="../../dev.fritz2.core/-store/enqueue.html"><span class="token function">enqueue</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">update<span class="token operator">: </span><a href="../../dev.fritz2.core/-update/index.html">Update</a><span class="token operator">&lt;</span><a href="index.html">D</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">abstract method defining, how this <a href="../../dev.fritz2.core/-store/index.html">Store</a> handles an <a href="../../dev.fritz2.core/-update/index.html">Update</a></p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="2042326992%2FFunctions%2F-828866420" anchor-label="errorHandler" id="2042326992%2FFunctions%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/-store/error-handler.html"><span>error</span><wbr><span><span>Handler</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="2042326992%2FFunctions%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../../dev.fritz2.core/-store/error-handler.html"><span class="token function">errorHandler</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">cause<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-throwable/index.html">Throwable</a></span></span><span class="token punctuation">)</span></div><div class="brief "><p class="paragraph">Default error handler printing the error to console.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1238892379%2FFunctions%2F-828866420" anchor-label="handle" id="-1238892379%2FFunctions%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/-store/handle.html"><span><span>handle</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1238892379%2FFunctions%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><a href="../../dev.fritz2.core/-store/handle.html"><span class="token function">handle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">execute<span class="token operator">: </span><span class="token keyword">suspend </span><span class="token punctuation">(</span><a href="index.html">D</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="index.html">D</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../dev.fritz2.core/-simple-handler/index.html">SimpleHandler</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Factory method to create a <a href="../../dev.fritz2.core/-simple-handler/index.html">SimpleHandler</a> that does not take an Action</p></div><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/-store/handle.html">A</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/handle.html"><span class="token function">handle</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">execute<span class="token operator">: </span><span class="token keyword">suspend </span><span class="token punctuation">(</span><a href="index.html">D</a><span class="token punctuation">, </span><a href="../../../core/dev.fritz2.validation/-validating-store/handle.html">A</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="index.html">D</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../dev.fritz2.core/-simple-handler/index.html">SimpleHandler</a><span class="token operator">&lt;</span><a href="../../../core/dev.fritz2.validation/-validating-store/handle.html">A</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Factory method to create a <a href="../../dev.fritz2.core/-simple-handler/index.html">SimpleHandler</a> mapping the actual value of the <a href="../../dev.fritz2.core/-store/index.html">Store</a> and a given Action to a new value.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1741921193%2FFunctions%2F-828866420" anchor-label="handleAndEmit" id="-1741921193%2FFunctions%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/-store/handle-and-emit.html"><span>handle</span><wbr><span>And</span><wbr><span><span>Emit</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1741921193%2FFunctions%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/-store/handle-and-emit.html">E</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/handle-and-emit.html"><span class="token function">handleAndEmit</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">execute<span class="token operator">: </span><span class="token keyword">suspend </span><span data-unresolved-link="kotlinx.coroutines.flow/FlowCollector///PointingToDeclaration/">FlowCollector</span><span class="token operator">&lt;</span><a href="../../../core/dev.fritz2.validation/-validating-store/handle-and-emit.html">E</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><span class="token punctuation">(</span><a href="index.html">D</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="index.html">D</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../dev.fritz2.core/-emitting-handler/index.html">EmittingHandler</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token punctuation">, </span><a href="../../../core/dev.fritz2.validation/-validating-store/handle-and-emit.html">E</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">factory method to create an <a href="../../dev.fritz2.core/-emitting-handler/index.html">EmittingHandler</a> that does not take an action in it's <a href="../../dev.fritz2.core/-store/handle-and-emit.html">execute</a>-lambda.</p></div><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/-store/handle-and-emit.html">A</a><span class="token punctuation">, </span><a href="../../dev.fritz2.core/-store/handle-and-emit.html">E</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/handle-and-emit.html"><span class="token function">handleAndEmit</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">execute<span class="token operator">: </span><span class="token keyword">suspend </span><span data-unresolved-link="kotlinx.coroutines.flow/FlowCollector///PointingToDeclaration/">FlowCollector</span><span class="token operator">&lt;</span><a href="../../../core/dev.fritz2.validation/-validating-store/handle-and-emit.html">E</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><span class="token punctuation">(</span><a href="index.html">D</a><span class="token punctuation">, </span><a href="../../../core/dev.fritz2.validation/-validating-store/handle-and-emit.html">A</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="index.html">D</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../dev.fritz2.core/-emitting-handler/index.html">EmittingHandler</a><span class="token operator">&lt;</span><a href="../../../core/dev.fritz2.validation/-validating-store/handle-and-emit.html">A</a><span class="token punctuation">, </span><a href="../../../core/dev.fritz2.validation/-validating-store/handle-and-emit.html">E</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Factory method to create a <a href="../../dev.fritz2.core/-emitting-handler/index.html">EmittingHandler</a> taking an action-value and the current store value to derive the new value. An <a href="../../dev.fritz2.core/-emitting-handler/index.html">EmittingHandler</a> is a <span data-unresolved-link="kotlinx.coroutines.flow/Flow///PointingToDeclaration/">Flow</span> by itself and can therefore be connected to other <a href="../../dev.fritz2.core/-simple-handler/index.html">SimpleHandler</a>s even in other <a href="../../dev.fritz2.core/-store/index.html">Store</a>s.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1310123453%2FFunctions%2F-828866420" anchor-label="handleOnlyEmit" id="-1310123453%2FFunctions%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/-store/handle-only-emit.html"><span>handle</span><wbr><span>Only</span><wbr><span><span>Emit</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1310123453%2FFunctions%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/-store/handle-only-emit.html">E</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/handle-only-emit.html"><span class="token function">handleOnlyEmit</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">execute<span class="token operator">: </span><span class="token keyword">suspend </span><span data-unresolved-link="kotlinx.coroutines.flow/FlowCollector///PointingToDeclaration/">FlowCollector</span><span class="token operator">&lt;</span><a href="../../../core/dev.fritz2.validation/-validating-store/handle-only-emit.html">E</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><span class="token punctuation">(</span><a href="index.html">D</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../dev.fritz2.core/-emitting-handler/index.html">EmittingHandler</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a><span class="token punctuation">, </span><a href="../../../core/dev.fritz2.validation/-validating-store/handle-only-emit.html">E</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">factory method to create an <a href="../../dev.fritz2.core/-emitting-handler/index.html">EmittingHandler</a> taking the current store value but does not derive a new value from it. The actual value is just passed through, so it is all about dealing with some <i>side effect</i> by calling the <span data-unresolved-link="kotlinx.coroutines.flow/FlowCollector/emit/#TypeParam(bounds=[kotlin.Any?])/PointingToDeclaration/">FlowCollector.emit</span> function from within the <a href="../../dev.fritz2.core/-store/handle-only-emit.html">execute</a> parameter.</p></div><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/-store/handle-only-emit.html">A</a><span class="token punctuation">, </span><a href="../../dev.fritz2.core/-store/handle-only-emit.html">E</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/handle-only-emit.html"><span class="token function">handleOnlyEmit</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">execute<span class="token operator">: </span><span class="token keyword">suspend </span><span data-unresolved-link="kotlinx.coroutines.flow/FlowCollector///PointingToDeclaration/">FlowCollector</span><span class="token operator">&lt;</span><a href="../../../core/dev.fritz2.validation/-validating-store/handle-only-emit.html">E</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><span class="token punctuation">(</span><a href="index.html">D</a><span class="token punctuation">, </span><a href="../../../core/dev.fritz2.validation/-validating-store/handle-only-emit.html">A</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-unit/index.html">Unit</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../dev.fritz2.core/-emitting-handler/index.html">EmittingHandler</a><span class="token operator">&lt;</span><a href="../../../core/dev.fritz2.validation/-validating-store/handle-only-emit.html">A</a><span class="token punctuation">, </span><a href="../../../core/dev.fritz2.validation/-validating-store/handle-only-emit.html">E</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">factory method to create an <a href="../../dev.fritz2.core/-emitting-handler/index.html">EmittingHandler</a> taking an action-value and the current store value but does not derive a new value from both. The actual value is just passed through, so it is all about dealing with some <i>side effect</i> by calling the <span data-unresolved-link="kotlinx.coroutines.flow/FlowCollector/emit/#TypeParam(bounds=[kotlin.Any?])/PointingToDeclaration/">FlowCollector.emit</span> function from within the <a href="../../dev.fritz2.core/-store/handle-only-emit.html">execute</a> parameter.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="19030692%2FFunctions%2F-828866420" anchor-label="history" id="19030692%2FFunctions%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.history/history.html"><span><span>history</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="19030692%2FFunctions%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../dev.fritz2.history/history.html">D</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.history/history.html">D</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../../dev.fritz2.history/history.html"><span class="token function">history</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">capacity<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a><span class="token operator"> = </span><span class="token constant">0</span><span class="token punctuation">, </span></span><span class="parameter ">initialEntries<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.history/history.html">D</a><span class="token operator">&gt;</span><span class="token operator"> = </span>emptyList()<span class="token punctuation">, </span></span><span class="parameter ">job<span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines/Job///PointingToDeclaration/">Job</span><span class="token operator"> = </span>this.job<span class="token punctuation">, </span></span><span class="parameter ">synced<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a><span class="token operator"> = </span><span class="token boolean">true</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../dev.fritz2.history/-history/index.html">History</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.history/history.html">D</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">factory-method to create a <a href="../../dev.fritz2.history/-history/index.html">History</a> synced with the given <a href="../../dev.fritz2.core/-store/index.html">Store</a>, so that each update is automatically stored in history.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1264577780%2FFunctions%2F-828866420" anchor-label="map" id="1264577780%2FFunctions%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/-store/map.html"><span><span>map</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1264577780%2FFunctions%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">open </span><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/-store/map.html">X</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/map.html"><span class="token function">map</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">lens<span class="token operator">: </span><a href="../../dev.fritz2.core/-lens/index.html#1611997161%2FMain%2F-828866420">Lens</a><span class="token operator">&lt;</span><a href="index.html">D</a><span class="token punctuation">, </span><a href="../../../core/dev.fritz2.validation/-validating-store/map.html">X</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><a href="../../../core/dev.fritz2.validation/-validating-store/map.html">X</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a new <a href="../../dev.fritz2.core/-store/index.html">Store</a> that contains data derived by a given <a href="../../dev.fritz2.core/-lens/index.html#1611997161%2FMain%2F-828866420">Lens</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1842026984%2FFunctions%2F-828866420" anchor-label="map" id="-1842026984%2FFunctions%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/map.html"><span><span>map</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1842026984%2FFunctions%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map.html">P</a><span class="token punctuation">, </span><a href="../../dev.fritz2.core/map.html">T</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map.html">P</a><span class="token operator">?</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../../dev.fritz2.core/map.html"><span class="token function">map</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">lens<span class="token operator">: </span><a href="../../dev.fritz2.core/-lens/index.html#1611997161%2FMain%2F-828866420">Lens</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map.html">P</a><span class="token operator"> &amp; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-any/index.html">Any</a><span class="token punctuation">, </span><a href="../../dev.fritz2.core/map.html">T</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">on a <a href="../../dev.fritz2.core/-store/index.html">Store</a> of nullable data this creates a <a href="../../dev.fritz2.core/-store/index.html">Store</a> with a nullable parent and non-nullable value. It can be called using a <a href="../../dev.fritz2.core/-lens/index.html#1611997161%2FMain%2F-828866420">Lens</a> on a non-nullable parent (that can be created by using the @<a href="../../../core/dev.fritz2.core/-lenses/index.html">Lenses</a>-annotation), but you have to ensure, that the resulting <a href="../../dev.fritz2.core/-store/index.html">Store</a> is never used, when it's parent's value is null. Otherwise, a <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-null-pointer-exception/index.html">NullPointerException</a> is thrown.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="11885082%2FFunctions%2F-828866420" anchor-label="mapByElement" id="11885082%2FFunctions%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/map-by-element.html"><span>map</span><wbr><span>By</span><wbr><span><span>Element</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="11885082%2FFunctions%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-by-element.html">D</a><span class="token punctuation">, </span><a href="../../dev.fritz2.core/map-by-element.html">I</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-by-element.html">D</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../../dev.fritz2.core/map-by-element.html"><span class="token function">mapByElement</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">element<span class="token operator">: </span><a href="../../dev.fritz2.core/map-by-element.html">D</a><span class="token punctuation">, </span></span><span class="parameter ">idProvider<span class="token operator">: </span><a href="../../../core/dev.fritz2.core/-id-provider/index.html">IdProvider</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-by-element.html">D</a><span class="token punctuation">, </span><a href="../../dev.fritz2.core/map-by-element.html">I</a><span class="token operator">&gt;</span></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-by-element.html">D</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a new <a href="../../dev.fritz2.core/-store/index.html">Store</a> containing the element for the given <a href="../../dev.fritz2.core/map-by-element.html">element</a> and <a href="../../dev.fritz2.core/map-by-element.html">idProvider</a> from the original <a href="../../dev.fritz2.core/-store/index.html">Store</a>'s <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1399847157%2FFunctions%2F-828866420" anchor-label="mapByIndex" id="-1399847157%2FFunctions%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/map-by-index.html"><span>map</span><wbr><span>By</span><wbr><span><span>Index</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1399847157%2FFunctions%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-by-index.html">D</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-by-index.html">D</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../../dev.fritz2.core/map-by-index.html"><span class="token function">mapByIndex</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">index<span class="token operator">: </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-int/index.html">Int</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-by-index.html">D</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a new <a href="../../dev.fritz2.core/-store/index.html">Store</a> containing the element for the given <a href="../../dev.fritz2.core/map-by-index.html">index</a> from the original <a href="../../dev.fritz2.core/-store/index.html">Store</a>'s <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a></p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1384625896%2FFunctions%2F-828866420" anchor-label="mapByKey" id="-1384625896%2FFunctions%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/map-by-key.html"><span>map</span><wbr><span>By</span><wbr><span><span>Key</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1384625896%2FFunctions%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-by-key.html">K</a><span class="token punctuation">, </span><a href="../../dev.fritz2.core/map-by-key.html">V</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-map/index.html">Map</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-by-key.html">K</a><span class="token punctuation">, </span><a href="../../dev.fritz2.core/map-by-key.html">V</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../../dev.fritz2.core/map-by-key.html"><span class="token function">mapByKey</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">key<span class="token operator">: </span><a href="../../dev.fritz2.core/map-by-key.html">K</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-by-key.html">V</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a new <a href="../../dev.fritz2.core/-store/index.html">Store</a> containing the corresponding value for the given <a href="../../dev.fritz2.core/map-by-key.html">key</a> from the original <a href="../../dev.fritz2.core/-store/index.html">Store</a>'s <a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-map/index.html">Map</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="198404322%2FFunctions%2F-828866420" anchor-label="mapNull" id="198404322%2FFunctions%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/map-null.html"><span>map</span><wbr><span><span>Null</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="198404322%2FFunctions%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-null.html">T</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-null.html">T</a><span class="token operator">?</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../../dev.fritz2.core/map-null.html"><span class="token function">mapNull</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">default<span class="token operator">: </span><a href="../../dev.fritz2.core/map-null.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-null.html">T</a><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a new <a href="../../dev.fritz2.core/-store/index.html">Store</a> from a <i>nullable</i> parent store that either contains the original value or a given <a href="../../dev.fritz2.core/map-null.html">default</a> value if the original value was <code class="lang-kotlin">null</code>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-1854802275%2FFunctions%2F-828866420" anchor-label="mapNullable" id="-1854802275%2FFunctions%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../../dev.fritz2.core/map-nullable.html"><span>map</span><wbr><span><span>Nullable</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-1854802275%2FFunctions%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-nullable.html">T</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-nullable.html">T</a><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../../dev.fritz2.core/map-nullable.html"><span class="token function">mapNullable</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">placeholder<span class="token operator">: </span><a href="../../dev.fritz2.core/map-nullable.html">T</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><a href="../../dev.fritz2.core/map-nullable.html">T</a><span class="token operator">?</span><span class="token operator">&gt;</span></div><div class="brief "><p class="paragraph">Creates a new <a href="../../dev.fritz2.core/-store/index.html">Store</a> from a <i>non-nullable</i> parent store that either contains the original value or <code class="lang-kotlin">null</code> if its value matches the given <a href="../../dev.fritz2.core/map-nullable.html">placeholder</a>.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="-980354246%2FFunctions%2F-828866420" anchor-label="messages" id="-980354246%2FFunctions%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../messages.html"><span><span>messages</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="-980354246%2FFunctions%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../messages.html">M</a><span class="token operator"> : </span><a href="../../../core/dev.fritz2.validation/-validation-message/index.html">ValidationMessage</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../messages.html"><span class="token function">messages</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/Flow///PointingToDeclaration/">Flow</span><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../messages.html">M</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Finds all exactly corresponding <a href="../../../core/dev.fritz2.validation/-validation-message/index.html">ValidationMessage</a>s to this <a href="../../dev.fritz2.core/-store/index.html">Store</a>, which means all messages, which have exactly the same path as the <a href="../../dev.fritz2.core/-store/index.html">Store</a>.</p></div><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../messages.html">M</a><span class="token operator"> : </span><a href="../../../core/dev.fritz2.validation/-validation-message/index.html">ValidationMessage</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../messages.html"><span class="token function">messages</span></a><span class="token punctuation">(</span><span class="parameters "><span class="parameter ">filterPredicate<span class="token operator">: </span><span class="token punctuation">(</span><a href="../messages.html">M</a><span class="token punctuation">)</span><span class="token operator"> -&gt; </span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin/-boolean/index.html">Boolean</a></span></span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/Flow///PointingToDeclaration/">Flow</span><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../messages.html">M</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Finds all corresponding <a href="../../../core/dev.fritz2.validation/-validation-message/index.html">ValidationMessage</a>s to this <a href="../../dev.fritz2.core/-store/index.html">Store</a> which satisfy the <a href="../messages.html">filterPredicate</a>-expression.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+<a data-name="1852843112%2FFunctions%2F-828866420" anchor-label="messagesOfSubModel" id="1852843112%2FFunctions%2F-828866420" data-filterable-set=":core/jsMain"></a>
+          <div class="table-row table-row_content" data-togglable="EXTENSION_FUNCTION" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain">
+            <div class="main-subrow keyValue ">
+              <div class=""><span class="inline-flex">
+                  <div><a href="../messages-of-sub-model.html"><span>messages</span><wbr><span>Of</span><wbr><span>Sub</span><wbr><span><span>Model</span></span></a></div>
+<span class="anchor-wrapper"><span class="anchor-icon" pointing-to="1852843112%2FFunctions%2F-828866420"></span>
+                    <div class="copy-popup-wrapper "><span class="copy-popup-icon"></span><span>Link copied to clipboard</span></div>
+                  </span></span></div>
+              <div>
+                <div class="title">
+                  <div class="platform-hinted  with-platform-tabs" data-platform-hinted="data-platform-hinted">
+                    <div class="platform-bookmarks-row" data-toggle-list="data-toggle-list"><button class="platform-bookmark" data-filterable-current=":core/jsMain" data-filterable-set=":core/jsMain" data-active="" data-toggle=":core/jsMain">js</button></div>
+<div class="content sourceset-dependent-content" data-active="" data-togglable=":core/jsMain"><div class="symbol monospace"><span class="token keyword">fun </span><span class="token operator">&lt;</span><a href="../messages-of-sub-model.html">M</a><span class="token operator"> : </span><a href="../../../core/dev.fritz2.validation/-validation-message/index.html">ValidationMessage</a><span class="token operator">&gt; </span><a href="../../dev.fritz2.core/-store/index.html">Store</a><span class="token operator">&lt;</span><span class="token operator">*</span><span class="token operator">&gt;</span><span class="token punctuation">.</span><a href="../messages-of-sub-model.html"><span class="token function">messagesOfSubModel</span></a><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token operator">: </span><span data-unresolved-link="kotlinx.coroutines.flow/Flow///PointingToDeclaration/">Flow</span><span class="token operator">&lt;</span><a href="https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/index.html">List</a><span class="token operator">&lt;</span><a href="../messages-of-sub-model.html">M</a><span class="token operator">&gt;</span><span class="token operator">&gt;</span><span class="token operator">?</span></div><div class="brief "><p class="paragraph">Finds all corresponding <a href="../../../core/dev.fritz2.validation/-validation-message/index.html">ValidationMessage</a>s to this <a href="../../dev.fritz2.core/-store/index.html">Store</a>, which means all messages, that fit exactly with their path or which are sub-elements of this <a href="../../dev.fritz2.core/-store/index.html">Store</a>s data model.</p></div></div>                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    <div class="footer">
+        <div class="footer--container">
+            <a href="#content" id="go-to-top-link" class="footer--button footer--button_go-to-top"></a>
+            <div class="footer--content">
+                <div>
+                    <span>Generated by </span>
+                    <a class="footer--link footer--link_external" href="https://github.com/Kotlin/dokka">
+                        Dokka
+                    </a>
+                    <div>© 2026 Copyright</div>
+                </div>
+            </div>
+        </div>
+    </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
