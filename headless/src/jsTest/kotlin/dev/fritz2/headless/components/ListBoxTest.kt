@@ -11,7 +11,9 @@ import dev.fritz2.headless.model.listBoxEntries
 import dev.fritz2.headless.runTest
 import dev.fritz2.headless.scopeTestKey
 import dev.fritz2.headless.scopeTestValue
-import dev.fritz2.validation.storeOf
+import dev.fritz2.validation.ValidationTrigger
+import dev.fritz2.validation.skipInitialState
+import dev.fritz2.validation.validatingStoreOf
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.map
 import org.w3c.dom.HTMLButtonElement
@@ -29,7 +31,7 @@ class ListBoxTest {
     fun testListBox() = runTest {
         val name = "listBox"
         val componentId = "$name-${Id.next()}"
-        val componentState = storeOf(TestModel(), validation = TestModel.validation).map(TestModel.listBox)
+        val componentState = validatingStoreOf(TestModel(), TestModel.validation, ValidationTrigger.onEachChange(Unit).skipInitialState()).map(TestModel.listBox)
 
         render {
             listbox<String, HTMLDivElement>(

@@ -6,7 +6,9 @@ import dev.fritz2.headless.getElementById
 import dev.fritz2.headless.runTest
 import dev.fritz2.headless.validation.ComponentValidationMessage
 import dev.fritz2.headless.validation.errorMessage
-import dev.fritz2.validation.storeOf
+import dev.fritz2.validation.ValidationTrigger
+import dev.fritz2.validation.skipInitialState
+import dev.fritz2.validation.validatingStoreOf
 import dev.fritz2.validation.validation
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -66,7 +68,7 @@ class DataBindingPropertyTest {
     fun testDataBindingPropertyWithStore() = runTest {
         val id = Id.next()
         val msgs = Id.next()
-        val state = storeOf(false, validation = validation, id = id)
+        val state = validatingStoreOf(false, validation, ValidationTrigger.onEachChange(Unit).skipInitialState(), id = id)
         val prop = DatabindingProperty<Boolean>()
         prop(state)
 
