@@ -72,3 +72,36 @@ interface WithJob {
 
 
 }
+
+/**
+ * Creates a [WithJob]-context for an explicitly given [job], e.g. to use [WithJob.handledBy] where no such context is
+ * available, like within an object implementing a [Store] interface by delegation.
+ *
+ * As everywhere outside a [RenderContext], the [job] must be passed explicitly: choose the one that defines how long
+ * the connections should live. Inside a store, this is typically the job of the store itself:
+ * ```kotlin
+ * object PersonStore : Store<Person> by storeOf(Person(), job = Job()) {
+ *     val save: Handler<Unit> = handle { person -> PersonListStore.add(person); Person() }
+ *
+ *     init {
+ *         WithJob(job).run { saveRequests handledBy save }
+ *         //      ^^^
+ *         //      the job of the store: the connection lives as long as the store
+ *     }
+ * }
+ * ```
+ *
+ * Beware that a newly created `Job()` is never cancelled automatically. Inside a [RenderContext] use its own
+ * [WithJob]-context instead, which is cancelled by re-rendering.
+ *
+ * @param job [Job] all connections are bound to
+ * @param errorHandler handles errors of connections to suspendable functions; prints them to the console by default
+ */
+fun WithJob(job: Job, errorHandler: (Throwable) -> Unit = ::printErrorIgnoreLensException): WithJob {
+    val handleError: (Throwable) -> Unit = errorHandler
+    val givenJob: Job = job
+    return object : WithJob {
+        override val job: Job = givenJob
+        override fun errorHandler(cause: Throwable): Unit = handleError(cause)
+    }
+}

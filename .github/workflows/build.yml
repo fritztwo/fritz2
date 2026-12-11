@@ -12,7 +12,8 @@ concurrency:
 jobs:
   build:
     timeout-minutes: 20
-    runs-on: ubuntu-latest
+    # Pinned: Playwright 1.49 cannot install its system dependencies on Ubuntu 26.04 (ubuntu-latest)
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
