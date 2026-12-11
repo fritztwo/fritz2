@@ -100,29 +100,35 @@ In the real world, instead of creating the JSON manually, better use
 Get inspired by our [masterdetail example](/examples/masterdetail).
 
 
-You can easily set up your local webpack server to proxy services (avoid CORS, etc.) when developing locally in 
-your `build.gradle.kts`:
-```kotlin
-kotlin {
-    js(IR) {
-        browser {
-            runTask {
-                devServer?.apply {
-                    port = 9000
-                    proxy?.apply {
-                        put("/members", "http://localhost:8080")
-                        put("/chat", mapOf(
-                            "target" to "ws://localhost:8080",
-                            "ws" to true
-                        ))
-                    }
-                }
-            }
+You can easily set up your local webpack dev server to proxy services (avoid CORS, etc.) when developing locally.
+Put a JavaScript file into the folder `webpack.config.d` next to your `build.gradle.kts`. The Kotlin Gradle plugin
+merges all files in this folder into the generated webpack configuration:
+
+```javascript
+// webpack.config.d/devServer.js
+if (config.devServer) {
+    config.devServer.port = 9000
+    config.devServer.proxy = [
+        {
+            context: ["/members"],
+            target: "http://localhost:8080"
+        },
+        {
+            context: ["/chat"],
+            target: "ws://localhost:8080",
+            ws: true
         }
-    }.binaries.executable()
+    ]
 }
 ```
-You can find a working example in the [Ktor Chat](https://github.com/jamowei/fritz2-ktor-chat) project.
+
+:::info
+Simple HTTP proxies can also be configured in the `build.gradle.kts` via `devServerProperty` of the `runTask` and
+`KotlinWebpackConfig.DevServer.Proxy`. Proxying websockets (`ws: true`) is only possible with the
+`webpack.config.d` approach shown above.
+:::
+
+You can find a working example in the (archived) [Ktor Chat](https://github.com/jamowei/fritz2-ktor-chat) project.
 
 Want to do bidirectional communications? See [Websockets](/docs/websockets).
 

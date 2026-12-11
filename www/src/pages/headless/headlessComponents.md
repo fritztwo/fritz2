@@ -163,14 +163,14 @@ Bricks often have a functionality in themselves which is achieved solely through
 of this are the various `labels`, which usually set certain
 [ARIA](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA) attributes or trigger established functions.
 
-A good example of this are the labels on the text components [InputField](#inputField) and [TextArea](#textArea).
+A good example of this are the labels on the text components [InputField](/headless/inputfield/) and [TextArea](/headless/textarea/).
 A mouse click on these elements automatically focuses the associated input field.
 
 This function is available without additional efforts as soon as the corresponding `Label` brick is called inside
 the component's scope.
 
 Other examples can be found in the various `Toggle` blocks (e.g.
-[checkboxGroupOptionToggle](#checkboxgroupcheckboxgroupoptiontoggle)), which automatically select or deselect items
+[checkboxGroupOptionToggle](/headless/checkboxgroup/#checkboxgroupoptiontoggle)), which automatically select or deselect items
 based on defined user inputs. The user needs do no more than applying these bricks accordingly in his component.
 
 ### Determine the `Tag` to be generated in Factory Functions
@@ -216,9 +216,9 @@ Reminder: the three common configuration concepts are simple configuration via `
 
 These configuration properties often have direct impact on the inner state of the component. This is especially true for
 the (two-way) data binding aspects lots of components offer. This includes, for example, information about the current 
-selection in selection components ([RadioGroup](#radioGroup), [CheckboxGroup](#checkboxGroup), or
-[ListBox](#listBox)), but also the input values for text field components ([InputField](#inputField)
-and [TextArea](#textArea)).
+selection in selection components ([RadioGroup](/headless/radioGroup/), [CheckboxGroup](/headless/checkboxgroup/), or
+[ListBox](/headless/listbox/)), but also the input values for text field components ([InputField](/headless/inputfield/)
+and [TextArea](/headless/textarea/)).
 
 In addition, a lot of scopes offer flows and handlers for the handling of special states (selected, disabled, focused, or
 open), or for the behavior on data change events (e.g. user clicks on a close button). Most of the time, these are

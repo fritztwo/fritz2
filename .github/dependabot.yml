@@ -1,0 +1,43 @@
+# Keeps the JavaScript tooling and the GitHub Actions up to date.
+#
+# Security alerts are reported by Dependabot anyway; these version updates make sure the
+# tooling does not fall that far behind (e.g. Playwright not supporting the current
+# ubuntu-latest runner image anymore).
+#
+# Each ecosystem gets one grouped pull request per month instead of one per package.
+# The Kotlin/Gradle dependencies are deliberately not included: they are maintained in
+# gradle/libs.versions.toml together with the Kotlin version.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/www"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "www"
+    groups:
+      www:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "npm"
+    directory: "/headless-demo"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "headless-demo"
+    groups:
+      playwright:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    commit-message:
+      prefix: "ci"
+    groups:
+      actions:
+        patterns:
+          - "*"

@@ -1,43 +1,45 @@
-# Minimal Starter for 11ty 
+# fritz2 Website
 
-## Installation
+Sources of [www.fritz2.dev](https://www.fritz2.dev), built with [11ty](https://www.11ty.dev/) and
+[tailwindcss](https://tailwindcss.com/).
 
-Install the needed artifacts and dependencies:
+| Folder / File         | Content                                                                 |
+|-----------------------|-------------------------------------------------------------------------|
+| `src/pages/docs`      | the documentation                                                       |
+| `src/pages/headless`  | the documentation of the headless components                            |
+| `src/blog/posts`      | the blog posts                                                          |
+| `src/_data`           | global data, `fritz2.json` is written by Gradle (`metadataToWww`)       |
+| `src/styles/main.css` | tailwind entry point including the theme (colors, fonts)                |
+| `eleventy.config.js`  | 11ty configuration (markdown plugins, filters, local dev server)        |
+
+## Prerequisites
+
+Node.js 22 or newer.
 
 ```
 npm install
 ```
 
-### Additional steps on Windows
-
-In order to run 11ty locally on Windows systems, just install git to get the git bash.
-Then activate this as default shell for 11ty:
+On Windows use the git bash as shell for the npm scripts:
 
 ```
 npm config set script-shell "C:\\Program Files\\git\\bin\\bash.exe"
 ```
 
-### Enable legacy OpenSSL provider
-
-If running 11ty locally fails it might be because the current OpenSSL version is unsupported.
-In that case, run the following command before starting running 11ty locally:
-
-On Windows:
-```
-set NODE_OPTIONS=--openssl-legacy-provider 
-```
-
-On Unix:
-```
-export NODE_OPTIONS=--openssl-legacy-provider
-```
-
 ## Run locally
 
-Watches for changes and serves locally on http://localhost:8080
+Builds the CSS and the pages, watches for changes and serves on http://localhost:9090
 
 ```
 npm run serve
+```
+
+The pages embed the Kotlin/JS demos (`/headless-demo`, `/snippets`, `/examples/*`) and link to the API docs (`/api`).
+The dev server serves them right from their Gradle build folders, so build them before starting the server if
+you need them:
+
+```
+./gradlew build dokkaGenerateHtml
 ```
 
 ## Create a production build
@@ -45,3 +47,6 @@ npm run serve
 ```
 npm run build
 ```
+
+The result is written to `_site`. The GitHub workflows copy the Kotlin/JS distributions and the API docs into it
+afterwards.

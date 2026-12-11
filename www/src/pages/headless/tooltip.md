@@ -65,7 +65,7 @@ button {
 
 ## Positioning
 
-A `tooltip` is a [`PopUpPanel`](#floating-content---popuppanel) and therefore provides in its scope some
+A `tooltip` is a [`PopUpPanel`](/headless/#floating-content---popuppanel) and therefore provides in its scope some
 configuration options, e.g. to control the position or distance of the tooltip box from the  reference element:
 
 ```kotlin
