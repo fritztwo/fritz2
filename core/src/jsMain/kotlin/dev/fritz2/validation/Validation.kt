@@ -125,7 +125,7 @@ interface ValidatingStore<D, T, M> : Store<D> {
  * ValidationTrigger.onEachChange(Unit)                       // validate initial state and every change
  * ValidationTrigger.onEachChange(progressStore.data)          // ... and every change of the metadata
  * ValidationTrigger.onEachChange(Unit).skipInitialState()     // behaviour of the former class-based store
- * ValidationTrigger { data -> data.debounce(300).map { } }    // custom strategy
+ * ValidationTrigger { data -> data.debounce(300.milliseconds).map { } } // custom strategy
  * ```
  */
 fun interface ValidationTrigger<in D, out T> {
@@ -169,6 +169,16 @@ fun interface ValidationTrigger<in D, out T> {
  *
  * ```kotlin
  * validatingStoreOf(person, Person.validate, ValidationTrigger.onEachChange(Unit).skipInitialState())
+ * ```
+ *
+ * Nothing is validated until the state changes for the first time. This also holds for a metadata [Flow]: new
+ * metadata do not trigger a validation as long as the state is untouched, so an untouched form stays quiet:
+ * ```kotlin
+ * val store: ValidatingStore<Person, Progress, Message> = validatingStoreOf(
+ *     person, Person.validate, ValidationTrigger.onEachChange(progressStore.data).skipInitialState()
+ * )
+ * progressStore.update(Progress.Address) // no validation, the state is untouched
+ * // after the first change of the state, every change of the state or the metadata validates
  * ```
  */
 fun <D, T> ValidationTrigger<D, T>.skipInitialState(): ValidationTrigger<D, T> =
