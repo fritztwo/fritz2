@@ -107,4 +107,10 @@ apiValidation {
             "serialization"
         )
     )
+
+    // Also guard the Kotlin/JS API (jsMain), not only the JVM/common part, against unintended breaking changes.
+    @OptIn(kotlinx.validation.ExperimentalBCVApi::class)
+    klib {
+        enabled = true
+    }
 }
