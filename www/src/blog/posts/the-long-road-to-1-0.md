@@ -40,8 +40,8 @@ stores and lenses, `handledBy`, a router, validation as a multiplatform service,
 with version 0.8, a complete styled component library with its own styling DSL.
 
 Along the way, the team grew. In autumn 2020, Christian Hausknecht ([@Lysander](https://github.com/Lysander)), the
-author of these lines, joined the project, followed by [@haukesomm](https://github.com/haukesomm) in early 2021. Both
-have stayed with it ever since: from the styled components through the headless rework all the way to this release.
+author of these lines, joined the project, followed by Hauke Sommerfeld ([@haukesomm](https://github.com/haukesomm)) in early
+2021. Both have stayed with it ever since: from the styled components through the headless rework all the way to this release.
 
 By early 2022, with version 0.14, fritz2 felt mature. Surely 1.0 was just around the corner?
 
@@ -143,7 +143,7 @@ once again!
 Over the years, more than two dozen people have contributed code, documentation, reviews and ideas. A big thank you
 goes to everyone who carried the project as part of the core team along the way.
 
-First and foremost, [@haukesomm](https://github.com/haukesomm), who has been part of fritz2 since early 2021 and has
+First and foremost, Hauke Sommerfeld ([@haukesomm](https://github.com/haukesomm)), who has been part of fritz2 since early 2021 and has
 left a mark on almost every corner of it: the design and implementation of the headless **Combobox**, countless
 improvements to the headless components and the core, Kotlin and Gradle upgrades, the build and release pipeline,
 the website and, last but not least, the move to our new GitHub organization. Thank you so much!
