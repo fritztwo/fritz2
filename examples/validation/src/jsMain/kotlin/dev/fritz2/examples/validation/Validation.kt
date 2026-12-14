@@ -2,10 +2,14 @@ package dev.fritz2.examples.validation
 
 import dev.fritz2.core.*
 import dev.fritz2.validation.ValidatingStore
+import dev.fritz2.validation.ValidationTrigger
+import dev.fritz2.validation.skipInitialState
 import dev.fritz2.validation.valid
+import dev.fritz2.validation.validatingStoreOf
 import kotlinx.browser.document
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.dom.addClass
 import kotlinx.dom.removeClass
@@ -20,15 +24,18 @@ object PersonListStore : RootStore<List<Person>>(emptyList(), job = Job()) {
 }
 
 @OptIn(ExperimentalTime::class)
-object PersonStore : ValidatingStore<Person, Unit, Message>(
-    Person(), personValidator, Unit, Job(), id = Person.id
+object PersonStore : ValidatingStore<Person, Unit, Message> by validatingStoreOf(
+    Person(), personValidator, ValidationTrigger.onEachChange(Unit).skipInitialState(), Job(), id = Person.id
 ) {
-    val save = handle { person ->
-        if (validate(person, Unit).valid) {
-            PersonListStore.add(person)
-            cleanUpValMessages()
-            Person()
-        } else person
+    val save: Handler<Unit> = handle { person ->
+        PersonListStore.add(person)
+        cleanUpValMessages()
+        Person()
+    }
+
+    init {
+        // `validate` emits only explicitly requested validations, so this saves on a valid request only
+        WithJob(job).run { validate.filter { messages -> messages.valid }.map { } handledBy save }
     }
 }
 
@@ -112,7 +119,7 @@ fun RenderContext.details() {
             div("card-footer") {
                 button("btn btn-primary") {
                     +"Save"
-                    clicks handledBy PersonStore.save
+                    clicks handledBy PersonStore.validate
                 }
 
                 button("btn btn-secondary mx-2") {
@@ -182,7 +189,8 @@ fun cleanUpValMessages() {
         message?.textContent = ""
     }
     // activities
-    document.getElementById("${PersonStore.id}.activities")?.removeClass(Status.Invalid.inputClass, Status.Valid.inputClass)
+    document.getElementById("${PersonStore.id}.activities")
+        ?.removeClass(Status.Invalid.inputClass, Status.Valid.inputClass)
 }
 
 // helper method for creating form-groups for text input

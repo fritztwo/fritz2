@@ -198,8 +198,15 @@ private data class TrapMode(val active: Boolean, val backwards: Boolean)
  * If so, stops the propagation and any default behaviour.
  */
 private val Tag<HTMLElement>.tabPress: Flow<KeyboardEvent>
-    get() = keydownsIf {
-        if (setOf(Keys.Tab, Keys.Shift + Keys.Tab).contains(shortcutOf(this))) {
+    get() = tabPressIf { true }
+
+/**
+ * Like [tabPress], but only handles `Tab` or `Shift + Tab` while [isActive] returns `true`. As [isActive] is
+ * evaluated synchronously on each event, the listener can stay attached while the trap is inactive.
+ */
+private fun Tag<HTMLElement>.tabPressIf(isActive: () -> Boolean): Flow<KeyboardEvent> =
+    keydownsIf {
+        if (isActive() && setOf(Keys.Tab, Keys.Shift + Keys.Tab).contains(shortcutOf(this))) {
             preventDefault()
             stopImmediatePropagation()
             true
@@ -265,7 +272,12 @@ fun Tag<HTMLElement>.trapFocusWhenever(
 ) {
     val sharedCondition = condition.shareIn(MainScope() + job, SharingStarted.Eagerly, 1)
     var focusedElementBeforeTrap: Element? = null
+    // The trap state is kept synchronously, so the trap is active as soon as the initial focus is set. Subscribing
+    // the keydown listener only on activation (e.g. via `flatMapLatest`) would attach it some dispatches later, so
+    // a fast `Tab` right after the initial focus could leave the trap.
+    var trapActive = false
     sharedCondition.distinctUntilChanged() handledBy {
+        trapActive = it
         if (it) {
             if (setInitialFocus != DoNotSet) {
                 focusedElementBeforeTrap = document.activeElement
@@ -274,10 +286,7 @@ fun Tag<HTMLElement>.trapFocusWhenever(
         }
     }
 
-    trapFocusOn(sharedCondition.flatMapLatest { cond ->
-        if (cond) tabPress.map { TrapMode(cond, shortcutOf(it).shift) }
-        else flowOf(TrapMode(active = false, backwards = false))
-    })
+    trapFocusOn(tabPressIf { trapActive }.map { TrapMode(true, shortcutOf(it).shift) })
     restoreFocusOnDemandFromWhenever(
         sharedCondition.filter { it }.map { focusedElementBeforeTrap }
             .combine(sharedCondition.map { !it && restoreFocus }, ::Pair)

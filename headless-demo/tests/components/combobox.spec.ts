@@ -25,6 +25,28 @@ async function assertIsClosed(input: Locator, popupRoot: Locator) {
 }
 
 
+/**
+ * Toggles one of the demo's configuration checkboxes that re-render the whole combobox (lazy opening, auto-select)
+ * and waits until the new combobox is ready for interaction.
+ *
+ * The re-rendered input is in the DOM before its event listeners are attached: fritz2 connects them via `handledBy`,
+ * which starts each collector some dispatches later. Clicking or typing right after the toggle may therefore reach
+ * the new input before it listens to `focus` or `input` events, so the dropdown never opens.
+ *
+ * The old input is marked first, so waiting for an unmarked input with `aria-expanded` proves that the new combobox
+ * has been mounted and its bindings are being connected. The remaining listeners follow within a few milliseconds;
+ * the short pause covers them with a wide margin.
+ */
+async function enableComboboxOption(page: Page, checkboxId: string) {
+    await page.locator("#countries-input").evaluate(input => input.setAttribute("data-stale", ""));
+
+    await page.locator(`#${checkboxId}`).check();
+
+    await expect(page.locator("#countries-input:not([data-stale])")).toHaveAttribute("aria-expanded", "false");
+    await page.waitForTimeout(100);
+}
+
+
 const clickInput = (page: Page) => page.locator("#countries-input").click();
 
 const clickOutside = (page: Page) => page.mouse.click(0, 0);
@@ -95,7 +117,7 @@ test.describe("Trying to open and close a combobox", () => {
             test(`by ${desc} does not open the dropdown`, async ({ page }) => {
                 const [input, items] = await createLocators("countries", page);
 
-                await page.locator("#checkbox-enable-lazy-opening").check();
+                await enableComboboxOption(page, "checkbox-enable-lazy-opening");
 
                 await open(page);
                 await assertIsClosed(input, items);
@@ -108,7 +130,7 @@ test.describe("Trying to open and close a combobox", () => {
         test("by typing a query opens the dropdown", async ({ page }) => {
             const [input, items] = await createLocators("countries", page);
 
-            await page.locator("#checkbox-enable-lazy-opening").check();
+            await enableComboboxOption(page, "checkbox-enable-lazy-opening");
 
             await input.click();
             await expect(items).not.toBeVisible();
@@ -367,7 +389,7 @@ test.describe("When typing a query", () => {
     test("exact matches are auto-selected if configured", async ({ page }) => {
         const [input, items] = await createLocators("countries", page);
 
-        await page.locator("#checkbox-enable-autoselect").check();
+        await enableComboboxOption(page, "checkbox-enable-autoselect");
 
         await input.click();
         await expect(page.locator("#countries-item-0")).toBeVisible();
@@ -382,7 +404,7 @@ test.describe("When typing a query", () => {
     test("in lazy dropdown opening mode, the dropdown is first hidden and then opened", async ({ page }) => {
         const [input, items] = await createLocators("countries", page);
 
-        await page.locator("#checkbox-enable-lazy-opening").check();
+        await enableComboboxOption(page, "checkbox-enable-lazy-opening");
 
         await input.click();
         await expect(items).not.toBeVisible();
@@ -409,7 +431,7 @@ test.describe("When typing a query", () => {
 test("Keyboard selection in lazy mode does nothing when the dropdown is closed", async ({ page }) => {
     const [input, items] = await createLocators("countries", page);
 
-    await page.locator("#checkbox-enable-lazy-opening").check();
+    await enableComboboxOption(page, "checkbox-enable-lazy-opening");
 
     await input.click();
     await input.pressSequentially("oma");
