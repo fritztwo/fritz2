@@ -46,3 +46,9 @@ updates:
       actions:
         patterns:
           - "*"
+    ignore:
+      # Since v6 the caching of gradle/actions is a proprietary component under the Gradle
+      # Terms of Use (https://blog.gradle.org/github-actions-for-gradle-v6). v5 is fully MIT
+      # licensed; only upgrade after the terms have been accepted deliberately.
+      - dependency-name: "gradle/actions"
+        update-types: ["version-update:semver-major"]
