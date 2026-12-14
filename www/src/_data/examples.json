@@ -3,13 +3,13 @@
     "title": "Getting Started",
     "description": "Create HTML, handle events, and bind data the fritz2 way.",
     "route":"/gettingstarted",
-    "icon": "trending-up"
+    "icon": "arrow-trending-up"
   },
   {
     "title": "Nested Model",
     "description": "Data binding of elements in deep nested models and lists is easy as pie in fritz2. See how to do so using lenses.",
     "route": "/nestedmodel",
-    "icon": "collection"
+    "icon": "rectangle-stack"
   },
   {
     "title": "Validation",
@@ -27,30 +27,30 @@
     "title": "Remote",
     "description": "Wraps the browser's api to asynchronously communicate with your backend in a more Kotlin-like way.",
     "route": "/remote",
-    "icon": "cloud-upload"
+    "icon": "cloud-arrow-up"
   },
   {
     "title": "Master Detail",
     "description": "Use the master detail pattern to separate the details section from the collection view. Includes undo and spinner.",
     "route": "/masterdetail",
-    "icon": "archive"
+    "icon": "archive-box"
   },
   {
     "title": "WebComponent",
     "description": "Build WebComponents with fritz2 or use WebComponents provided by others in your projects.",
     "route": "/webcomponent",
-    "icon": "puzzle"
+    "icon": "puzzle-piece"
   },
   {
     "title": "Todo MVC",
     "description": "Our implementation of the TodoMVC specification. Compare fritz2 with react, vue.js, etc.",
     "route": "/todomvc",
-    "icon": "clipboard-list"
+    "icon": "clipboard-document-list"
   },
   {
     "title": "Tic-Tac-Toe",
     "description": "Demonstrates the combination of UI, logic, and state with fritz2.",
     "route": "/tictactoe",
-    "icon": "view-grid"
+    "icon": "squares-2x2"
   }
 ]
