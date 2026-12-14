@@ -19,6 +19,11 @@ updates:
       www:
         patterns:
           - "*"
+    ignore:
+      # markdown-it-kbd (3.0.2, latest) only supports markdown-it < 15.
+      # Remove this entry as soon as a release of markdown-it-kbd supports markdown-it 15.
+      - dependency-name: "markdown-it"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "npm"
     directory: "/headless-demo"

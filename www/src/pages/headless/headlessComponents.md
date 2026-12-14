@@ -7,7 +7,7 @@ eleventyNavigation:
     key: headless 
     title: Headless Components
     order: 20
-    icon: puzzle
+    icon: puzzle-piece
     classes: "font-bold capitalize"
 ---
 
