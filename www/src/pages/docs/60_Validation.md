@@ -587,7 +587,19 @@ shown above instead of validating explicitly.
 ### Controlling the automatic validation
 
 The factories shown so far cover the common cases. Under the hood, each of them uses a `ValidationTrigger`, which
-decides *when* the store validates automatically and *with which* metadata. You can pass a trigger explicitly:
+decides *when* the store validates automatically and *with which* metadata.
+
+fritz2 offers these triggers out of the box:
+
+| Trigger                                         | Kind                   | Validates automatically                                                                             |
+|-------------------------------------------------|------------------------|-----------------------------------------------------------------------------------------------------|
+| `ValidationTrigger.onEachChange(metadata)`      | factory                | the initial state and every change of the state, always with the given static metadata              |
+| `ValidationTrigger.onEachChange(metadataFlow)`  | factory                | the initial state, every change of the state and every new value of the metadata `Flow`             |
+| `trigger.skipInitialState()`                    | modifier               | like `trigger`, but not the initial state (the behaviour of the former class-based store)           |
+| `ValidationTrigger { emptyFlow() }`             | custom trigger         | never: the store only validates on explicit calls of `validate`                                     |
+
+The `validatingStoreOf` factories without a trigger parameter use `onEachChange` with the given metadata, or with
+`Unit` if there is no metadata. You can also pass a trigger explicitly:
 
 ```kotlin
 import dev.fritz2.validation.ValidationTrigger
@@ -609,6 +621,92 @@ val c: ValidatingStore<Person, Unit, Message> =
 val d: ValidatingStore<Person, Unit, Message> =
     validatingStoreOf(chris, Person.validate, ValidationTrigger { data -> data.debounce(300.milliseconds).map { } })
 ```
+
+`skipInitialState()` skips everything until the state changes for the first time, not only the very first validation.
+Combined with a metadata `Flow`, new metadata do not trigger a validation as long as the state is untouched:
+
+```kotlin
+val e: ValidatingStore<Person, Progress, Message> = validatingStoreOf(
+    chris, Person.validate, ValidationTrigger.onEachChange(storedProgress.data).skipInitialState()
+)
+
+storedProgress.update(Progress.Address) // no validation, `chris` is still untouched
+// after the first change of `chris`, every change of the state or the metadata validates
+```
+
+This keeps an untouched form quiet, e.g. if the user moves to the next step of a wizard without entering anything.
+
+#### Writing a custom trigger
+
+`ValidationTrigger` is a `fun interface` with a single function:
+
+```kotlin
+fun interface ValidationTrigger<in D, out T> {
+    fun of(data: Flow<D>): Flow<T>
+}
+```
+
+The store passes its own `data` flow to `of` and connects the returned flow of metadata to an internal handler. For
+this connection, the trigger follows these rules:
+
+- Each value of the returned flow starts exactly one validation, with this value as metadata.
+- The validation always checks the *current* state of the store, not the state the value was derived from. It runs in
+  the queue of the store like any other handler.
+- Automatic validations only update `messages`. They never emit on `validate`, which stays reserved for explicit
+  requests.
+- The flow is collected with the job of the store, so it lives exactly as long as the store. A trigger needs no job
+  and no scope of its own.
+
+As `ValidationTrigger` is a `fun interface`, a lambda is enough for most custom triggers. The lambda receives the
+data flow and can derive the metadata from the state itself, e.g. the progress of a form from the data entered so
+far:
+
+```kotlin
+val progressFromState: ValidationTrigger<Person, Progress> = ValidationTrigger { data ->
+    data.map { person -> if (person.addresses.isEmpty()) Progress.Core else Progress.Address }
+}
+
+val storedPerson: ValidatingStore<Person, Progress, Message> =
+    validatingStoreOf(chris, Person.validate, progressFromState)
+```
+
+:::warning
+Do not drop single changes in a trigger (e.g. by `filter`), unless you skip them on purpose like `skipInitialState`
+does. Otherwise `messages` would keep the result of an older state and no longer match the current one.
+:::
+
+#### Chaining triggers
+
+Calls like `ValidationTrigger.onEachChange(Unit).skipInitialState()` can be chained, because they follow two simple
+patterns:
+
+- `onEachChange(…)` are factories in the `companion object` of `ValidationTrigger`. That is why they are called on the
+  type name: `ValidationTrigger.onEachChange(…)`.
+- `skipInitialState()` is an extension function on `ValidationTrigger`. It does not change the given trigger, but
+  returns a *new* trigger that wraps it:
+
+```kotlin
+fun <D, T> ValidationTrigger<D, T>.skipInitialState(): ValidationTrigger<D, T> =
+    ValidationTrigger { data -> this.of(data.drop(1)) }
+```
+
+So each modifier returns a `ValidationTrigger` again, on which the next modifier can be called. You can write your own
+modifiers the same way, e.g. one that waits until the user pauses typing:
+
+```kotlin
+@OptIn(FlowPreview::class)
+fun <D, T> ValidationTrigger<D, T>.debounced(timeout: Duration): ValidationTrigger<D, T> =
+    ValidationTrigger { data -> this.of(data.debounce(timeout)) }
+
+val storedPerson: ValidatingStore<Person, Progress, Message> = validatingStoreOf(
+    chris,
+    Person.validate,
+    ValidationTrigger.onEachChange(storedProgress.data).debounced(300.milliseconds)
+)
+```
+
+The order matters: each modifier wraps the trigger left of it. In the example above, `debounced` only delays the
+changes of the state, while a new value of `storedProgress.data` still validates immediately.
 
 :::info
 Hiding messages until the user has touched a field is a concern of the UI, not of the store: let the store validate
