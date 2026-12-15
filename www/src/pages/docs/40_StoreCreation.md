@@ -47,7 +47,7 @@ render {
     val storedInterest: Store<Interest> = storeOf(Interest.Programming)
     
     // a store can manage any complex type `T`
-    val storedPerson: Store<Person> = storeOf(Person(1, "fritz2", 3, listOf(Interest.Programming)))
+    val storedPerson: Store<Person> = storeOf(Person(1, "fritz2", listOf(Interest.Programming)))
 }
 ```
 
@@ -163,25 +163,28 @@ ul {
 ### Custom Data-Flow Property
 
 Besides custom handlers, a custom store is also a perfect place to hold custom `data`-flows which do things like
-mapping, filtering, sorting, or other operations without immediately rendering the result to the ui.
+mapping, filtering, sorting, or other operations without immediately rendering the result to the UI.
 
-Say you want to list the interests grouped by some criteria (which in real world applications should be part of the
+Say you want to list the interests grouped by some criteria (which in real-world applications should be part of the
 model). Add a `Flow`-property to your store that does the filtering and mapping...
 ```kotlin
 val storedInterests = object : RootStore<List<Interest>>(emptyList(), job = Job()) {
     
-    val noneProgramming: Flow<List<Interest>> = data // use the standard `data`-property as base
-        .filter { interest -> interest.any { it == Interest.History || it == Interest.Sports } }
-        .map { it.toString() }
+    val nonProgramming: Flow<List<String>> = data // use the standard `data`-property as base
+        .map { interests ->
+            interests
+                .filter { it == Interest.History || it == Interest.Sports }
+                .map { it.toString() }
+        }
     
     val add = handle {...}
 }
 ```
 ...and then use it to render the UI:
 ```kotlin
-div { +"Selected none-programming interests:" }
+div { +"Selected non-programming interests:" }
 ul {
-    storedInterests.noneProgramming.renderEach { interest ->
+    storedInterests.nonProgramming.renderEach { interest ->
         li { +interest }
     }
 }
@@ -189,12 +192,15 @@ ul {
 
 Of course, you could also do the intermediate operations in place, which might look like this:
 ```kotlin
-div { +"Selected none programming interests:" }
+div { +"Selected non-programming interests:" }
 ul {
     // Don't do this in the real world!
     storedInterests.data
-        .filter { interest -> interest.any { it == Interest.History || it == Interest.Sports } }
-        .map { it.toString() }
+        .map { interests ->
+            interests
+                .filter { it == Interest.History || it == Interest.Sports }
+                .map { it.toString() }
+        }
         .renderEach { interest ->
             li { +interest }
         }
@@ -206,7 +212,7 @@ make it harder to read. A second disadvantage is the absence of any meaningful n
 filtering and mapping to understand what would be rendered here. A property in a store always has a (meaningful) name.
 
 :::info
-As rule of thumb strive for dedicated properties inside a custom store to bundle all the needed custom data-flows.
+As a rule of thumb, strive for dedicated properties inside a custom store to bundle all the needed custom data-flows.
 :::
 
 ## Essentials
@@ -217,16 +223,16 @@ As fritz2 heavily depends on flows, introduced by [kotlinx.coroutines](https://g
 let's look a little deeper into this concept and why it is such an important building block for reactive
 rendering.
 
-A `Flow` is a time discrete stream of values.
+A `Flow` is a time-discrete stream of values.
 
 Like a collection, you can use `Flow`s to represent multiple values, but unlike other collections like `List`s, for 
 example, the values are retrieved one by one. fritz2 relies on `Flow`s to represent values that change over time and 
-lets you react to them (your data-model for example) .
+lets you react to them (your data-model, for example).
 
 A `Flow` is built from a source which creates the values. This source could be your model or the events raised by an 
 element, for example. On the other end of the `Flow`, a simple function called for each element collects the values one 
 by one. Between those two ends, various actions can be taken on the data (formatting strings, filtering the values, 
-combining values, etc).
+combining values, etc.).
 
 The great thing about `Flow`s is that they are _cold_, which means that nothing is calculated before the result is needed.
 This makes them perfect for fritz2's use case: 
@@ -247,14 +253,14 @@ have a look at the [official documentation](https://kotlinlang.org/docs/flow.htm
 As you have already learned from the [overview](#custom-handler), it often makes sense to write custom
 handlers for a dedicated task.
 
-There are three different variants of handler factories available which differ in the amount of parameters available
+There are three different variants of handler factories available which differ in the number of parameters available
 in the handle expression:
 
 | Factory                        | Parameters in handle-expression | Use case                                                                                                                                                                                                                                  |
 |--------------------------------|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `Store<T>.handle<Unit>`        | `state: T`                      | New state can only be generated from the old one or some external source. There is no information from the event source available. Typical use cases are resetting to initial state or clearing the store.                                |
 | `Store<T>.handle<A>`           | `state: T`, `action: A`         | New state can be based upon information passed from the event source. Typical use cases are updating some part of the overall state or adding or dropping a list item. The default handler `update` uses this, where its `A` is a `T`.    |
-| `Store<T>.handleAndEmit<A, E>` | `state: T`, `action: A`         | New state can be based upon information passed from the event source. Typical use cases are updating some part of the overall state or adding or dropping a list item. This handler ist a `Flow` itself one can `emit` some value `E` on. |
+| `Store<T>.handleAndEmit<A, E>` | `state: T`, `action: A`         | New state can be based upon information passed from the event source. Typical use cases are updating some part of the overall state or adding or dropping a list item. This handler is a `Flow` itself, on which one can `emit` some value `E`. |
 
 We will look at the first two of them here; the [emitting-handler](#emittinghandler---observer-pattern-for-handlers) 
 is a rather advanced topic and will be covered in another section.
@@ -344,7 +350,7 @@ render {
             +"Add Fritz"
             clicks.map {
                 // define a static person; in real life this might be created by user input
-                Person(1, "Fritz", setOf(Interest.Programming, Interest.History))
+                Person(1, "Fritz", listOf(Interest.Programming, Interest.History))
             } handledBy storedPersons.addPerson
             // In order to call `addPerson`, we need a `Flow<A>` as first parameter for `handledBy`
             // so the flow defines the action `A` which the handle-code will receive,
@@ -365,7 +371,7 @@ So our action consists of two parts:
 - the interest to add (information)
 
 For simple cases like this, a `Pair` is a sufficient choice to group the information. But of course you could also
-create a (data) class or any other kotlin feature that fits.
+create a (data) class or any other Kotlin feature that fits.
 
 ```kotlin
 val storedPersons = object : RootStore<List<Person>>(emptyList(), job = Job()) {
@@ -438,11 +444,11 @@ val clear: Handler<Unit> = handle { persons ->
 }
 ```
 
-There are other use-cases where the access to the old state is definitely needed, and therefore you always have access.
+There are other use cases where the access to the old state is definitely needed, and therefore you always have access.
 
 #### Complete Example
 
-Just to show you the final result en block:
+Just to show you the final result en bloc:
 ```kotlin
 val storedPersons = object : RootStore<List<Person>>(emptyList(), job = Job()) {
 
@@ -479,7 +485,7 @@ render {
         button {
             +"Add Fritz"
             clicks.map {
-                Person(1, "Fritz", setOf(Interest.Programming, Interest.History))
+                Person(1, "Fritz", listOf(Interest.Programming, Interest.History))
             } handledBy storedPersons.addPerson
         }
         button {
@@ -533,14 +539,14 @@ section {
 
 As a typical use case, consider an event that triggers more than one handler, often from different stores:
 ```kotlin
-// imagine one store for a `List<Person>` and one boolean store, that  
-showSection.renderIf({it}) {
+// imagine one store for a `List<Person>` (`storedPersons`) and one boolean store (`showSection`)
+showSection.data.renderIf({ it }) {
     section {
         button {
             +"Remove Fritz"
             clicks.map { 1 } handledBy { id ->
                 // call arbitrary handlers (or any other code!)
-                // this is guaranteed to be executed as a whole, even if the re-redendering is triggered first!
+                // this is guaranteed to be executed as a whole, even if the re-rendering is triggered first!
                 storedPersons.removePerson(id)
                 showSection.update(false)
             }
@@ -559,7 +565,7 @@ In those cases - often in some small local code area - it is totally fine to cus
 `storeOf`-factory.
 
 ```kotlin
-val storedPerson = storeOf(Person(1, "fritz2", emptySet()), job = Job())
+val storedPerson = storeOf(Person(1, "fritz2", emptyList()), job = Job())
 
 // define handler on some store object
 val addInterest = storedPerson.handle<Interest> { person, interest ->
@@ -574,13 +580,14 @@ render {
 }
 ```
 
-As the `Handler`-factory functions are extension functions, it is possible to extend a closed store-object.
+As the `Handler`-factory functions are public members of the `Store` interface, it is possible to extend a closed
+store-object.
 
 ### Connecting Stores to Each Other
 
 Most real-world applications contain multiple stores which need to be linked to properly react to model changes.
 
-To make your stores interconnect, fritz2 allows calling `Handlers` of others stores directly with or
+To make your stores interconnect, fritz2 allows calling `Handlers` of other stores directly with or
 without a parameter.
 ```kotlin
 object SaveStore : RootStore<String>("", job = Job()) {
@@ -589,7 +596,7 @@ object SaveStore : RootStore<String>("", job = Job()) {
 
 object InputStore : RootStore<String>("", job = Job()) { 
     val input = handle<String> { _, input ->
-        SaveStore.save(input) // call other store`s handler
+        SaveStore.save(input) // call other store's handler
         input // do not forget to return the new store state
     }
 }
@@ -647,7 +654,7 @@ That is why fritz2's `Store`s do not force you to group all your data into one b
 This freedom comes at a price: The job-handling cannot be managed automatically by the framework.
 This is however not as bad as it sounds.
 
-There are basically two different kind of stores which you have to deal with:
+There are basically two different kinds of stores which you have to deal with:
 - Global application stores that exist for the lifetime of an application.
 - Local stores that exist only within some reactively rendered UI-portion.
 
@@ -656,10 +663,10 @@ Job-handling for both types is really easy!
 #### Global Stores
 
 Often applications have one or more global `Store`s which hold all kinds of data needed to drive the 
-application. Imagine the current user, his authorities, user specific preferences, and possibly domain data, representing
+application. Imagine the current user, his authorities, user-specific preferences, and possibly domain data, representing
 the core content of your application - the customer of a CRM-application.
 
-Those data could and should be stored in application wide `Store`s at a global level.
+Those data could and should be stored in application-wide `Store`s at a global level.
 
 The most common use case is to define a `Store`-object that directly derives from `RootStore`, but any other construct
 is also suitable.
@@ -698,7 +705,7 @@ val storedFruits = storeOf<List<String>>(listOf("apple", "banana", "raspberry"),
 
 render {
     storedFruits.data.renderEach { fruit -> // a new `RenderContext` is created here
-        // some local store, tight to its reactively rendered context!
+        // some local store, tied to its reactively rendered context!
         val editStore = storeOf(false) // Look carefully: No explicit `job`-parameter needed!
         
         // further UI code...
@@ -709,9 +716,9 @@ render {
     }
 }
 ```
-Pay attention to the `storeOf`-factory function! This is an overloaded convenience variant defined onto
+Pay attention to the `storeOf`-factory function! This is an overloaded convenience variant defined on
 a `WithJob`-receiver. As the name suggests, `WithJob` holds a job, in this case the job of the `RenderContext`,
-which implements `WithJob`-interface. This way, the job of the created store is automatically shared with the 
+which implements the `WithJob`-interface. This way, the job of the created store is automatically shared with the 
 surrounding reactive context.
 
 :::info
@@ -730,7 +737,7 @@ render {
             //                                                   ^^^
             //                                                   refer to the nearest receiving RenderContext
             //                                                   and grab its job. You could also choose more
-            //                                                   precisely by refering to the labeled name:
+            //                                                   precisely by referring to the labeled name:
             //                                                   `this@renderEach.job`.
         }
     }
@@ -866,7 +873,7 @@ like `combine`, `flatMapLatest` and so on. Take a look at a possible solution wi
 ```kotlin
 button {
     +"Toggle"
-    clicks.combine(state.data) { _, value -> !value } handledBy state.update
+    clicks.combine(toggle.data) { _, value -> !value } handledBy toggle.update
 }
 ```
 
@@ -874,7 +881,7 @@ This looks far more complicated and clutters the UI code.
 
 ::: warning
 **Caution:** There are many situations where using `current` is just plainly wrong. Applying it in inappropriate situations
-might lead to subtle and hard to find errors!
+might lead to subtle and hard-to-find errors!
 
 Never use `current` inside a `render`-function body, for example.
 :::
@@ -950,13 +957,13 @@ val store = object : RootStore<String>("initial", job = Job()) { // "initial" is
 Large applications sometimes include a rather complex setup necessary to connect the main
 application store with lots of smaller subdomain-specific stores. As described within the 
 [section](/docs/createstores/#connecting-stores-to-each-other) about store connections, the `init`-block 
-of a store is a good place to setup the whole interaction.
+of a store is a good place to set up the whole interaction.
 
 If those init expressions grow too large, it is good practice to use `private` methods to organize them in a useful 
 manner. 
-But whaf if they need to be moved out of the `Store`-object? The 'handledBy'-function within a `RootStore` is 
+But what if they need to be moved out of the `Store`-object? The `handledBy`-function within a `RootStore` is 
 `protected` and can therefore only be used within the `RootStore` itself or any derived custom store-implementation. 
-A `RootStore` as receiver - e.g. using extension functions or apply/run - is not sufficient,
+A `RootStore` as receiver - e.g. using extension functions or apply/run - is not sufficient.
 If you explicitly want to use the store-job outside the `RootStore`, create an extension function with a `WithJob`
 receiver and call that function within the `RootStore` in a `WithJob`-context, which you create explicitly for the
 job of the store by `WithJob(job, ::errorHandler)`. Passing the store's `errorHandler` keeps the error handling of

@@ -14,7 +14,7 @@ When writing a Single Page Application (SPA), you might need a way to render a c
 This is called routing. fritz2 uses the hash-part of the url which starts with a `#`: `https://my.doma.in/path#hash`. 
 Url-parameters (`?`) are usually handled by the server, while url-hashes (`#`) are handled by the browser.
 
-fritz2 offers a general mechanism for using client-site routing in your SPA. 
+fritz2 offers a general mechanism for using client-side routing in your SPA. 
 It includes a class called `Router` which registers itself to listen for the specific dom-events of the hash changing. 
 Additionally, a `Router` needs a `Route` which is an interface you have to implement to use it:
 ```kotlin
@@ -28,7 +28,7 @@ A `Route` always has a default route to start with.
 It also needs a way to serialize and deserialize the url-hash string to a kotlin (data-)class and vice versa.
 
 To make this mechanism easier to use, we implemented two ways of handling routing in fritz2: 
-* `StringRoute` uses the url-hash how it is.
+* `StringRoute` uses the url-hash as it is.
 * `MapRoute` serializes and deserializes the url-hash to `Map<String,String>` where `&` is separating the entries.
 
 You can easily create a new instance of `Router` by using the global `routerOf()` function. 
@@ -59,7 +59,7 @@ render {
 ```
 
 ## MapRouter
-In bigger web-apps often need additional routing information when navigating to another site.
+Bigger web-apps often need additional routing information when navigating to another site.
 Here, use the `MapRouter` instead of the string router:
 ```kotlin
 val router = routerOf(mapOf("page" to "welcome", "foo" to "bar"), Job())
@@ -67,7 +67,7 @@ val router = routerOf(mapOf("page" to "welcome", "foo" to "bar"), Job())
 render {
     section {
         // use a child store for two-way data binding
-        val foo = router.map("foo")
+        val foo = router.mapByKey("foo")
         foo.update("bars")
 
         // or use special select() function where 'other' contains the rest 
@@ -92,7 +92,7 @@ and the rest of the route
 * `fun select(key: String, orElse: String): Flow<String>` extracts the value for a given `key` when available, otherwise 
 it returns `orElse`
 
-Or use the well-known `map()` function by providing a `key` to get a new `Store` to render its data and to handle updates.
+Or use the `mapByKey()` function by providing a `key` to get a new `Store` to render its data and to handle updates.
 
 If you want to use your own `Route` instead, try this:
 ```kotlin
@@ -121,9 +121,9 @@ fun main() {
 ```
 
 In more complex scenarios, it's common to create your own implementation of `Router` by using either the
-`StringRouter` or `MapRouter` as parent class:
+`Router` or `MapRouter` as parent class:
 ```kotlin
-object MyRouter : MapRouter(mapOf("page" to "overview")) {
+object MyRouter : MapRouter(mapOf("page" to "overview"), Job()) {
 
     val overview = handle {
         it + ("page" to "overview")
@@ -134,7 +134,7 @@ object MyRouter : MapRouter(mapOf("page" to "overview")) {
     }
 }
 ```
-This lets you create custom handlers inside your router to improve internal state managing, analogous to our `Store`s.
+This lets you create custom handlers inside your router to improve internal state management, analogous to our `Store`s.
 
 
 If you want to change your current route (e.g. when an event fires), 
@@ -153,7 +153,7 @@ router.navTo("pageA")
 ```
 Or call your own handlers in case you created any:
 ```kotlin
-object MyRouter : MapRouter(mapOf("page" to "overview")) {
+object MyRouter : MapRouter(mapOf("page" to "overview"), Job()) {
     val overview = handle { it + ("page" to "overview") }
     val details = handle<String> { route, id -> route + mapOf("page" to "details", "detailsId" to id) }
 }

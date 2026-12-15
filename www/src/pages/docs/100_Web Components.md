@@ -34,13 +34,13 @@ render {
 ### Import using Gradle
 
 If the component you want to use is published on [npm](https://www.npmjs.com/), you can add it as a dependency 
-in your `gradle.build.kts`:
+in your `build.gradle.kts`:
 ```kotlin
 dependencies {
     implementation(npm("@mat3e-ux/stars", "0.2.5"))
 }
 ```
-and import it in your Kotlin-Code:
+and import it in your Kotlin code:
 ```kotlin
 @JsNonModule
 @JsModule("@mat3e-ux/stars")
@@ -50,7 +50,7 @@ external object Stars
 Please see the [official documentation](https://kotlinlang.org/docs/js-modules.html#apply-jsmodule-to-packages) 
 for more details on this.
 
-For obvious reasons we cannot provide typesafe attributes for custom elements, 
+For obvious reasons, we cannot provide typesafe attributes for custom elements, 
 but you can implement an `HtmlTag` and provide an extension function for `RenderContext`:
 
 ```kotlin
@@ -89,9 +89,9 @@ fun main() {
 ```
 
 
-To react to the lifecycle of your component, you can override the according methods from the specification.
+To react to the lifecycle of your component, you can override the corresponding methods from the specification.
 
-Packaging (i.e. as an npm-package) and publishing is out of scope of this documentation.
+Packaging (e.g. as an npm-package) and publishing is out of scope of this documentation.
 
 To see it in action, please have a look at our [webcomponents example](/examples/webcomponent).
 

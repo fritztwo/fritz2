@@ -22,8 +22,8 @@ By clicking on an option or by using the [[↑]] and [[↓]] keys if the RadioGr
 an option can be selected. Only one option can be selected at a time; the previously selected option
 is automatically deselected accordingly.
 
-It is therefore mandatory to specify a data stream or a store  of a `List<T>` as data binding via the `value` property.
-The component supports two-way data binding, i.e. it reflects selected element from the outside by a `Flow<T>`
+It is therefore mandatory to specify a data stream or a store of type `T` as data binding via the `value` property.
+The component supports two-way data binding, i.e. it reflects a selected element from the outside by a `Flow<T>`
 but also emits the updated selection to the outside by some `Handler`.
 
 The available options are not injected directly into the component as parameter, but one at a time by calling the
@@ -184,7 +184,7 @@ radioGroup<HTMLFieldSetElement, Plan?>(tag = RenderContext::fieldset) {
         }
     }
 
-    checkboxGroupValidationMessages(tag = RenderContext::ul) {
+    radioGroupValidationMessages(tag = RenderContext::ul) {
         msgs.renderEach { li { +it.message } }
     }
 }
@@ -207,7 +207,7 @@ previously selected option.
 ### Summary / Sketch
 ```kotlin
 radioGroup<T>() {
-    val value: DatabindingPropert<T>
+    val value: DatabindingProperty<T>
 
     radioGroupLabel() { }
     radioGroupValidationMessages() {
@@ -265,7 +265,7 @@ Available in the scope of: `radioGroup`
 
 Parameters:
 - `option: T`: Mandatory option object that is to be managed by this option block.
-- `classes`, `scope`, `tag`, `initialize`
+- `classes`, `id`, `scope`, `tag`, `initialize`
 
 Default-Tag: `div`
 

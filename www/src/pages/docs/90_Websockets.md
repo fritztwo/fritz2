@@ -12,7 +12,7 @@ eleventyNavigation:
 
 fritz2 offers support for websockets you can use with different protocols. 
 
-First create a socket:
+First, create a socket:
  
 ```kotlin
 val websocket: Socket = websocket("ws://myserver:3333")
@@ -35,13 +35,13 @@ session.messages.body handledBy {
 session.send("Hello")
 ```
 
-As you can see, `Session` offers a `Flow` of `MessageEvent`s in messages. When a new message from the server arrives, 
-a new message pops up on the `Flow`. Get the content of the message with one of the following methods (depending on
+As you can see, `Session` offers a `Flow` of `MessageEvent`s in `messages`. When a new message from the server arrives, 
+a new message pops up on the `Flow`. Get the content of the message with one of the following properties (depending on
 content type):
-* `data(): Flow<Any?>`
-* `body(): Flow<String>`
-* `blob(): Flow<Blob>`
-* `arrayBuffer(): Flow<ArrayBuffer>`
+* `data: Flow<Any?>`
+* `body: Flow<String>`
+* `blob: Flow<Blob>`
+* `arrayBuffer: Flow<ArrayBuffer>`
 
 More information regarding the connection status is provided by the `Session` as `Flow`s:
 * `isConnecting: Flow<Boolean>`
@@ -59,27 +59,27 @@ throws a `SendException`.
 
 
 You can synchronize the content of a `Store` with a server via websockets. The following example defines an
-extension function `Store<Person>.syncWith(socket: Socket)`, which sends each change of the `Store`'s data to the
-server and updates the `Store` with each message received from the server:
+extension function `WithJob.syncWith(store: Store<Person>, socket: Socket)`, which sends each change of the `Store`'s
+data to the server and updates the `Store` with each message received from the server. The synchronization lives as
+long as the job of the `WithJob` context, in which it is started:
 
 ```kotlin
 @Lenses
 @Serializable
 data class Person(val name: String = "", val age: Int = -1, val _id: String = Id.next())
 
-fun Store<Person>.syncWith(socket: Socket) {
+fun WithJob.syncWith(store: Store<Person>, socket: Socket) {
     val session = socket.connect()
     var last: Person? = null
-    apply {
-        session.messages.body.map {
-            val received = Json.decodeFromString(Person.serializer(), it)
-            last = received
-            received
-        } handledBy this@syncWith.update
 
-        this@syncWith.data.drop(1) handledBy {
-            if (last != it) session.send(Json.encodeToString(Person.serializer(), it))
-        }
+    session.messages.body.map {
+        val received = Json.decodeFromString(Person.serializer(), it)
+        last = received
+        received
+    } handledBy store.update
+
+    store.data.drop(1) handledBy {
+        if (last != it) session.send(Json.encodeToString(Person.serializer(), it))
     }
 }
 
@@ -87,12 +87,13 @@ val socket = websocket("ws://...")
 
 val entityStore = object : RootStore<Person>(Person(), job = Job()) {
     init {
-        syncWith(socket)
+        // bind the synchronization explicitly to the job of this store
+        WithJob(job, ::errorHandler).syncWith(this, socket)
     }
     // your handlers...
 }
 ```
 
 When the model in the `Store` changes, it will be sent to the server via Websockets, and vice versa of course.
-For a full working example have a look at the (archived) [Ktor Chat](https://github.com/jamowei/fritz2-ktor-chat) 
+For a full working example, have a look at the (archived) [Ktor Chat](https://github.com/jamowei/fritz2-ktor-chat) 
 project.
