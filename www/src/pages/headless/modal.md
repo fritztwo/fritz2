@@ -166,6 +166,45 @@ modal {
 }
 ```
 
+## Waiting for a Result
+
+A modal can also be shown from a `suspend` function that waits until the user has decided. There is no surrounding
+`RenderContext` here, so the function creates its own job and cancels it as soon as the result is there. Cancelling
+the job also removes the modal: the data binding ends together with the job, and the modal removes itself from the
+DOM when its data binding ends. Without cancelling, each call would leave a modal behind whose connections never end.
+
+```kotlin
+suspend fun askUser(question: String): Boolean {
+    val job: Job = Job()
+    val answer: CompletableDeferred<Boolean> = CompletableDeferred()
+
+    modal(job) {
+        openState(storeOf(true, job))
+        modalPanel {
+            p { +question }
+            button {
+                type("button")
+                +"Yes"
+                clicks handledBy { answer.complete(true) }
+            }
+            button {
+                type("button")
+                +"No"
+                clicks handledBy { answer.complete(false) }
+            }
+        }
+    }
+
+    try {
+        return answer.await()
+    } finally {
+        job.cancel() // ends all connections of the modal and removes it, also if the caller is cancelled
+    }
+}
+```
+
+`modal(Job())` compiles as well, but leaves the modal and its connections behind after each call.
+
 ## Mouse Interaction
 
 By default, no mouse interaction is supported through the modal dialog. Typically, within the modal dialog there should
