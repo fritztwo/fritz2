@@ -17,9 +17,9 @@ demoHeight: 28rem
 ## Basic Example
 
 To create a modal dialog, the `modal` factory function must be called. Since this does not render anything per se, it
-does not get any of the standard parameters as a big exception. The topmost visible structure is created by
-`modalPanel` factory function. Within its scope, the complete content of the modal window including the so-called
-overlay area (`modalOverlay`) is created.
+does not get the standard parameters `classes`, `scope` and `tag` as a big exception, but only an optional `id`.
+The topmost visible structure is created by the `modalPanel` factory function. Within its scope, the complete content
+of the modal window including the so-called overlay area (`modalOverlay`) is created.
 
 Boolean data binding must always be specified, since the opening of a modal dialog can only be triggered by an external
 upcoming event, e.g. by clicking on a button.
@@ -42,7 +42,7 @@ modal {
         }
         div {
             p { +"I am some modal dialog! Press Cancel to exit."}
-            // you should at lease add one focusable element to the modal!
+            // you should at least add one focusable element to the modal!
             button {
                 type("button")
                 +"Cancel"
@@ -64,8 +64,8 @@ In order to prevent interaction with the rest of the application via keyboard in
 so-called focus trap by default. Therefore, the focus will cycle through all the focusable elements using [[Tab]]
 without leaving the modal panel.
 
-For this reason there should always be at least one focusable element in the modal window. If there is no focusable
-element found, a warning should appear in the log:
+For this reason there should always be at least one focusable element in the modal window. If no focusable
+element is found, a warning appears in the log:
 ```text
 There are no focusable elements inside the focus-trap!
 ```
@@ -202,7 +202,7 @@ modal() {
 
 ### modal
 
-Parameters: **no**
+Parameters: `id`, `initialize`
 
 Default-Tag: No tag is rendered!
 
@@ -212,9 +212,9 @@ Default-Tag: No tag is rendered!
 | `setInitialFocus`  | `InitialFocus`                 | If `InsistToSet` (default), the focus is set to the first focusable DOM element or the element marked with [`setInitialFocus()`](#focus-management). |
 | `openState`        | `DatabindingProperty<Boolean>` | Mandatory (two-way) data binding for opening and closing.                                                                                            |
 | `opened`           | `Flow<Boolean>`                | Data stream that provides Boolean values related to the "open" state. Quite useless within a modal, as it is always `true`                           |
-| `close`            | `SimpleHandler<Unit>`          | Handler to close the list box from inside.                                                                                                           |
-| `open`             | `SimpleHandler<Unit>`          | handler to open; does not make sense to use within a modal!                                                                                          |
-| `toggle`           | `SimpleHandler<Unit>`          | handler for switching between open and closed; does not make sense to use within a modal.                                                            |
+| `close`            | `SimpleHandler<Unit>`          | Handler to close the modal from inside.                                                                                                              |
+| `open`             | `SimpleHandler<Unit>`          | Handler to open; does not make sense to use within a modal!                                                                                          |
+| `toggle`           | `SimpleHandler<Unit>`          | Handler for switching between open and closed; does not make sense to use within a modal.                                                            |
 
 
 ### modalPanel

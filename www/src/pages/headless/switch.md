@@ -46,10 +46,10 @@ appropriate information. It is possible to provide more than one description.
     switchWithLabel {
         value(switchState)
         span {
-            switchLabel(tag = RenderContext::span) { //default tag ist ``label``
+            switchLabel(tag = RenderContext::span) { // default tag is `label`
                 +"Available to hire"
             }
-            switchDescription(tag = RenderContext::span) { //default tag ist ``p``
+            switchDescription(tag = RenderContext::span) { // default tag is `span`
                 +"Nulla amet tempus sit accumsan."
             }
         }
@@ -85,8 +85,8 @@ switch {
 
 ## Mouse Interaction
 
-Clicking on an element created with ``switch``, ``switchWithLabel`` or ``switchLabel`` toggles between the
-both states back and forth.
+Clicking on an element created with ``switch``, ``switchToggle`` or ``switchLabel`` toggles back and forth
+between the two states.
 
 ## Keyboard Interaction
 

@@ -11,7 +11,7 @@ eleventyNavigation:
     classes: "font-bold capitalize"
 ---
 
-Instead of the classic approach of providing taylor-made, fully functional, and styled components,
+Instead of the classic approach of providing tailor-made, fully functional, and styled components,
 fritz2 takes a different approach: so-called headless components.
 
 They represent a modular system which empowers the user to easily build user interfaces supporting typical
@@ -80,7 +80,7 @@ someComponent(/* params */) {
     // Scope of `someComponent` == a `Tag` + specific extra props (`initialize`-Parameter)
 
     someBrick(/* params */) {
-        // Scope of `SomeBrick` == a `Tag` + specific extra props + props from outer Scope (`initialize`-Parameter)
+        // Scope of `someBrick` == a `Tag` + specific extra props + props from outer Scope (`initialize`-Parameter)
     }
 }
 ```
@@ -171,20 +171,20 @@ the component's scope.
 
 Other examples can be found in the various `Toggle` blocks (e.g.
 [checkboxGroupOptionToggle](/headless/checkboxgroup/#checkboxgroupoptiontoggle)), which automatically select or deselect items
-based on defined user inputs. The user needs do no more than applying these bricks accordingly in his component.
+based on defined user inputs. The user needs to do no more than apply these bricks accordingly in their component.
 
 ### Determine the `Tag` to be generated in Factory Functions
 
 The headless components and their bricks always offer a default type for the `Tag` to be generated. However, in order to
-achieve the greatest possible flexibility, the user can freely to choose the type of tag to generate something that is 
+achieve the greatest possible flexibility, the user can freely choose the type of tag to generate something that is 
 semantically appropriate for the specific context.
 
-Again, the `Label` attributes can serve as an example. They mostly generate HTML
+Again, the `Label` bricks can serve as an example. They mostly generate HTML
 `label`-tags - however, simply specifying the `tag` parameter is enough to override this behavior:
 
 ```kotlin
 inputField() {
-    inputFieldLabel(tag = RenderContext::span) { // Scope of `HTMLSpanElement`
+    inputLabel(tag = RenderContext::span) { // Scope of `HTMLSpanElement`
         +"Label Text"
     }
 }
@@ -198,9 +198,9 @@ result.
 
 ```kotlin
 inputField() {
-    inputFieldLabel("text-indigo-500 p-8 mh-4") {
-        //           ^^^^^^^^^^^^^^^^^^^^^^^^
-        //           Some Styling, almost always first parameter
+    inputLabel("text-indigo-500 p-8 mh-4") {
+        //      ^^^^^^^^^^^^^^^^^^^^^^^^
+        //      Some Styling, almost always first parameter
         +"Label Text"
     }
 }
@@ -317,7 +317,7 @@ class SomeSpecificComponent {
         someHeadlessComponent() {
 
             // transfer data into the headless component which requires it
-            user.use(this@SomeSpecificComponent.user.value)
+            this@SomeSpecificComponent.user.value?.let { user.use(it) }
 
             someBrick() {
                 // `someBrick` might check if `user.isSet` and use some default fallback data by itself
@@ -355,7 +355,7 @@ This property requires the following parameters via `invoke`:
   react.
 - `messages: Flow<List<ComponentValidationMessage>>? = null`: This data stream allows for the optional propagation of
   validation messages. Many headless components already support this aspect natively.
-- `handler: ((Flow<T>) -> Unit)? = null`: An optional handler that defines how the component propagates internally made
+- `handler: (WithJob.(Flow<T>) -> Unit)? = null`: An optional handler that defines how the component propagates internally made
   changes to the outside world.
 
 Since all this information can be derived from a `Store`, the property offers a corresponding overloaded `invoke`
@@ -386,11 +386,12 @@ be it through structures in the DOM, or through reacting to events, or even gene
 In case of a hook, the effect is precisely the configuration that must be specified by the user, but is applied by the 
 headless component or brick in a specific place or situation.
 
-Therefore, it makes sense to choose a `Property` as the base interface: The public API for setting the effect works in
+Therefore, it makes sense to choose a `Property` as the base class: The public API for setting the effect works in
 the same way as all other configurations thanks to the property concept. The effect itself, on the other hand, is
 designed to be applicable as extension function on a `Tag` with some payload parameter, so it can be called anywhere
-within the `RenderContext`. On top of that, the effect also has a generic return type, so that the latter can be
-processed further if needed. The signature looks like this: `typealias Effect<C, R, P> = C.(P) -> R`
+within the `RenderContext`. On top of that, the effect also gets an optional expression with the generic result type
+as receiver (set via the hook's `also` function), so that the result can be processed further if needed. The signature
+looks like this: `typealias Effect<C, R, P> = C.(P, (R.() -> Unit)?) -> Unit`
 
 This allows the effect to handle all facets of a UI within the DOM.
 
@@ -402,16 +403,16 @@ dedicated `invoke` functions that create the specific effect accordingly and put
 the `Property`:
 
 ```kotlin
-class LabelHook : Hook<HTMLElement, Unit, Unit>() {
+class LabelHook : Hook<RenderContext, Unit, Unit>() {
     operator fun invoke(content: String) = this.apply {
-        this.value = {
+        this.value = { _, _ ->
             // render static content into a label
             label { +content }
         }
     }
 
     operator fun invoke(content: Flow<String>) = this.apply {
-        this.value = {
+        this.value = { _, _ ->
             // render dynamic content into a label
             label { content.renderText() }
         }
@@ -439,7 +440,7 @@ class SomeComponent {
 }
 
 // the user can configure the hook with static content
-someCoponent {
+someComponent {
     label("Hooks are great!")
 }
 
@@ -466,16 +467,16 @@ or a popup appears ([PopOver](popover)). These components implement the abstract
 In the scope of these components, there are various `Flow`s and `Handler`s available for reacting to or manipulating 
 the open-state of the component:
 
-| Scope property | Typ                              | Description                                                           |
+| Scope property | Type                             | Description                                                           |
 |----------------|----------------------------------|-----------------------------------------------------------------------|
 | `openState`    | `DatabindingProperty<Boolean>`   | Optional (two-way) data binding for opening and closing.              |
 | `opened`       | `Flow<Boolean>`                  | Data stream that provides Boolean values related to the "open" state. |
-| `close`        | `SimpleHandler<Unit>`            | Handler to close the disclosure from inside.                          |
+| `close`        | `SimpleHandler<Unit>`            | Handler to close the component from inside.                           |
 | `open`         | `SimpleHandler<Unit>`            | Handler to open.                                                      |
 | `toggle`       | `SimpleHandler<Unit>`            | Handler for switching between open and closed.                        |
 
 The open state of such a component can be set via the data binding property `openState`, e.g. to an external `Store`
-or `Flow`. This can be used, for example, to control the visibility of the selection list of a `listbox` divergent from the standard behavior, e.g. always kept open:
+or `Flow`. This can be used, for example, to control the visibility of the selection list of a `listbox` differently from the standard behavior, e.g. always kept open:
 
 ```kotlin
 listbox<String> {
@@ -495,7 +496,7 @@ listbox<String> {
 
 ### Floating Content - PopUpPanel
 
-Some bricks of the headless components (e.g. the `popOverPanel` or the `listboxItem`) are positioned dynamically
+Some bricks of the headless components (e.g. the `popOverPanel` or the `listboxItems`) are positioned dynamically
 and hover over the rest of the content. These are often faded in and out dynamically.
 
 These blocks are implemented using the library [Floating UI](https://floating-ui.com/). Accordingly, they offer a unified 
@@ -504,16 +505,16 @@ configuration interface to the most important attributes.
 The following configurations are available in the scope of such a brick that implements the abstract class `PopUpPanel`
 in order to influence the positioning of the content:
 
-| Scope property | Typ                 | Description                                                                                                                                                         |
+| Scope property | Type                | Description                                                                                                                                                         |
 |----------------|---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `size`         | `PopUpPanelSize`    | Defines the width restrictions of the building block, e.g. `PopUpPanelSize.Min`, `PopUpPanelSize.Max`, etc.                                                         |
-| `placement`    | `PlacementValues`   | Defines the position of the building block, e.g. `PlacementValues.top`, `PlacementValues.bottom`, etc.                                                              |
-| `strategy`     | `Strategy`          | Determines whether the block should be positioned `absolute` (default) or `fixed`.                                                                                  |
+| `size`         | `PopUpPanelSize`    | Defines the width restrictions of the building block, e.g. `PopUpPanelSize.Min`, `PopUpPanelSize.Max`, `PopUpPanelSize.None` (default), etc.                        |
+| `placement`    | `Placement`         | Defines the position of the building block, e.g. `PlacementValues.top`, `PlacementValues.bottom` (default), etc.                                                    |
+| `strategy`     | `Strategy`          | Determines whether the block should be positioned `absolute` or `fixed` (default).                                                                                  |
 | `middleware`   | `Array<Middleware>` | Middleware are plain objects that modify the positioning coordinates in some fashion, or provide useful data for rendering, as calculated by the positioning cycle. |
 
 In addition, an arrow can be added pointing to the reference element. By default, the arrow is 8 pixels wide and
 inherits the background color of the panel. You are recommended to only change its `width` or `height` by providing
-any valid CSS expression for that for its `size`parameter. Alongside of changing the size, you usually also have to 
+any valid CSS expression for that for its `size` parameter. Alongside of changing the size, you usually also have to 
 adapt the `offset` too, so there is also a parameter to provide the value in pixels:
 
 ```kotlin
@@ -525,11 +526,11 @@ popOverPanel("bg-gray-200") {
 
 ### Portalling
 
-Headless Components, which are rendered as a overlay above other elements are rendered using a portalling mechanism. 
-With portalling the Element is not rendered in-place, instead it is rendered in a `portalRoot`, which is a container 
-at the end of the Document-Body. 
+Headless components which are rendered as an overlay above other elements use a portalling mechanism. 
+With portalling, the element is not rendered in-place; instead, it is rendered in a `portalRoot`, which is a container 
+at the end of the document body. 
 
-To use portalling we have to render the portalRoot manually in our main `render {}` Block like this:
+To use portalling, we have to render the `portalRoot` manually in our main `render {}` block like this:
 
 ```kotlin
 fun main() {
@@ -544,10 +545,10 @@ fun main() {
 }
 ```
 
-Portalling is already implemented in the Headless-Components `listBox`, `menu`, `modal`, `popOver`, `toast` 
-and `tooltip`. If your are using one of these components, you have only to render the `portalRoot` like above.
+Portalling is already implemented in the headless components `combobox`, `listbox`, `menu`, `modal`, `popOver`, `toast` 
+and `tooltip`. If you are using one of these components, you only have to render the `portalRoot` like above.
 
-For custom components you have to wrap your render code with a `portal` like this:
+For custom components, you have to wrap your render code with a `portal` like this:
 ```kotlin
 fun Tag<HTMLElement>.myCustomOverlay() = portal { close: suspend (Unit) -> Unit -> // a handler to close the portal 
     // ...

@@ -16,7 +16,7 @@ demoHeight: 18rem
 
 ## Basic Example
 
-Adding a tooltip to an existing `Tag` (a standard HTML-tag or one built by a headless component) is straight forward.
+Adding a tooltip to an existing `Tag` (a standard HTML-tag or one built by a headless component) is straightforward.
 Just call the `tooltip`-factory function on the `Tag` you want to describe:
 
 ````kotlin
@@ -27,11 +27,11 @@ button {
 }
 ````
 
-Of course you can style your tooltip by adding css-classes, add an id and specify the `Tag` that is rendered, like you
-are used to by other headless components, in case you don't want a `HTMLDivElement`.
+Of course, you can style your tooltip by adding CSS classes, add an id and specify the `Tag` that is rendered, like you
+are used to from other headless components, in case you don't want an `HTMLDivElement`.
 
 ::: warning
-**Beware:** The `tooltip`-function should be called, when the `Tag` it is called on has already been added to it's
+**Beware:** The `tooltip`-function should be called, when the `Tag` it is called on has already been added to its
 parent in the DOM. Therefore, call it on the result of the factory function used to create the `Tag` you want to
 describe - either directly or using a scope-method like `apply`.
 :::
@@ -43,22 +43,25 @@ Do not forget to include a `portalRoot()`-call at the end of your initial `Rende
 
 ## Transitions
 
-Showing and hiding the tooltip can easily be animated with the help of `transition`:
+Showing and hiding the tooltip can easily be animated with the help of `transition`. The tooltip shows up while the
+mouse is over its reference element, so the same events control the transition:
 
 ```kotlin
-button {
+val reference = button {
     + "some button"
-}.tooltip {
+}
+
+reference.tooltip {
     +"some description"
 
     transition(
-        opened,
+        merge(reference.mouseenters.map { true }, reference.mouseleaves.map { false }),
         enter = "transition duration-100 ease-out",
         enterStart = "opacity-0",
         enterEnd = "opacity-100",
         leave = "transition duration-100 ease-in",
         leaveStart = "opacity-100",
-        leaveEnde = "opacity-0"
+        leaveEnd = "opacity-0"
     )
 }
 ```
@@ -66,7 +69,7 @@ button {
 ## Positioning
 
 A `tooltip` is a [`PopUpPanel`](/headless/#floating-content---popuppanel) and therefore provides in its scope some
-configuration options, e.g. to control the position or distance of the tooltip box from the  reference element:
+configuration options, e.g. to control the position or distance of the tooltip box from the reference element:
 
 ```kotlin
 button {
@@ -92,7 +95,7 @@ button {
 }
 ```
 
-By default, the arrow is 8 pixels wide and inherits the background-color from the `tooltip` but its size and offset can
+By default, the arrow is 8 pixels wide and inherits the background-color from the `tooltip`, but its size and offset can
 be adapted:
 
 ```kotlin
@@ -102,7 +105,7 @@ arrow("h-3 w-3", 8)
 
 ## Mouse Interaction
 
-The `tooltip` is show whenever the mouse enters the `Tag` it is called on and is hidden again, when the mouse leaves
+The `tooltip` is shown whenever the mouse enters the `Tag` it is called on and is hidden again when the mouse leaves
 the `Tag`.
 
 ## API
@@ -112,13 +115,12 @@ the `Tag`.
 ```kotlin
 Tag<HTMLElement>.tooltip() {
     // inherited by `PopUpPanel`
+    var size: PopUpPanelSize
     var placement: Placement
     var strategy: Strategy
-    var flip: Boolean
-    var skidding: Int
-    var distance: int
-
-    arrow()
+    var middleware: Array<Middleware>
+    fun addMiddleware(middleware: Middleware): Unit
+    fun arrow(size: String = "popup-arrow-default", offset: Int = 5): Unit
 }
 ```
 
@@ -129,10 +131,9 @@ Parameters: `classes`, `id`, `scope`, `tag`, `initialize`
 
 Default-Tag: `div`
 
-| Scope property  | Typ         | Description                                                                                                                                                                                                                 |
-|-------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `placement` | `Placement` | Defines the position of the building block, e.g. `Placement.top`, `Placement.bottomRight`, etc. Default is `Placement.auto`. The presumably best position is determined automatically based on the available visible space. |
-| `strategy`  | `Strategy`  | Determines whether the block should be positioned `absolute` (default) or `fixed`.                                                                                                                                          |
-| `flip`      | `Boolean`   | If the block comes too close to the edge of the visible area, the position automatically changes to the other side if more space is available there.                                                                        |
-| `skidding`  | `Int`       | Defines the shifting of the tooltip along the reference element in pixels. The default value is 0.                                                                                                                          |
-| `distance`  | `Int`       | Defines the distance of the distance from the reference element in pixels. The default value is 10.                                                                                                                         |
+| Scope property | Typ                 | Description                                                                                                                                                                                     |
+|----------------|---------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `size`         | `PopUpPanelSize`    | Defines the width restriction of the tooltip relative to the reference element: `PopUpPanelSize.Min`, `Max`, `Exact` or `None`. Default is `PopUpPanelSize.None`.                              |
+| `placement`    | `Placement`         | Defines the position of the building block, e.g. `PlacementValues.top`, `PlacementValues.bottomStart`, etc. Default is `PlacementValues.bottom`.                                               |
+| `strategy`     | `Strategy`          | Determines whether the block should be positioned `StrategyValues.absolute` or `StrategyValues.fixed` (default).                                                                              |
+| `middleware`   | `Array<Middleware>` | [Floating UI](https://floating-ui.com/docs/middleware) middlewares that modify the positioning. Contains `flip()` by default; add further ones like `offset(10)` for the distance via `addMiddleware`. |

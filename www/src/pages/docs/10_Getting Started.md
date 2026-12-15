@@ -11,7 +11,7 @@ eleventyNavigation:
 ---
 ## Create a Project
 
-To use fritz2, set up a Kotlin multiplatform-project using one of these options:
+To use fritz2, set up a Kotlin multiplatform project using one of these options:
 * [Clone our template from GitHub](https://github.com/fritztwo/fritz2-template)
 * If you want to use fritz2 together with [tailwindcss](https://tailwindcss.com/) for the styling, clone
   our [tailwind specific template](https://github.com/fritztwo/fritz2-tailwind-template) from GitHub instead.
@@ -113,7 +113,7 @@ When using the Kotlin Multiplatform project structure, we recommend organizing y
 └── settings.gradle.kts  (project name)
 ```
 
-The `index.html` is just a normal web-page. Be sure to include the resulting script-file from your KotlinJS-build.
+The `index.html` is just a normal web page. Be sure to include the resulting script-file from your KotlinJS-build.
 You can mark an element of your choice with an id (or use the body by default) to later render your fritz2 tags to it:
 
 ```html
