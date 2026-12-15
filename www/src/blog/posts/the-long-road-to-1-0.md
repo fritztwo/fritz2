@@ -27,7 +27,7 @@ teaser: true
 
 In November 2019, Jens Stegemann committed the first lines of what would become fritz2. Together, Jens and Jan
 Weidenhaupt wanted to solve a very practical problem at a large German insurance company: one language for backend
-*and* frontend. Kotlin's multiplatform vision promised exactly that, there was only one
+*and* frontend. Kotlin's multiplatform vision promised exactly that; there was only one
 catch: it was barely in alpha, and there simply was no web framework built on top of it. So they wrote one.
 
 It is easy to forget how bleeding edge this was. The very first build used Kotlin 1.3.60, the JavaScript backend was
@@ -172,7 +172,7 @@ years. Every single contribution made fritz2 better.
 - **Stability first:** fixing bugs quickly and staying current with new Kotlin releases.
 - **Headless components:** this is where we see the most potential. We want to add new components, revisit the
   existing ones and improve accessibility further, with better ARIA support and keyboard handling.
-- **Lenses and stores:** We have ideas for making the lenses generator more capable and the stores even more
+- **Lenses and stores:** we have ideas for making the lenses generator more capable and the stores even more
   convenient, without giving up explicit lifecycles.
 - **Documentation:** more examples and guides on building your own component library on top of headless.
 
