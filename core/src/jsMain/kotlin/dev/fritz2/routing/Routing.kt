@@ -17,26 +17,26 @@ import org.w3c.dom.events.Event
  * Creates a new simple [String] based [Router]
  *
  * @param default default route
- * @param job Job to be used by the [Router]
+ * @param job Job to be used by the [Router], it defines how long the [Router] lives
  */
-fun routerOf(default: String = "", job: Job = Job()): Router<String> = Router(StringRoute(default), job)
+fun routerOf(default: String = "", job: Job): Router<String> = Router(StringRoute(default), job)
 
 /**
  * Creates a new [Map] based [Router]
  *
  * @param default default route
- * @param job Job to be used by the [Router]
+ * @param job Job to be used by the [Router], it defines how long the [Router] lives
  */
-fun routerOf(default: Map<String, String> = emptyMap(), job: Job = Job()) = MapRouter(default, job)
+fun routerOf(default: Map<String, String> = emptyMap(), job: Job) = MapRouter(default, job)
 
 /**
  * Creates a new type based [Router].
  * Therefore, the given type must implement the [Route] interface.
  *
  * @param default default route
- * @param job Job to be used by the [Router]
+ * @param job Job to be used by the [Router], it defines how long the [Router] lives
  */
-fun <T> routerOf(default: Route<T>, job: Job = Job()): Router<T> = Router(default, job)
+fun <T> routerOf(default: Route<T>, job: Job): Router<T> = Router(default, job)
 
 /**
  * Router register the event-listener for hashchange-event and
@@ -45,7 +45,7 @@ fun <T> routerOf(default: Route<T>, job: Job = Job()): Router<T> = Router(defaul
  *
  * @param T type to marshal and unmarshal
  * @property defaultRoute default route to use when page is called and no hash is set
- * @param job Job to be used by the [Router]
+ * @param job Job to be used by the [Router], it defines how long the [Router] lives
  */
 open class Router<T>(
     private val defaultRoute: Route<T>,
@@ -102,7 +102,7 @@ open class Router<T>(
  * Represents the current [Route] as [Map] of [String]s.
  *
  * @param defaultRoute default [Route] to start with.
- * @param job Job to be used by the [Router]
+ * @param job Job to be used by the [Router], it defines how long the [Router] lives
  */
 open class MapRouter(defaultRoute: Map<String, String> = emptyMap(), job: Job) :
     Router<Map<String, String>>(MapRoute(defaultRoute), job) {

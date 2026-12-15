@@ -17,7 +17,9 @@ demoHeight: 28rem
 ## Basic Example
 
 To create a modal dialog, the `modal` factory function must be called. Since this does not render anything per se, it
-does not get any of the standard parameters as a big exception. The topmost visible structure is created by
+does not get any of the standard parameters as a big exception. Called within a `RenderContext`, the modal uses the
+job of that context, so it ends together with the surrounding content, e.g. on re-rendering. Outside of a
+`RenderContext`, pass the job explicitly by `modal(job) { … }`. The topmost visible structure is created by
 `modalPanel` factory function. Within its scope, the complete content of the modal window including the so-called
 overlay area (`modalOverlay`) is created.
 
@@ -202,7 +204,7 @@ modal() {
 
 ### modal
 
-Parameters: **no**
+Parameters: `id` and, only outside of a `RenderContext`, a mandatory `job`, which defines how long the modal lives.
 
 Default-Tag: No tag is rendered!
 

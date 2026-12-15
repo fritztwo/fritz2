@@ -15,13 +15,13 @@ import org.w3c.dom.*
  * Use [modal] functions to create an instance, set up the needed [Hook]s or [Property]s and refine the
  * component by using the further factory methods offered by this class.
  *
+ * The given [job] defines how long the [Modal] lives: all its connections end, when the [job] is cancelled.
+ *
  * For more information refer to the [official documentation](https://www.fritz2.dev/headless/modal/)
  */
-class Modal(id: String?) : OpenClose() {
+class Modal(override val job: Job, id: String?) : OpenClose() {
 
     val componentId: String by lazy { id ?: Id.next() }
-
-    override val job: Job = Job()
 
     var restoreFocus: Boolean = true
     var setInitialFocus: InitialFocus = InitialFocus.InsistToSet
@@ -243,13 +243,40 @@ class Modal(id: String?) : OpenClose() {
  * }
  * ```
  *
+ * The [Modal] uses the job of this [RenderContext], so it ends with the surrounding content, e.g. on re-rendering.
+ * Outside of a [RenderContext], use the overload with an explicit `job` parameter.
+ *
+ * For more information refer to the [official documentation](https://www.fritz2.dev/headless/modal/#modal)
+ */
+fun RenderContext.modal(
+    id: String? = null,
+    initialize: Modal.() -> Unit
+): Unit = modal(job, id, initialize)
+
+/**
+ * Factory function to create a [Modal] with an explicitly given [job].
+ *
+ * The [job] defines how long the [Modal] lives, so the decision is visible at the call site:
+ * ```kotlin
+ * object Dialogs {
+ *     private val job: Job = Job()
+ *
+ *     fun confirm(): Unit = modal(job) {
+ *         modalPanel { /* ... */ }
+ *     }
+ * }
+ * ```
+ *
+ * Inside a [RenderContext], use the overload without the `job` parameter, which takes the job of the context.
+ *
  * For more information refer to the [official documentation](https://www.fritz2.dev/headless/modal/#modal)
  */
 fun modal(
+    job: Job,
     id: String? = null,
     initialize: Modal.() -> Unit
 ) {
-    Modal(id).run {
+    Modal(job, id).run {
         initialize(this)
         init()
     }

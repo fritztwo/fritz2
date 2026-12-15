@@ -6,6 +6,7 @@ import dev.fritz2.headlessdemo.components.*
 import dev.fritz2.headless.foundation.portalRoot
 import dev.fritz2.headlessdemo.foundation.testTrapFocus
 import dev.fritz2.routing.routerOf
+import kotlinx.coroutines.Job
 
 sealed interface Page {
     val content: RenderContext.() -> Unit
@@ -137,7 +138,7 @@ fun RenderContext.overview() {
 fun main() {
     js("require('./styles.css')")
 
-    val router = routerOf("")
+    val router = routerOf("", Job())
 
     render {
         main(
