@@ -8,7 +8,7 @@ plugins {
 
 kotlin {
     jvm()
-    js(IR).browser { }
+    js().browser { }
     sourceSets {
         jsMain {
             dependencies {

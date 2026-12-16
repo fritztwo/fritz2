@@ -12,7 +12,7 @@ ksp {
 }
 
 kotlin {
-    js(IR) {
+    js {
         browser()
     }.binaries.executable()
     jvm {
@@ -41,6 +41,8 @@ kotlin {
                 implementation(libs.assertj.core)
                 implementation(libs.zacsweers.kctfork.core)
                 implementation(libs.zacsweers.kctfork.ksp)
+                // used by the sources compiled in the tests; came only transitively by kctfork before
+                implementation(libs.kotlinx.serialization.json)
             }
         }
     }
