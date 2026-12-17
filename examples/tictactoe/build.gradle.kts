@@ -14,7 +14,7 @@ repositories {
 
 kotlin {
     jvm() // needed for kspCommonMainMetadata
-    js(IR) {
+    js {
         browser {
             webpackTask {
                 cssSupport {
@@ -42,8 +42,9 @@ dependencies {
     kspCommonMainMetadata(project(":lenses-annotation-processor"))
 }
 
-project.tasks.withType(KotlinCompilationTask::class.java).configureEach {
-    if(name != "kspCommonMainKotlinMetadata") {
+// KSP tasks are no compilation tasks since KSP2, but read the generated sources of `commonMain` as well
+project.tasks.matching { it is KotlinCompilationTask<*> || it.name.startsWith("ksp") }.configureEach {
+    if (name != "kspCommonMainKotlinMetadata") {
         dependsOn("kspCommonMainKotlinMetadata")
     }
 }

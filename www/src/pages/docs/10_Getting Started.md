@@ -41,7 +41,7 @@ val fritz2Version = "{{ fritz2.version }}"
 
 kotlin {
     jvm()
-    js(IR) {
+    js {
         browser()
     }.binaries.executable()
 
@@ -69,8 +69,9 @@ dependencies {
     kspCommonMainMetadata("dev.fritz2:lenses-annotation-processor:$fritz2Version")
 }
 
-project.tasks.withType(KotlinCompilationTask::class.java).configureEach {
-    if(name != "kspCommonMainKotlinMetadata") {
+// all compilations and KSP tasks need the generated lenses of `commonMain`
+project.tasks.matching { it is KotlinCompilationTask<*> || it.name.startsWith("ksp") }.configureEach {
+    if (name != "kspCommonMainKotlinMetadata") {
         dependsOn("kspCommonMainKotlinMetadata")
     }
 }
