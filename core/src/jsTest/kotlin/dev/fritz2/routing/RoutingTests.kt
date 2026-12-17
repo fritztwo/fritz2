@@ -22,7 +22,7 @@ class RoutingTests {
 
         val defaultRoute = ""
 
-        val router = routerOf(defaultRoute)
+        val router = routerOf(defaultRoute, job)
         val testRange = 0..2
         val testId = Id.next()
         val buttons = testRange.map { "btn-${Id.next()}" to "page$it" }
@@ -65,7 +65,7 @@ class RoutingTests {
         val btnKey = "btn"
         val defaultRoute = mapOf(pageKey to "start", btnKey to "")
 
-        val router = routerOf(defaultRoute)
+        val router = routerOf(defaultRoute, job)
 
         val testRange = 0..2
         val pageId = "page-${Id.next()}"
@@ -114,7 +114,7 @@ class RoutingTests {
         
         window.location.hash = ""
 
-        val router = routerOf(mapOf("test" to "123"))
+        val router = routerOf(mapOf("test" to "123"), job)
 
         val divId = "div-${Id.next()}"
 
@@ -136,7 +136,7 @@ class RoutingTests {
         
         window.location.hash = ""
 
-        val router = routerOf(mapOf("page" to "123", "extra" to "abc"))
+        val router = routerOf(mapOf("page" to "123", "extra" to "abc"), job)
         val navTo = router.handle<String> { route, page ->
             route + ("page" to page) + ("extra" to "123")
         }
@@ -178,7 +178,7 @@ class RoutingTests {
 
         window.location.hash = ""
 
-        val router = routerOf(mapOf("page" to "a"))
+        val router = routerOf(mapOf("page" to "a"), job)
         val divId = "div-${Id.next()}"
 
         render {

@@ -2,6 +2,7 @@ package dev.fritz2.examplesdemo
 
 import dev.fritz2.core.*
 import dev.fritz2.routing.routerOf
+import kotlinx.coroutines.Job
 
 data class DemoPage(val title: String, val description: String, val content: RenderContext.() -> Unit)
 
@@ -83,7 +84,7 @@ fun RenderContext.overview() {
 fun main() {
     js("require('./styles.css')")
 
-    val router = routerOf("")
+    val router = routerOf("", Job())
 
     render {
         router.data.render { route ->

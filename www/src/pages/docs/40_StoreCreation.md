@@ -957,14 +957,16 @@ manner.
 But whaf if they need to be moved out of the `Store`-object? The 'handledBy'-function within a `RootStore` is 
 `protected` and can therefore only be used within the `RootStore` itself or any derived custom store-implementation. 
 A `RootStore` as receiver - e.g. using extension functions or apply/run - is not sufficient,
-If you explicitly want to use the store-job outside the `RootStore`, you have to create an extension function 
-with an `WithJob` receiver and call that function within the `RootStore` wrapped with the new `runWithJob`-function.
+If you explicitly want to use the store-job outside the `RootStore`, create an extension function with a `WithJob`
+receiver and call that function within the `RootStore` in a `WithJob`-context, which you create explicitly for the
+job of the store by `WithJob(job, ::errorHandler)`. Passing the store's `errorHandler` keeps the error handling of
+the store for these connections.
 
 Example:
 ```kotlin
 object MyStore : RootStore<String>("", job = Job()){
     init {
-        runWithJob{ myFunction() }
+        WithJob(job, ::errorHandler).run { myFunction() }
     }
 }
 
@@ -973,8 +975,11 @@ fun WithJob.myFunction() {
 }
 ```
 
+The former `runWithJob`-function is deprecated: as it is public, it carries the job of the store into any context,
+e.g. into a `RenderContext`, where the connections then survive each re-rendering without that being visible.
+
 For other stores, e.g. an object implementing a `Store` interface by delegation, which is no `RootStore` and
-therefore has no `handledBy` on its own, create the `WithJob`-context explicitly by `WithJob(job)`:
+therefore has no `handledBy` on its own, create the `WithJob`-context explicitly by `WithJob(job)` as well:
 ```kotlin
 object PersonStore : Store<Person> by storeOf(Person(), job = Job()) {
     init {

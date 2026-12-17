@@ -18,7 +18,7 @@ val filters = mapOf(
 
 const val persistencePrefix = "todos"
 
-val router = routerOf("all")
+val router = routerOf("all", Job())
 
 @ExperimentalStdlibApi
 object ToDoListStore : RootStore<List<ToDo>>(emptyList(), id = persistencePrefix, job = Job()) {

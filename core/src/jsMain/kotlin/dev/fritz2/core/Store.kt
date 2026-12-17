@@ -68,7 +68,7 @@ interface Store<D> {
         val executeJob = flow.onEach { enqueue { d -> withContext(NonCancellable) { execute(d, it) } } }
             .catch { d -> errorHandler(d) }
             .launchIn(MainScope() + job)
-        this.job.invokeOnCompletion { executeJob.cancel() }
+        executeJob.cancelWhenCompleted(this.job)
     }
 
     /**
@@ -82,7 +82,7 @@ interface Store<D> {
         val executeJob = flow.onEach { enqueue { d -> withContext(NonCancellable) { execute(d) } } }
             .catch { d -> errorHandler(d) }
             .launchIn(MainScope() + job)
-        this.job.invokeOnCompletion { executeJob.cancel() }
+        executeJob.cancelWhenCompleted(this.job)
     }
 
     /**
@@ -97,7 +97,7 @@ interface Store<D> {
         val executeJob = inFlow.onEach { enqueue { d -> withContext(NonCancellable) { outFlow.execute(d, it) } } }
             .catch { d -> errorHandler(d) }
             .launchIn(MainScope() + job)
-        this.job.invokeOnCompletion { executeJob.cancel() }
+        executeJob.cancelWhenCompleted(this.job)
     })
 
     /**
@@ -112,7 +112,7 @@ interface Store<D> {
             val executeJob = inFlow.onEach { enqueue { d -> withContext(NonCancellable) { outFlow.execute(d) } } }
                 .catch { d -> errorHandler(d) }
                 .launchIn(MainScope() + job)
-            this.job.invokeOnCompletion { executeJob.cancel() }
+            executeJob.cancelWhenCompleted(this.job)
         })
 
     /**
@@ -233,9 +233,32 @@ open class RootStore<D>(
     }
 
     /**
-     * Allows to use the [WithJob]-Context of this Store and to run [handledBy] on the Store-Job
+     * Allows to use the [WithJob]-Context of this Store and to run [handledBy] on the Store-Job.
+     *
+     * Deprecated, because it carries the job of this [Store] into any foreign context without making that visible at
+     * the call site, e.g. inside a [RenderContext], where the connection then survives each re-rendering. Create the
+     * context explicitly instead, so the call site shows which job the connections are bound to:
+     * ```kotlin
+     * object MyStore : RootStore<String>("", job = Job()) {
+     *     init {
+     *         WithJob(job, ::errorHandler).run { myFunction() }
+     *     }
+     * }
+     * ```
      */
-    fun runWithJob(init: WithJob.() -> Unit) = withJob.init()
+    @Deprecated(
+        "Carries the job of the store into foreign contexts. Create the context explicitly by " +
+            "`WithJob(job, ::errorHandler)`, so the call site shows which job the connections are bound to.",
+        ReplaceWith("WithJob(this.job, this::errorHandler).run(init)", "dev.fritz2.core.WithJob"),
+    )
+    fun runWithJob(init: WithJob.() -> Unit): Unit = withJob.init()
+
+    /**
+     * Runs [init] within the [WithJob]-context of this store, i.e. on its job and with its [errorHandler].
+     *
+     * Used by the `protected` [handledBy] functions only, so the job of this store stays inside the store.
+     */
+    private fun inStoreContext(init: WithJob.() -> Unit): Unit = withJob.init()
 
     /**
      * Connects a [Flow] to a [Handler].
@@ -243,7 +266,7 @@ open class RootStore<D>(
      * @param handler [Handler] that will be called for each action/event on the [Flow]
      * @receiver [Flow] of action/events to bind to a [Handler]
      */
-    protected infix fun <A> Flow<A>.handledBy(handler: Handler<A>) = runWithJob { this@handledBy handledBy handler }
+    protected infix fun <A> Flow<A>.handledBy(handler: Handler<A>) = inStoreContext { this@handledBy handledBy handler }
 
     /**
      * Connects a [Flow] to a suspendable [execute] function.
@@ -252,7 +275,7 @@ open class RootStore<D>(
      * @receiver [Flow] of action/events to bind to
      */
     protected infix fun <A> Flow<A>.handledBy(execute: suspend (A) -> Unit) =
-        runWithJob { this@handledBy handledBy execute }
+        inStoreContext { this@handledBy handledBy execute }
 
     /**
      * Connects [Event]s to a [Handler].
@@ -261,7 +284,7 @@ open class RootStore<D>(
      * @param handler that will handle the fired [Event]
      */
     protected infix fun <E : Event> Flow<E>.handledBy(handler: Handler<Unit>) =
-        runWithJob { this@handledBy handledBy handler }
+        inStoreContext { this@handledBy handledBy handler }
 
     /**
      * Connects a [Flow] to a suspendable [execute] function.
@@ -270,7 +293,7 @@ open class RootStore<D>(
      * @param execute function that will handle the fired [Event]
      */
     protected infix fun <E : Event> Flow<E>.handledBy(execute: suspend (E) -> Unit) =
-        runWithJob { this@handledBy handledBy execute }
+        inStoreContext { this@handledBy handledBy execute }
 
     companion object {
         private val activeFlows = atomic(0)
@@ -318,3 +341,20 @@ fun <D> storeOf(initialData: D, job: Job, id: String = Id.next()): Store<D> =
  */
 fun <D> WithJob.storeOf(initialData: D, job: Job = this.job, id: String = Id.next()): Store<D> =
     RootStore(initialData, job, id)
+
+/**
+ * Cancels this [Job] as soon as the given [parent] completes.
+ *
+ * The registration at [parent] is released again when this [Job] completes on its own. Otherwise, every finished
+ * connection of a long-living [Store] (e.g. one made by `handledBy` inside a [RenderContext], which is cancelled on
+ * each re-rendering) would leave its completion handler behind on the [Store]'s job:
+ * ```
+ * store.job ── handler 1 (connection already cancelled)
+ *           ── handler 2 (connection already cancelled)
+ *           ── …
+ * ```
+ */
+private fun Job.cancelWhenCompleted(parent: Job): Unit {
+    val registration: DisposableHandle = parent.invokeOnCompletion { this.cancel() }
+    invokeOnCompletion { registration.dispose() }
+}
