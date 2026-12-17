@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <title>fritz2 - A Kotlin library for building lightweight, typesafe, data-driven and reactive web-apps</title>
+    <link rel="stylesheet" type="text/css" href="/assets/main.css"/>
+    <link href="https://fonts.googleapis.com/css?family=Nunito:200,300,400&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css?family=Inter:200,300,400&display=swap" rel="stylesheet"/>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    
+        <meta name="description" content="fritz2 is a lightweight, typesafe and data-driven library for building reactive web-apps in pure Kotlin, heavily depending on coroutines and flows.">
+    
+    
+        <meta name="keywords" content="fritz2, kotlin, reactive, two-way, data binding, web-app, framework">
+    
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+    <meta name="msapplication-TileColor" content="#2b5797">
+    <meta name="theme-color" content="#333333">
+</head>
+<body class="bg-bg font-sans">
+
+
+<div class="landing bg-white">
+    <div class="relative overflow-hidden">
+        <header class="relative">
+            <nav class="relative h-16 px-4 w-full flex items-center justify-between bg-gray-800">
+                <div class="flex items-center flex-1">
+                    <div class="flex items-center justify-between w-full md:w-auto">
+                        <a class="text-white font-nunito flex items-center justify-start" href="/">
+                            <!-- fritz2 logo -->
+                            <svg class="ml-1 h-7 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"
+                                 fill="currentColor" stroke="none" >
+                                <path d="M 9.987 0.229 C 4.469 0.236 0 4.61 0 10.003 C 0 15.401 4.477 19.777 10 19.777 C 15.523 19.777 20 15.401 20 10.003 C 20 4.605 15.523 0.229 10 0.229 C 9.996 0.229 9.992 0.229 9.987 0.229 Z M 14.678 2.662 C 15.144 2.665 15.52 3.043 15.517 3.506 L 15.5 6.862 C 15.497 7.325 15.118 7.699 14.652 7.696 C 14.187 7.694 13.811 7.316 13.813 6.853 L 12.126 6.844 C 11.661 6.842 11.281 7.216 11.278 7.679 L 11.274 8.501 L 12.052 8.501 C 12.072 8.499 12.092 8.499 12.112 8.499 C 12.575 8.499 12.952 8.882 12.952 9.356 C 12.952 9.829 12.575 10.213 12.112 10.213 C 12.089 10.213 12.066 10.212 12.043 10.21 L 7.111 10.21 L 7.111 10.207 C 7.097 10.208 7.084 10.208 7.071 10.208 C 6.607 10.208 6.231 9.825 6.231 9.353 C 6.231 8.881 6.607 8.498 7.071 8.498 C 7.091 8.498 7.111 8.499 7.131 8.501 L 7.9 8.501 L 7.909 6.823 C 7.918 4.969 9.437 3.474 11.3 3.484 L 13.83 3.497 C 13.833 3.034 14.212 2.66 14.678 2.662 Z M 7.887 10.644 L 11.261 10.662 L 11.248 13.179 C 11.238 15.032 9.72 16.527 7.857 16.517 L 6.17 16.509 C 6.167 16.972 5.787 17.346 5.322 17.343 C 4.856 17.341 4.48 16.963 4.483 16.5 L 4.5 13.144 C 4.502 12.681 4.882 12.307 5.348 12.309 C 5.813 12.312 6.189 12.69 6.187 13.153 L 7.031 13.157 C 7.496 13.159 7.876 12.786 7.878 12.322 Z"/>
+                            </svg>
+                            <div class="ml-3">
+                                <span class="text-2xl">fritz2</span>
+                            </div>
+                        </a>
+                        <div class="-mr-2 flex items-center md:hidden">
+                            <button type="button" id="mobile-menu-button" onclick="toggleMenu()"
+                                    class="p-2 inline-flex items-center justify-center rounded-md bg-gray-800 text-gray-400 hover:bg-gray-900 focus:outline-hidden focus:ring-1 focus:ring-inset focus:ring-gray-400"
+                                    aria-controls="mobile-menu" aria-expanded="false">
+                                <span class="sr-only">Open menu</span>
+                                <span class="mobile-icon block h-6 w-6">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" data-slot="icon" data-heroicon-name="bars-3" data-heroicon-style="outline"><title>open main menu</title><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+                                </span>
+                                <span class="mobile-icon hidden h-6 w-6">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" data-slot="icon" data-heroicon-name="x-mark" data-heroicon-style="outline"><title>close main menu</title><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Links -->
+                    <div class="hidden space-x-8 md:flex md:items-center md:ml-10 text-base font-medium">
+                        <a href="/docs" class="p-1 text-white hover:text-gray-300 rounded-md focus:z-10 focus:outline-hidden focus:ring-1 focus:ring-gray-200 focus:border-gray-200">Documentation</a>
+
+                        <a href="/headless" class="p-1 text-white hover:text-gray-300 rounded-md focus:z-10 focus:outline-hidden focus:ring-1 focus:ring-gray-200 focus:border-gray-200">Headless Components</a>
+
+                        <a href="/examples" class="p-1 text-white hover:text-gray-300 rounded-md focus:z-10 focus:outline-hidden focus:ring-1 focus:ring-gray-200 focus:border-gray-200">Examples</a>
+
+                        <a href="/blog" class="p-1 text-white hover:text-gray-300 rounded-md focus:z-10 focus:outline-hidden focus:ring-1 focus:ring-gray-200 focus:border-gray-200">Blog</a>
+
+                        
+
+                        <a href="/api" target="_blank" class="p-1 text-white hover:text-gray-300 rounded-md focus:z-10 focus:outline-hidden focus:ring-1 focus:ring-gray-200 focus:border-gray-200">API</a>
+
+                    </div>
+                </div>
+                <div class="hidden md:flex md:items-center md:space-x-6">
+                    <span class="relative z-0 inline-flex shadow-xs rounded-md">
+                      <a href="https://github.com/fritztwo/fritz2" target="_blank" class="relative inline-flex items-center px-4 py-2 rounded-l-md border border-transparent text-sm font-medium text-white bg-gray-600 hover:bg-gray-700 focus:z-10 focus:outline-hidden focus:ring-1 focus:ring-gray-200 focus:border-gray-200">
+                          <!-- Github Icon -->
+                          <svg class="-ml-1 mr-2 h-5 w-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.463 2 11.97c0 4.404 2.865 8.14 6.839 9.458.5.092.682-.216.682-.48 0-.236-.008-.864-.013-1.695-2.782.602-3.369-1.337-3.369-1.337-.454-1.151-1.11-1.458-1.11-1.458-.908-.618.069-.606.069-.606 1.003.07 1.531 1.027 1.531 1.027.892 1.524 2.341 1.084 2.91.828.092-.643.35-1.083.636-1.332-2.22-.251-4.555-1.107-4.555-4.927 0-1.088.39-1.979 1.029-2.675-.103-.252-.446-1.266.098-2.638 0 0 .84-.268 2.75 1.022A9.606 9.606 0 0112 6.82c.85.004 1.705.114 2.504.336 1.909-1.29 2.747-1.022 2.747-1.022.546 1.372.202 2.386.1 2.638.64.696 1.028 1.587 1.028 2.675 0 3.83-2.339 4.673-4.566 4.92.359.307.678.915.678 1.846 0 1.332-.012 2.407-.012 2.734 0 .267.18.577.688.48C19.137 20.107 22 16.373 22 11.969 22 6.463 17.522 2 12 2z"></path>
+                          </svg>
+                        Github
+                      </a>
+                      <a href="https://github.com/fritztwo/fritz2/stargazers" target="_blank" class="-ml-px relative inline-flex items-center px-2 py-2 rounded-r-md border border-transparent text-xs font-medium text-white bg-gray-600 hover:bg-gray-700 focus:z-10 focus:outline-hidden focus:ring-1 focus:ring-gray-200 focus:border-gray-200">
+                          <svg class="-ml-1 mr-1 h-4 w-4 text-amber-300" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" data-slot="icon" data-heroicon-name="star" data-heroicon-style="solid"><title>star icon</title><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd"/></svg>
+                          </svg>
+                          +500
+                      </a>
+                    </span>
+                </div>
+            </nav>
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="absolute z-10 top-16 inset-x-0 p-2 -translate-y-[100vh] transition transform duration-250 ease-in md:hidden">
+                <div class="rounded-lg shadow-md bg-white ring-1 ring-black/5 overflow-hidden">
+                    <div class="pt-5 pb-6">
+                        <!-- Links -->
+                        <div class="px-2 space-y-1 text-base font-medium">
+                            <a href="/docs" class="block px-3 py-2 rounded-md text-gray-900 hover:bg-gray-300 focus:z-10 focus:outline-hidden focus:ring-1 focus:ring-gray-400 focus:border-gray-400">Documentation</a>
+
+                            <a href="/headless" class="block px-3 py-2 rounded-md text-gray-900 hover:bg-gray-300 focus:z-10 focus:outline-hidden focus:ring-1 focus:ring-gray-400 focus:border-gray-400">Headless Components</a>
+
+                            <a href="/blog" class="block px-3 py-2 rounded-md text-gray-900 hover:bg-gray-300 focus:z-10 focus:outline-hidden focus:ring-1 focus:ring-gray-400 focus:border-gray-400">Blog</a>
+
+
+
+                            <a href="/api" class="block px-3 py-2 rounded-md text-gray-900 hover:bg-gray-300 focus:z-10 focus:outline-hidden focus:ring-1 focus:ring-gray-400 focus:border-gray-400">API</a>
+                        </div>
+                        <div class="mt-6 px-5">
+                            <a href="https://github.com/fritztwo/fritz2" target="_blank"
+                               class="block w-full py-3 px-4 rounded-md shadow-sm text-white text-center bg-gray-600 hover:bg-gray-700 focus:z-10 focus:ring-2 focus:ring-cyan-600 focus:border-cyan-600">
+                                <!-- Github Icon -->
+                                <svg class="-ml-1 mr-2 h-5 w-5 text-gray-400 inline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.463 2 11.97c0 4.404 2.865 8.14 6.839 9.458.5.092.682-.216.682-.48 0-.236-.008-.864-.013-1.695-2.782.602-3.369-1.337-3.369-1.337-.454-1.151-1.11-1.458-1.11-1.458-.908-.618.069-.606.069-.606 1.003.07 1.531 1.027 1.531 1.027.892 1.524 2.341 1.084 2.91.828.092-.643.35-1.083.636-1.332-2.22-.251-4.555-1.107-4.555-4.927 0-1.088.39-1.979 1.029-2.675-.103-.252-.446-1.266.098-2.638 0 0 .84-.268 2.75 1.022A9.606 9.606 0 0112 6.82c.85.004 1.705.114 2.504.336 1.909-1.29 2.747-1.022 2.747-1.022.546 1.372.202 2.386.1 2.638.64.696 1.028 1.587 1.028 2.675 0 3.83-2.339 4.673-4.566 4.92.359.307.678.915.678 1.846 0 1.332-.012 2.407-.012 2.734 0 .267.18.577.688.48C19.137 20.107 22 16.373 22 11.969 22 6.463 17.522 2 12 2z"></path>
+                                </svg>
+                                Github
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="py-8 md:py-12 lg:py-24 bg-gray-900 ">
+                <div class="mx-auto max-w-7xl lg:px-24">
+                    <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+                        <div class="flex items-center mx-auto max-w-md sm:max-w-2xl px-6 lg:px-0">
+                            <div class="font-nunito lg:py-24">
+                                
+                                
+                                <h1 class="mt-4 text-4xl tracking-tight font-extrabold text-white sm:mt-5 sm:text-6xl lg:mt-6 xl:text-6xl">
+                                    <span class="hidden lg:block">fritz2</span>
+                                    <span class="pb-3 block bg-clip-text text-3xl text-transparent bg-gradient-to-r from-bg-start to-bg-end sm:pb-5">
+                                        Build reactive web-apps in pure Kotlin
+                                    </span>
+                                </h1>
+                                <p class="text-base text-gray-300 sm:text-xl lg:text-lg xl:text-xl">
+                                    fritz2 is a lightweight, typesafe, data-driven library for building reactive web-apps in pure Kotlin, heavily depending on coroutines and flows.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="hidden md:flex items-center">
+                            <img class="w-64 mx-auto lg:w-80" src="/img/fritz2_logo.svg" alt="fritz2 logo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature section with grid -->
+            <div class="relative bg-white mt-16 sm:mt-24 lg:mt-32">
+                <div class="text-center px-4 sm:px-6 lg:px-8 mx-auto max-w-md sm:max-w-3xl lg:max-w-7xl">
+                    <h2 class="text-base font-semibold tracking-wider text-cyan-600 uppercase">FEATURES</h2>
+                    <p class="mt-2 text-3xl font-extrabold text-gray-900 tracking-tight sm:text-4xl">
+                        Why you should use fritz2
+                    </p>
+
+
+
+                    <div class="mt-12 sm:mt-24">
+                        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                            <div class="pt-6">
+                                <div class="flow-root bg-gray-50 rounded-lg px-6 pb-8">
+                                    <div class="-mt-6">
+                                        <div>
+                                          <span class="inline-flex items-center justify-center p-3 bg-gradient-to-r from-bg-start to-bg-end rounded-md shadow-lg">
+                                            <span class="h-6 w-6 text-white">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" data-slot="icon" aria-hidden="true" data-heroicon-name="code-bracket" data-heroicon-style="outline"><path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5"/></svg>
+                                            </span>
+                                          </span>
+                                        </div>
+                                        <h3 class="mt-8 text-lg font-medium text-gray-900 tracking-tight">Pure Kotlin</h3>
+                                        <p class="mt-5 text-base text-gray-500">
+                                            fritz2 makes heavy use of Kotlin standard features (especially flows) and has no external dependencies.
+                                            Based upon Kotlin's outstanding capabilities to build DSLs, fritz2 offers a nice declarative
+                                            and typesafe syntax to structure your UI code in a comfortable and easy to read way.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-6">
+                                <div class="flow-root bg-gray-50 rounded-lg px-6 pb-8">
+                                    <div class="-mt-6">
+                                        <div>
+                                          <span class="inline-flex items-center justify-center p-3 bg-gradient-to-r from-bg-start to-bg-end rounded-md shadow-lg">
+                                            <span class="h-6 w-6 text-white">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" data-slot="icon" aria-hidden="true" data-heroicon-name="arrows-right-left" data-heroicon-style="outline"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/></svg>
+                                            </span>
+                                          </span>
+                                        </div>
+                                        <h3 class="mt-8 text-lg font-medium text-gray-900 tracking-tight">Precise Data-Binding</h3>
+                                        <p class="mt-5 text-base text-gray-500">
+                                            fritz2 offers precise data binding for your ui-elements. This means that when parts of your data model
+                                            change, exactly those and only those DOM-nodes depending on the changed parts
+                                            will automatically change as well - no virtual dom needed.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-6">
+                                <div class="flow-root bg-gray-50 rounded-lg px-6 pb-8">
+                                    <div class="-mt-6">
+                                        <div>
+                                          <span class="inline-flex items-center justify-center p-3 bg-gradient-to-r from-bg-start to-bg-end rounded-md shadow-lg">
+                                            <span class="h-6 w-6 text-white">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" data-slot="icon" aria-hidden="true" data-heroicon-name="academic-cap" data-heroicon-style="outline"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/></svg>
+                                            </span>
+                                          </span>
+                                        </div>
+                                        <h3 class="mt-8 text-lg font-medium text-gray-900 tracking-tight">Easy to Learn</h3>
+                                        <p class="mt-5 text-base text-gray-500">
+                                            fritz2 is built around just a few basic concepts (Stores, Handlers, Tags, etc.).
+                                            You can easily learn how to use them from our documentation or the examples we provide. Enjoy!
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-6">
+                                <div class="flow-root bg-gray-50 rounded-lg px-6 pb-8">
+                                    <div class="-mt-6">
+                                        <div>
+                                          <span class="inline-flex items-center justify-center p-3 bg-gradient-to-r from-bg-start to-bg-end rounded-md shadow-lg">
+                                            <span class="h-6 w-6 text-white">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" data-slot="icon" aria-hidden="true" data-heroicon-name="arrow-trending-up" data-heroicon-style="outline"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941"/></svg>
+                                            </span>
+                                          </span>
+                                        </div>
+                                        <h3 class="mt-8 text-lg font-medium text-gray-900 tracking-tight">App-Scaling</h3>
+                                        <p class="mt-5 text-base text-gray-500">
+                                            fritz2 allows you to quickly build small apps with a few lines of code, as well as enterprise
+                                            scale applications with a focus on reusable components, clean code, and structure.
+                                            The functional reactive concept makes the resulting code easy to read and to maintain.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-6">
+                                <div class="flow-root bg-gray-50 rounded-lg px-6 pb-8">
+                                    <div class="-mt-6">
+                                        <div>
+                                          <span class="inline-flex items-center justify-center p-3 bg-gradient-to-r from-bg-start to-bg-end rounded-md shadow-lg">
+                                            <span class="h-6 w-6 text-white">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" data-slot="icon" aria-hidden="true" data-heroicon-name="building-library" data-heroicon-style="outline"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0 0 12 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75Z"/></svg>
+                                            </span>
+                                          </span>
+                                        </div>
+                                        <h3 class="mt-8 text-lg font-medium text-gray-900 tracking-tight">Everything you need</h3>
+                                        <p class="mt-5 text-base text-gray-500">
+                                            fritz2 includes everything you need to start your project:
+                                            state management even for complex nested models, validation, routing, REST, WebSockets, and WebComponents
+                                            as well as a set of headless components.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-6">
+                                <div class="flow-root bg-gray-50 rounded-lg px-6 pb-8">
+                                    <div class="-mt-6">
+                                        <div>
+                                          <span class="inline-flex items-center justify-center p-3 bg-gradient-to-r from-bg-start to-bg-end rounded-md shadow-lg">
+                                            <span class="h-6 w-6 text-white">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" data-slot="icon" aria-hidden="true" data-heroicon-name="puzzle-piece" data-heroicon-style="outline"><path stroke-linecap="round" stroke-linejoin="round" d="M14.25 6.087c0-.355.186-.676.401-.959.221-.29.349-.634.349-1.003 0-1.036-1.007-1.875-2.25-1.875s-2.25.84-2.25 1.875c0 .369.128.713.349 1.003.215.283.401.604.401.959v0a.64.64 0 0 1-.657.643 48.39 48.39 0 0 1-4.163-.3c.186 1.613.293 3.25.315 4.907a.656.656 0 0 1-.658.663v0c-.355 0-.676-.186-.959-.401a1.647 1.647 0 0 0-1.003-.349c-1.036 0-1.875 1.007-1.875 2.25s.84 2.25 1.875 2.25c.369 0 .713-.128 1.003-.349.283-.215.604-.401.959-.401v0c.31 0 .555.26.532.57a48.039 48.039 0 0 1-.642 5.056c1.518.19 3.058.309 4.616.354a.64.64 0 0 0 .657-.643v0c0-.355-.186-.676-.401-.959a1.647 1.647 0 0 1-.349-1.003c0-1.035 1.008-1.875 2.25-1.875 1.243 0 2.25.84 2.25 1.875 0 .369-.128.713-.349 1.003-.215.283-.4.604-.4.959v0c0 .333.277.599.61.58a48.1 48.1 0 0 0 5.427-.63 48.05 48.05 0 0 0 .582-4.717.532.532 0 0 0-.533-.57v0c-.355 0-.676.186-.959.401-.29.221-.634.349-1.003.349-1.035 0-1.875-1.007-1.875-2.25s.84-2.25 1.875-2.25c.37 0 .713.128 1.003.349.283.215.604.401.96.401v0a.656.656 0 0 0 .658-.663 48.422 48.422 0 0 0-.37-5.36c-1.886.342-3.81.574-5.766.689a.578.578 0 0 1-.61-.58v0Z"/></svg>
+                                            </span>
+                                          </span>
+                                        </div>
+                                        <h3 class="mt-8 text-lg font-medium text-gray-900 tracking-tight">Reusability</h3>
+                                        <p class="mt-5 text-base text-gray-500">
+                                            fritz2 uses Kotlin's multiplatform-abilities, so you'll write your data classes and validation code
+                                            just once and use it for both client and server.
+                                            Use your favorite tool-chain (Gradle, IDEA, etc.) to jump right in and build your apps.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature section with grid -->
+            <div class="relative bg-white mt-16 sm:mt-24 lg:mt-32">
+                <div class="text-center px-4 sm:px-6 lg:px-8 mx-auto max-w-md sm:max-w-3xl lg:max-w-7xl">
+                    <h2 class="text-base font-semibold tracking-wider text-cyan-600 uppercase">SHOW ME CODE</h2>
+                    <p class="mt-2 text-3xl font-extrabold text-gray-900 tracking-tight sm:text-4xl">
+                        How your web-app looks in fritz2
+                    </p>
+
+
+
+                    <div class="text-left">
+                        
+<!-- Start Example -->
+<div class="mt-12 sm:mt-24 overflow-hidden bg-gray-50 border border-gray-200 rounded-md divide-y divide-gray-200">
+    <div class="p-4 bg-gradient-to-r from-bg-start to-bg-end text-white text-2xl font-nunito font-bold">
+        Getting Started
+    </div>
+    <div class="p-4">
+        <p class="pb-4 prose max-w-[100ch]">
+            Let's start with creating our first elements, or <em>tags</em> as we call them, using the DSL.
+            First we need to call the <code>render</code> function in order to create a <code>RenderContext</code>
+            for our tags. Every tag is just a function representing an HTML-element, <code>&lt;div&gt;</code> in this case.
+            You can nest them just like in HTML. To style your tags, add CSS-class-names directly as first parameter.
+        </p>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <pre class="language-kotlin"><code class="language-kotlin"><span class="token keyword">fun</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    render <span class="token punctuation">{</span>
+        <span class="token function">div</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">"my-style-class"</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            h2 <span class="token punctuation">{</span>
+                <span class="token operator">+</span><span class="token string-literal singleline"><span class="token string">"Hello Peter!"</span></span>
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+            <div class="border border-gray-200 bg-gray-300 h-full overflow-hidden rounded-md">
+                <div class="p-3 uppercase text-gray-700">
+                    Result
+                </div>
+                <div class="h-full">
+                    <iframe title="Getting Started example" class="w-full h-full" src="/snippets/index.html#start"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Simple Example -->
+<div class="mt-12 sm:mt-24 overflow-hidden bg-gray-50 border border-gray-200 rounded-md divide-y divide-gray-200">
+    <div class="p-4 bg-gradient-to-r from-bg-start to-bg-end text-white text-2xl font-nunito font-bold">
+        Structuring your UI
+    </div>
+    <div class="p-4">
+        <p class="pb-4 prose max-w-[100ch]">
+            To divide your code into reusable fragments, simply write functions with a <code>RenderContext</code> receiver
+            - they can be called from inside any render-context.
+            In this example we create a <code>greet</code> function and call it multiple times with different <code>name</code>s.
+        </p>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <pre class="language-kotlin"><code class="language-kotlin"><span class="token keyword">fun</span> RenderContext<span class="token punctuation">.</span><span class="token function">greet</span><span class="token punctuation">(</span>name<span class="token operator">:</span> String<span class="token punctuation">)</span> <span class="token punctuation">{</span>
+    h2 <span class="token punctuation">{</span>
+        <span class="token operator">+</span><span class="token string-literal singleline"><span class="token string">"Hello </span><span class="token interpolation"><span class="token interpolation-punctuation punctuation">$</span><span class="token expression">name</span></span><span class="token string">!"</span></span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+render <span class="token punctuation">{</span>
+    <span class="token function">div</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">"my-style-class"</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">greet</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">"Peter"</span></span><span class="token punctuation">)</span>
+        <span class="token function">greet</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">"Paul"</span></span><span class="token punctuation">)</span>
+        <span class="token function">greet</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">"Marry"</span></span><span class="token punctuation">)</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+            <div class="border border-gray-200 bg-gray-300 h-full overflow-hidden rounded-md">
+                <div class="p-3 uppercase text-gray-700">
+                    Result
+                </div>
+                <div class="h-full">
+                    <iframe title="Structuring your UI example" class="w-full h-full" src="/snippets/index.html#simple"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reactive Example -->
+<div class="mt-12 sm:mt-24 overflow-hidden bg-gray-50 border border-gray-200 rounded-md divide-y divide-gray-200">
+    <div class="p-4 bg-gradient-to-r from-bg-start to-bg-end text-white text-2xl font-nunito font-bold">
+        Getting Reactive
+    </div>
+    <div class="p-4">
+        <p class="pb-4 prose max-w-[100ch]">
+            Let's get a little more reactive by using a <code>Store</code> to store our data.
+            Stores are needed for two-way data binding in fritz2.
+            Access the store's data as a <code>Flow</code> by calling <code>store.data</code>,
+            then render it into the <code>value</code> attribute of the <code>&lt;input&gt;</code> tag (this is one-way data binding).
+            To update the data inside the store, call the <code>update</code> handler by using the
+            <code>handledBy</code> function (two-way data binding).
+        </p>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <pre class="language-kotlin"><code class="language-kotlin">render <span class="token punctuation">{</span>
+    <span class="token keyword">val</span> store <span class="token operator">=</span> <span class="token function">storeOf</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">"Hello Peter"</span></span><span class="token punctuation">)</span>
+
+    <span class="token function">div</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">"..."</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">input</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">"..."</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token function">type</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">"text"</span></span><span class="token punctuation">)</span>
+            <span class="token function">value</span><span class="token punctuation">(</span>store<span class="token punctuation">.</span>data<span class="token punctuation">)</span>
+            changes<span class="token punctuation">.</span><span class="token function">values</span><span class="token punctuation">(</span><span class="token punctuation">)</span> handledBy store<span class="token punctuation">.</span>update
+        <span class="token punctuation">}</span>
+        <span class="token function">p</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">"..."</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            store<span class="token punctuation">.</span>data<span class="token punctuation">.</span><span class="token function">renderText</span><span class="token punctuation">(</span>into <span class="token operator">=</span> <span class="token keyword">this</span><span class="token punctuation">)</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+            <div class="border border-gray-200 bg-gray-300 h-full overflow-hidden rounded-md">
+                <div class="p-3 uppercase text-gray-700">
+                    Result
+                </div>
+                <div class="h-full">
+                    <iframe title="Getting Reactive example" class="w-full h-full" src="/snippets/index.html#reactive"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Complex Example -->
+<div class="mt-12 sm:mt-24 overflow-hidden bg-gray-50 border border-gray-200 rounded-md divide-y divide-gray-200">
+    <div class="p-4 bg-gradient-to-r from-bg-start to-bg-end text-white text-2xl font-nunito font-bold">
+        Validation
+    </div>
+    <div class="p-4">
+        <p class="pb-4 prose max-w-[100ch]">
+            As you have seen, fritz2 considers data-handling a first class citizen of any reactive web-app.
+            Think of the UI as a rule driven, derived representation of the application data.
+            That's why our framework also natively supports validation as part of the data-handling.
+        </p>
+        <p class="pb-4 prose max-w-[100ch]">
+            In order to evaluate data correctness, create a container for the messages by implementing
+            <code>ValidationMessage</code>. You also have to provide a <code>Validation</code> instance by using the factory
+            function <code>validation</code>. The latter contains all the domain rules to check the validity state. 
+            There is a special <code>storeOf</code> factory function which directly accepts a
+            <code>Validation</code>-object. It will be automatically evaluated on each update. Last but not least,
+            use the provided <code>store.messages</code> flow to display errors and warnings for the user.
+        </p>
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div>
+                <pre class="language-kotlin"><code class="language-kotlin"><span class="token keyword">class</span> <span class="token function">Message</span><span class="token punctuation">(</span>
+    <span class="token keyword">override</span> <span class="token keyword">val</span> path<span class="token operator">:</span> String<span class="token punctuation">,</span>
+    <span class="token keyword">val</span> text<span class="token operator">:</span> String
+<span class="token punctuation">)</span><span class="token operator">:</span> ValidationMessage <span class="token punctuation">{</span>
+    <span class="token keyword">override</span> <span class="token keyword">val</span> isError<span class="token operator">:</span> Boolean <span class="token operator">=</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+
+<span class="token keyword">val</span> mailRegex <span class="token operator">=</span> <span class="token function">Regex</span><span class="token punctuation">(</span><span class="token string-literal multiline"><span class="token string">"""\S+@\S+\.\S+"""</span></span><span class="token punctuation">)</span>
+<span class="token keyword">val</span> validation <span class="token operator">=</span> validation<span class="token operator">&lt;</span>String<span class="token punctuation">,</span> Message<span class="token operator">></span> <span class="token punctuation">{</span>
+    <span class="token keyword">if</span><span class="token punctuation">(</span><span class="token operator">!</span>mailRegex<span class="token punctuation">.</span><span class="token function">matches</span><span class="token punctuation">(</span>it<span class="token punctuation">.</span>data<span class="token punctuation">)</span><span class="token punctuation">)</span>
+        <span class="token function">add</span><span class="token punctuation">(</span><span class="token function">Message</span><span class="token punctuation">(</span>it<span class="token punctuation">.</span>path<span class="token punctuation">,</span><span class="token string-literal singleline"><span class="token string">"Not a valid mail address"</span></span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token punctuation">}</span>
+
+render <span class="token punctuation">{</span>
+    <span class="token keyword">val</span> store <span class="token operator">=</span> <span class="token function">storeOf</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">""</span></span><span class="token punctuation">,</span> validation<span class="token punctuation">)</span>
+
+    <span class="token function">div</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">"..."</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+        <span class="token function">input</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">"..."</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+            <span class="token function">type</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">"text"</span></span><span class="token punctuation">)</span>
+            <span class="token function">placeholder</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">"Enter e-mail address"</span></span><span class="token punctuation">)</span>
+            <span class="token function">value</span><span class="token punctuation">(</span>store<span class="token punctuation">.</span>data<span class="token punctuation">)</span>
+            changes<span class="token punctuation">.</span><span class="token function">values</span><span class="token punctuation">(</span><span class="token punctuation">)</span> handledBy store<span class="token punctuation">.</span>update
+        <span class="token punctuation">}</span>
+        store<span class="token punctuation">.</span>messages<span class="token punctuation">.</span><span class="token function">renderEach</span> <span class="token punctuation">{</span>
+            <span class="token function">p</span><span class="token punctuation">(</span><span class="token string-literal singleline"><span class="token string">"..."</span></span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+                <span class="token operator">+</span>it<span class="token punctuation">.</span>text
+            <span class="token punctuation">}</span>
+        <span class="token punctuation">}</span>
+    <span class="token punctuation">}</span>
+<span class="token punctuation">}</span></code></pre>
+            </div>
+            <div class="border border-gray-200 bg-gray-300 h-full overflow-hidden rounded-md">
+                <div class="p-3 uppercase text-gray-700">
+                    Result
+                </div>
+                <div class="h-full">
+                    <iframe title="Validation example" class="w-full h-full" src="/snippets/index.html#complex"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+                    </div>
+                </div>
+            </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            <!-- Newest Blog Article -->
+            <div class="relative bg-gray-900 mt-16 sm:mt-24 lg:mt-32">
+                <div class="relative h-56 sm:h-72 md:absolute md:left-0 md:h-full md:w-1/2">
+                    <img class="w-full h-full object-cover"
+                         src="/img/yesterday-today-tomorrow.png"
+                         alt="title image of the latest blog article">
+                </div>
+                <div class="relative mx-auto max-w-md px-4 py-12 sm:max-w-7xl sm:px-6 sm:py-20 md:py-28 lg:px-8 lg:py-32">
+                     <div class="md:ml-auto md:w-1/2 md:pl-10">
+                        <h2 class="text-base font-semibold uppercase tracking-wider text-gray-300">
+                            Latest Blog Article
+                        </h2>
+                        <p class="mt-2 text-white text-3xl font-extrabold tracking-tight sm:text-4xl">
+                            Yesterday - Today - Tomorrow.
+                        </p>
+                        <p class="mt-3 text-lg text-gray-300">
+                            fritz2&#39;s development has moved from a single project into a dedicated organization. We want to explain and inform the community about the reasons and chances about this change. TL;TR: The development continues and there should be no impact for you as user!
+                        </p>
+                        <div class="mt-8">
+                            <div class="inline-flex rounded-md shadow-sm">
+                                <a href="/blog/posts/yesterday-today-tomorrow/"
+                                   class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-gray-900 bg-white hover:bg-gray-50">
+                                    Read the full article
+                                    <span class="-mr-1 ml-3 h-5 w-5 text-gray-400">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" data-slot="icon" aria-hidden="true" data-heroicon-name="arrow-top-right-on-square" data-heroicon-style="outline"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        <footer class="bg-gray-50" aria-labelledby="footer-heading">
+            <h2 id="footer-heading" class="sr-only">Footer</h2>
+            <div class="max-w-md mx-auto pt-12 px-4 sm:max-w-7xl sm:px-6 lg:pt-16 lg:px-8">
+                <div class="xl:grid xl:grid-cols-2 xl:gap-8">
+                    <div></div>
+                    <div class="mt-12 xl:mt-0 xl:col-span-1 grid grid-cols-2 gap-5">
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">
+                                INFORMATION
+                            </h3>
+                            <ul role="list" class="mt-4 space-y-4">
+                                <li>
+                                    <a href="https://github.com/fritztwo/fritz2" target="_blank" class="text-base text-gray-500 hover:text-gray-900">
+                                        Project on GitHub
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/docs/" class="text-base text-gray-500 hover:text-gray-900">
+                                        Documentation
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/headless/" class="text-base text-gray-500 hover:text-gray-900">
+                                        Headless Components
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">
+                                MADE WITH
+                                <span class="h-4 w-4 text-red-700 inline-block">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" data-slot="icon" aria-hidden="true" data-heroicon-name="heart" data-heroicon-style="solid"><path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z"/></svg>
+                                </span>
+                                BY
+                            </h3>
+                            <ul role="list" class="mt-4 space-y-4">
+                                <li>
+                                    <a href="https://github.com/Lysander" target="_blank" class="text-base text-gray-500 hover:text-gray-900">
+                                        <svg class="h-6 w-6 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" data-slot="icon" data-heroicon-name="user" data-heroicon-style="outline"><title>user icon</title><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+                                        </svg>
+                                        lysander
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://github.com/haukesomm" target="_blank" class="text-base text-gray-500 hover:text-gray-900">
+                                        <svg class="h-6 w-6 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" data-slot="icon" data-heroicon-name="user" data-heroicon-style="outline"><title>user icon</title><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+                                        </svg>
+                                        haukesomm
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://github.com/loesking" target="_blank" class="text-base text-gray-500 hover:text-gray-900">
+                                        <svg class="h-6 w-6 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" data-slot="icon" data-heroicon-name="user" data-heroicon-style="outline"><title>user icon</title><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+                                        </svg>
+                                        loesking
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://github.com/zqirui" target="_blank" class="text-base text-gray-500 hover:text-gray-900">
+                                        <svg class="h-6 w-6 inline" fill="none" viewBox="0 0 24 24" stroke="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" data-slot="icon" data-heroicon-name="user" data-heroicon-style="outline"><title>user icon</title><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z"/></svg>
+                                        </svg>
+                                        zqirui
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 border-t border-gray-200 py-8">
+                    <p class="text-base text-gray-400 xl:text-center">
+                        &copy; 2026 fritz2 dev team
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+
+
+<script src="/assets/main.js"></script>
+</body>
+</html>
