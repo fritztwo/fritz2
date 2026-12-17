@@ -16,7 +16,7 @@ In fritz2, all HTML-Events are either encapsulated within a `Tag`-scope or withi
 offer access to all global events. A complete list can be found in the
 [Events.kt](https://github.com/fritztwo/fritz2/blob/master/core/src/jsMain/kotlin/dev/fritz2/core/Events.kt) file.
 
-The most important aspect to understand is that an event in fritz2 is just a type derived by `Flow`. You can
+The most important aspect to understand is that an event in fritz2 is just a type derived from `Flow`. You can
 use all events as the source of an action which should be handled by a handler-function.
 
 Take the `click`-event as a simple example:
@@ -103,7 +103,7 @@ div {
         // second event handling
         clicks handledBy { window.alert("Button was clicked!") }
     }
-    // `clicks` "bubbles" per default -> event will reach the parent DOM-node, so we can react to it:
+    // `clicks` "bubbles" by default -> event will reach the parent DOM-node, so we can react to it:
     clicks handledBy { console.log("click reached Parent!") }
 }
 ```
@@ -117,9 +117,9 @@ Inside the parent-`div`-element, we establish another event handling which also 
 The user can now click on the button. The expected result is:
 - a log message in the console: `default propagation clicked!`
 - an alert window opens with the text message `Button was clicked!`
-- and after closing it, there is another log message `click reached Parent!`, as `click` bubbles per default.
+- and after closing it, there is another log message `click reached Parent!`, as `click` bubbles by default.
 
-Now let uns investigate how the behaviour changes if we use the `clicks()`-method with the `init`-parameter on
+Now let us investigate how the behaviour changes if we use the `clicks()`-method with the `init`-parameter on
 the first event-handling in order to call `stopPropagation` of the `Event`-object:
 
 ```kotlin
@@ -144,7 +144,7 @@ The user can now click on the button. The expected result is:
 - a log message in the console: `stopPropagation clicked!`
 - an alert window opens with the text message `Button was clicked!`
 
-The log message of the parent-`div` does no longer appear!
+The log message of the parent-`div` no longer appears!
 
 This is the desired effect of the `Event.stopPropagation()`-call: All event handling within the DOM-Element itself will
 be executed, but the bubbling stops after that.
@@ -159,7 +159,7 @@ clicks { stopPropagation() } handledBy { window.alert("Button was clicked!") }
 //       the sequence of the call is not important!
 ```
 
-Now let us investigate the `stopImmediatePropagation`-method and how it differs from the none immediate variant:
+Now let us investigate the `stopImmediatePropagation`-method and how it differs from the non-immediate variant:
 
 ```kotlin
 div {
@@ -214,9 +214,9 @@ clicks { preventDefault() } handledBy { ... }
 
 #### Filtering events
 
-Sometimes it is useful to filter certain events based on the  individual event's values. Good examples are all kinds of
+Sometimes it is useful to filter certain events based on the individual event's values. Good examples are all kinds of
 `KeyboardEvent`s, like `keydowns` driving the behaviour of a component, such as reacting specifically to keys like
-`Enter`, `Escape` or alike only.
+`Enter`, `Escape` or similar keys only.
 
 For those cases, specialized event-factories marked with an `If` suffix are provided.
 `keydownsIf(selector: KeyboardEvent.() -> Boolean)` is one of them.
@@ -247,7 +247,7 @@ keydownsIf {
 
 ### Global Event-Handling With the Window-Object
 
-In order to bind events to a handler reacting on the top outermost level, fritz2 offers the `Window`-object.
+In order to bind events to a handler reacting at the outermost level, fritz2 offers the `Window`-object.
 
 It offers all events that regular DOM-elements expose as well, without the need to be called within a specific node;
 those events can be called from everywhere inside the initial `render`-function.
@@ -297,7 +297,7 @@ Keys.Alt // `ModifierShortcut` -> needs to be combined with a "real" shortcut in
 Shortcut("Enter")
 // Not the same (!)
 Shortcut("Alt") // -> Shortcut(key= "Alt", ..., alt = false)
-Keys.Alt // -> ModifierKey-object with alt = true property!
+Keys.Alt // -> ModifierShortcut-object with alt = true property!
 
 // Constructing a shortcut with some modifier shortcuts
 Shortcut("K") + Keys.Control
@@ -308,7 +308,7 @@ Keys.Control + "K"
 val searchKey = Keys.Control + Keys.Shift + "F"
 //              ^^^^^^^^^^^^
 //              You can start with a modifier shortcut.
-//              Appending a String to a ModifierKey will finally lead to a `Shortcut`.
+//              Appending a String to a ModifierShortcut will finally lead to a `Shortcut`.
 
 val tabbing = setOf(Keys.Tab, Keys.Shift + Keys.Tab)
 
@@ -322,7 +322,7 @@ Keys.Control + Keys.Shift + "K" != Shortcut("K", shift = false, ctrl= true, alt 
 //             ^^^^^^^^^^                        ^^^^^^^^^^^^^
 //                 +-----------------------------------+
 
-// Case sensitive, too. Further impact is explained in next section.
+// Case sensitive, too. Further impact is explained in the next section.
 shortcutOf("k") != shortcutOf("K")
 ```
 
@@ -334,17 +334,17 @@ the matching shortcut with the Shift-Modifier:
 // Goal: Match upper case "K" (or to be more precise: "Shift + K")
 
 // Failing attempt
-keydownsIf { shortcutOf(it) == shortcutOf("K") } handledBy { /* ... */ }
-//           ^^^^^^^^^^^^^^    ^^^^^^^^^^^^^^^
-//           |                 Shortcut(key = "K", shift = false, ...)
-//           |                                     ^^^^^^^^^^^^
-//           |                                 +-> will never match the event based shortcut!
-//           |                                 |   the modifier for shift needs to be added!
-//           Shortcut("K", shift = true, ...)--+
-//           upper case "K" is (almost) always send with enabled shift modifier.
+keydownsIf { shortcutOf(this) == shortcutOf("K") } handledBy { /* ... */ }
+//           ^^^^^^^^^^^^^^^^    ^^^^^^^^^^^^^^^
+//           |                   Shortcut(key = "K", shift = false, ...)
+//           |                                       ^^^^^^^^^^^^
+//           |                                   +-> will never match the event based shortcut!
+//           |                                   |   the modifier for shift needs to be added!
+//           Shortcut("K", shift = true, ...)----+
+//           upper case "K" is (almost) always sent with enabled shift modifier.
 
 // Working example
-keydownsIf { shortcutOf(it) == Keys.Shift + "K" } handledBy { /* ... */ }
+keydownsIf { shortcutOf(this) == Keys.Shift + "K" } handledBy { /* ... */ }
 ```
 
 Since most of the time you will be using the keys within the handling of a `KeyboardEvent`, there are some
@@ -367,7 +367,7 @@ keydownsIf {
         Keys.Home -> /* ... */ true 
         Keys.End -> /* ... */ true 
         else -> false // all other key presses should be ignored, so return `false` to stop flow processing
-    }.also { if (it) event.preventDefault() // page itself should not scroll up or down! }
+    }.also { if (it) preventDefault() } // page itself should not scroll up or down!
     //           ^^
     //           Only if a shortcut was matched
 } handledBy { /* ... */ }
@@ -414,7 +414,7 @@ processing.
 Have a look at its signature:
 ```kotlin
 fun <E : Event, T : EventTarget> T.subscribe(
-    name: String,
+    eventName: String,
     capture: Boolean = false,
     selector: E.() -> Boolean = { true }
 ): Listener<E, T>
@@ -449,7 +449,7 @@ div {
         //  |                               call DOM-API to dispatch the event
         //  use another event to trigger       
         //  the custom one - could also be
-        //  based upon any other `Flow`-source`
+        //  based upon any other `Flow`-source
     }
 }
 ```

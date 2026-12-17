@@ -18,8 +18,8 @@ demoHeight: 30rem
 A disclosure is generated via the `disclosure` component factory function. Within this scope a button must be generated
 by `disclosureButton` and a panel via `disclosurePanel`.
 
-The button serves as a control element for opening and closing the panel area. This is done by one
-Mouse click or the [[Space]] key if the button tag has focus.
+The button serves as a control element for opening and closing the panel area. This is done by a
+mouse click or the [[Space]] or [[Enter]] key if the button tag has focus.
 
 ::: warning  
 __Important__  
@@ -41,7 +41,7 @@ disclosure {
         inlineStyle(opened.map {
             if (it) "display: block;" else "display: none;"
         })
-        +"As foundation for web components!"
+        +"As a foundation for web components!"
     }
 }
 ```
@@ -52,11 +52,11 @@ In order to design the styling or entire structures depending on the state of th
 Boolean data stream `opened`.
 
 ::: warning  
-As mentioned earlier, the disclosure not only _allows_ you to tp provide styling depending on the state, it also
+As mentioned earlier, the disclosure not only _allows_ you to provide styling depending on the state, it also
 _requires_ you to do so.  
 :::
 
-This is due to the fact of the panel not rendering and removing itself from the DOM, but only hiding and showing it.
+This is due to the fact that the panel does not render and remove itself from the DOM, but is only hidden and shown.
 Since fritz2 is framework-agnostic, it does not provide any styling or classes for that purpose.
 
 There are multiple reasons for this design decision:
@@ -64,7 +64,7 @@ There are multiple reasons for this design decision:
 is - that's why it cannot be done in headless.
 - Leaving the entire styling (including the styles used for hiding/showing the element) to the implementor allows for 
 greater flexibility on how a concrete disclosure component might work.
-- By leaving the styling to the user, all styling can be applied in a single place whithout some internal mechanics
+- By leaving the styling to the user, all styling can be applied in a single place without some internal mechanics
 working against you.
 
 Styling of the `opened` and `closed` states is not limited to just hiding or showing the panel. You are free to design
@@ -73,7 +73,7 @@ that blurs its content when closed.
 
 In order to work with transitions, you can use the `transition` function. Because of the specific nature of the 
 disclosure component, you have to use a special overloaded version of the `transition` function, which essentially
-combines the `transition` function with the `inlineStyle` function. This enables you to define both the styling and the
+combines the `transition` function with a state-dependent `className`. This enables you to define both the styling and the
 transition effect in one place, based on the `opened` state.
 
 ```kotlin
@@ -81,7 +81,7 @@ disclosure {
     disclosureButton("flex items-center gap-2") {
         opened.render {
             svg("h-6 w-6 transform") {
-                // change Icon depending on `opened` state
+                // change icon depending on `opened` state
                 if (it) content(HeroIcons.chevron_up)
                 else content(HeroIcons.chevron_down)
             }
@@ -109,7 +109,7 @@ disclosure {
 ## Open and Close
 
 To enable opening programmatically and independently of the `disclosureButton` element, an optional
-boolean data binding `openState` to be set in the component.
+boolean data binding `openState` can be set in the component.
 
 In addition, a disclosure itself offers a `close` handler for closing, which can be attached e.g. within the panel to 
 some closing event. Imagine some custom close-button element for that purpose.
@@ -135,7 +135,7 @@ disclosure {
         button {
             +"Close"
             // use `close` Handler to explicitly close the panel from within
-            clicks.map { false } handledBy close
+            clicks handledBy close
         }
     }
 }
@@ -143,7 +143,7 @@ disclosure {
 
 ## Closing by the Panel
 
-If it is necessary that an action on the panel itself closes the panel, i.e. a mouse click or the [[Space]] button, if
+If it is necessary that an action on the panel itself closes the panel, i.e. a mouse click or the [[Space]] or [[Enter]] key, if
 the panel is focused, there is a dedicated `disclosureCloseButton` building block in the scope of the panel.
 
 ```kotlin
@@ -156,7 +156,7 @@ disclosure {
             if (it) "display: block;" else "display: none;"
         })
         disclosureCloseButton {
-            +"As foundation for web components!"
+            +"As a foundation for web components!"
             +"Simply click or press Space to close."
         }
     }
@@ -169,9 +169,9 @@ Clicking on a `disclosureButton` will open or close the panel.
 
 ## Keyboard Interaction
 
-| Command                                     | Description                |
-|---------------------------------------------|----------------------------|
-| [[Space]] when `disclosureButton` has focus | Opens or closes the panel. |
+| Command                                                  | Description                |
+|----------------------------------------------------------|----------------------------|
+| [[Space]] or [[Enter]] when `disclosureButton` has focus | Opens or closes the panel. |
 
 ## API
 
@@ -198,13 +198,13 @@ Parameters: `classes`, `id`, `scope`, `tag`, `initialize`
 
 Default-Tag: `div`
 
-| Scope property | Typ                              | Description                                                                                    |
+| Scope property | Type                             | Description                                                                                    |
 |----------------|----------------------------------|------------------------------------------------------------------------------------------------|
 | `openState`    | `DatabindingProperty<Boolean>`   | Optional (two-way) data binding for opening and closing.                                       |
 | `opened`       | `Flow<Boolean>`                  | Data stream that provides Boolean values related to the "open" state.                          |
 | `close`        | `SimpleHandler<Unit>`            | Handler to close the disclosure from inside.                                                   |
-| `open`         | `SimpleHandler<Unit>`            | handler to open; does not make sense to use within a disclosure!                               |
-| `toggle`       | `SimpleHandler<Unit>`            | handler for switching between open and closed; does not make sense to use within a disclosure. |
+| `open`         | `SimpleHandler<Unit>`            | Handler to open; does not make sense to use within a disclosure!                               |
+| `toggle`       | `SimpleHandler<Unit>`            | Handler for switching between open and closed; does not make sense to use within a disclosure. |
 
 ### disclosureButton
 

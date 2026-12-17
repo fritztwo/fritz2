@@ -23,23 +23,22 @@ When the input created via `comboboxInput` is focused, a dropdown with suggestio
 type. When focused, the input shows the current input. Otherwise, the currently selected item is displayed.
 
 It is mandatory to specify a data stream or a store of type `T?` as data binding via the `value` property. The component
-supports two-way data binding, i.e. it reflects a selected element from the outside by a `Flow<T>`
+supports two-way data binding, i.e. it reflects a selected element from the outside by a `Flow<T?>`
 but also emits the updated selection to the outside via a `Handler`.  
 
-A combo box may not hold a value (e.g. if initially there is  no selection or the implementation lets the user
+A combo box may not hold a value (e.g. if initially there is no selection or the implementation lets the user
 un-select his choice). Thus, the type parameter of the data-binding is nullable. It is possible to specify a
 placeholder text via the vanilla `placeholder` attribute exposed by the [`comboboxInput`](#comboboxinput)'s 
 input element.
 
-Within the selection list the user can navigate using the keyboard. An item is selected via [[Enter]], [[Space]] or a 
+Within the selection list the user can navigate using the keyboard. An item is selected via [[Enter]] or a 
 mouse click. If the combo box input loses focus or the user clicks outside the selection list, the dropdown is hidden.
 
 As typical use cases may offer thousands of items to choose from, the component reduces and filters those in order to
 support the visual recognition of a user down to a feasible size, which can be configured via `maximumDisplayedItems`.
 
 As a result, the combo box constantly evaluates which items to show based on the user's query. The results are emitted
-by the
-`results` Flow available in the scope of the items brick.  
+by the `results` Flow available in the scope of the items brick.  
 The intended pattern is to iterate over the results and re-render all of them when the results change.
 
 The selection dropdown is populated via the `comboboxItems` brick. Within the scope of this function, individual items
@@ -100,14 +99,14 @@ render or hide certain elements based on the state:
 
 ```kotlin
 comboboxItem(item) {
-    //change fore- und background-color is item is active 
+    // change fore- and background-color if item is active
     className(active.map {
         if (it) "text-amber-900 bg-amber-100" else "text-gray-300"
     })
 
     span { +item.value }
 
-    //render checked-icon only if item is selected
+    // render checked-icon only if item is selected
     selected.render {
         if (it) {
             svg { content(HeroIcons.check) }
@@ -131,7 +130,7 @@ comboboxItems {
                 // non-matching segments
                 val segments = item.value.split(
                     Regex(
-                        "(?<=($highlight))|(?=($highlight))",
+                        "(?<=($query))|(?=($query))",
                         RegexOption.IGNORE_CASE
                     )
                 )
@@ -251,7 +250,7 @@ comboboxItems {
         enterEnd = "opacity-100 scale-100",
         leave = "transition duration-100 ease-in",
         leaveStart = "opacity-100 scale-100",
-        leaveEnde = "opacity-0 scale-95"
+        leaveEnd = "opacity-0 scale-95"
     )
 }
 ```
@@ -259,7 +258,7 @@ comboboxItems {
 ## Positioning
 
 `comboboxItems` is a [`PopUpPanel`](/headless/#floating-content---popuppanel) and therefore provides a set of
-configuration options to control the position or distance of the list box from the `comboboxButton`
+configuration options to control the position or distance of the dropdown from the `comboboxInput`
 as a reference element:
 
 ```kotlin
@@ -271,15 +270,12 @@ comboboxItems {
 
 ::: info
 In practice, the [`comboboxInput`](#comboboxinput) element might be wrapped in additional elements that are considered
-to be a part
-of it. Since by default the dropdown is positioned relative to the [`comboboxInput`](#comboboxinput) element, the
-dropdown may
-appear out of place. In those cases, the outermost wrapping element can be created via the
+to be a part of it. Since by default the dropdown is positioned relative to the [`comboboxInput`](#comboboxinput)
+element, the dropdown may appear out of place. In those cases, the outermost wrapping element can be created via the
 [`comboboxPanelReference`](#comboboxpanelreference) brick to fix the positioning.
 
 In order to see an example of the `comboboxPanelReference` in action, have a look at the source code of the combobox
-demo
-within the `headless-demo` module. You can observe the consequences of removing and re-adding it there.
+demo within the `headless-demo` module. You can observe the consequences of removing and re-adding it there.
 :::
 
 The anchor element of the dropdown is determined based on a number of conditions:
@@ -291,7 +287,7 @@ The anchor element of the dropdown is determined based on a number of conditions
 ## Validation
 
 The data-binding allows the Combobox component to process the validation messages and provide its own building
-block `lcomboboxValidationMessages` that can beused to render the messages if present. The messages are exposed within
+block `comboboxValidationMessages` that can be used to render the messages if present. The messages are exposed within
 its scope as a `msgs` Flow.
 
 ```kotlin
@@ -311,7 +307,7 @@ combobox<String> {
 When the `comboboxInput` element is focused, the selection list (dropdown) is visible and can be used to select
 items. The input remains focused until a selection is made, even if the user navigates to an item via keyboard.  
 When an item is `active` and [[Enter]] is pressed, it will be selected and the dropdown is closed.  
-When the input elements loses focus, the dropdown will be closed as well and the displayed value is reset to match the
+When the input element loses focus, the dropdown will be closed as well and the displayed value is reset to match the
 last selection.
 
 ## Mouse Interaction
@@ -327,7 +323,7 @@ Clicking on an item when the list is open selects it and closes the list.
 | [[⬆]] [[⬇]] when the combobox is open            | Activates previous / next item |
 | [[Home]] [[End]] when the combobox is open       | Activates first / last item    |
 | [[Esc]] when the combobox is open                | Closes the combobox            |
-| [[Enter]] [[Space]] when the combobox is open    | Selects the active item        |
+| [[Enter]] when the combobox is open              | Selects the active item        |
 
 ## Performance
 
@@ -345,7 +341,7 @@ _rendering_.
 While typing, the query may be manipulated multiple times per second. In order for the filter function to run as few
 times as possible, the flow of inputs is debounced.
 
-The same goes for the actual rendering: It is by far the most expensive operation in the workflow so it is debounced to
+The same goes for the actual rendering: It is by far the most expensive operation in the workflow, so it is debounced to
 not be executed multiple times in a row.
 
 Adding to the above, the number of displayed items in the dropdown also has an impact on the rendering performance.
@@ -362,7 +358,7 @@ other performance-related parameters can be configured via the DSL.
 | `inputDebounceMillis`   | `Long` | `50L`   | Time to wait and debounce before the filter function is invoked  |
 | `renderDebounceMillis`  | `Long` | `50L`   | Time to wait and debounce before the filter results are rendered |
 
-See [`combobox`](#combobox) for more api information.
+See [`combobox`](#combobox) for more API information.
 
 ## API
 
@@ -370,14 +366,14 @@ See [`combobox`](#combobox) for more api information.
 
 ```kotlin
 combobox<T> {
-    val items: ItemsHook()
+    val items: ItemsHook
     // params: List<T> / Flow<List<T>>
 
     var itemFormat: (T) -> String
 
     val value: DatabindingProperty<T?>
 
-    var filterBy: FilterFunctionProperty
+    val filterBy: FilterFunctionProperty
     // params: (Sequence<T>, String) -> Sequence<T> / T.() -> String
 
     val openDropdown: DropdownOpeningHook
@@ -398,11 +394,10 @@ combobox<T> {
     comboboxLabel() { }
     comboboxItems() {
         // inherited by `PopUpPanel`
+        var size: PopUpPanelSize
         var placement: Placement
         var strategy: Strategy
-        var flip: Boolean
-        var skidding: Int
-        var distance: int
+        var middleware: Array<Middleware>
 
         val results: Flow<QueryResult.ItemList<T>>
 
@@ -428,18 +423,18 @@ Default-Tag: `div`
 |:------------------------|:-------------------------------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `items`                 | `Combobox<T>.ItemsHook`        | Mandatory `List<T>` or `Flow<List<T>>` of items to offer (invoke)                                                                                                                                                                      |
 | `itemFormat`            | `(T) -> String`                | Recommended formatting function used to display an item's String representation in the `comboboxInput`.                                                                                                                                |
-| `value`                 | `DatabindingProperty<T>`       | Mandatory (tow-way) data binding for a selected item.                                                                                                                                                                                  |
+| `value`                 | `DatabindingProperty<T?>`      | Mandatory (two-way) data binding for a selected item.                                                                                                                                                                                  |
 | `filterBy`              | `FilterFunctionProperty`       | Recommended filter function to find matching items based on the query. Accepts either a String getter (`T.() -> String`) or a fully custom filter function (`(Sequence<T>, String) -> Sequence<T>`). _Mandatory for non-String items!_ |
 | `openDropdown`          | `DropdownOpeningHook`          | Optional strategy to configure when the combo box's dropdown should open (lazily or eagerly)                                                                                                                                           |                     
 | `selectionStrategy`     | `SelectionStrategyProperty`    | Optional strategy to configure whether exact matches are automatically selected. Invoke either `autoSelectMatch()` or `manual()`                                                                                                       |
-| `maximumDisplayedItems` | `Int`                          | Maxmimum number of items to display in the dropdown. Defaults to 20                                                                                                                                                                    |
+| `maximumDisplayedItems` | `Int`                          | Maximum number of items to display in the dropdown. Defaults to 20                                                                                                                                                                    |
 | `inputDebounceMillis`   | `Long`                         | Time to wait and debounce before the filter function is invoked. Defaults to 50 milliseconds.                                                                                                                                          |
 | `renderDebounceMillis`  | `Long`                         | Time to wait and debounce before the filter results are rendered. Defaults to 50 milliseconds.                                                                                                                                         |
 | `openState`             | `DatabindingProperty<Boolean>` | Optional (two-way) data binding for opening and closing.                                                                                                                                                                               |
-| `opened`                | `Flow<Boolean>`                | Data stream that provides Boolean values related to the "open" state. Quite useless within a list box, as it is always `true`                                                                                                          |
-| `close`                 | `SimpleHandler<Unit>`          | Handler to close the list box from inside. Should not be used, as the component handles this internally.                                                                                                                               |
-| `open`                  | `SimpleHandler<Unit>`          | handler to open; does not make sense to use within a list box!                                                                                                                                                                         |
-| `toggle`                | `SimpleHandler<Unit>`          | handler for switching between open and closed; does not make sense to use within a list box.                                                                                                                                           |
+| `opened`                | `Flow<Boolean>`                | Data stream that provides Boolean values related to the "open" state.                                                                                                                                                                  |
+| `close`                 | `SimpleHandler<Unit>`          | Handler to close the dropdown from inside. Should not be used, as the component handles this internally.                                                                                                                               |
+| `open`                  | `SimpleHandler<Unit>`          | Handler to open the dropdown. Should not be used, as the component handles this internally.                                                                                                                                            |
+| `toggle`                | `SimpleHandler<Unit>`          | Handler for switching between open and closed. Should not be used, as the component handles this internally.                                                                                                                           |
 
 ### comboboxPanelReference
 
@@ -471,7 +466,7 @@ Parameters: `classes`, `scope`, `tag`, `initialize`
 
 Default-Tag: `div`
 
-| Scope property | Typ                                      | Description                                                           |
+| Scope property | Type                                     | Description                                                           |
 |:---------------|:-----------------------------------------|:----------------------------------------------------------------------|
 | `msgs`         | `Flow<List<ComponentValidationMessage>>` | provides a data stream with a list of ``ComponentValidationMessage``s |
 
@@ -483,7 +478,7 @@ Parameters: `classes`, `scope`, `tag`, `initialize`
 
 Default-Tag: `div`
 
-| Scope property | Typ                             | Description                                                               |
+| Scope property | Type                            | Description                                                               |
 |:---------------|:--------------------------------|:--------------------------------------------------------------------------|
 | `results`      | `Flow<QueryResult.ItemList<T>>` | Emits the current list of items to be displayed in the selection dropdown |
 
@@ -493,9 +488,9 @@ Available in the scope of: `comboboxItems`
 
 Parameters: `item`, `classes`, `scope`, `tag`, `initialize`
 
-Default-Tag: `button`
+Default-Tag: `div`
 
-| Scope property | Typ             | Description                                                                                                                                  |
+| Scope property | Type            | Description                                                                                                                                  |
 |:---------------|:----------------|:---------------------------------------------------------------------------------------------------------------------------------------------|
-| `selected`     | `Flow<Boolean>` | This data stream provides the selection state of the managed option: `true` the option is selected, `false` if not.                          |
-| `active`       | `Flow<Boolean>` | This data stream indicates whether an item has focus: `true` the option has focus, `false` if not. Only one option can have focus at a time. |
+| `selected`     | `Flow<Boolean>` | This data stream provides the selection state of the managed option: `true` if the option is selected, `false` if not.                       |
+| `active`       | `Flow<Boolean>` | This data stream indicates whether an item has focus: `true` if the option has focus, `false` if not. Only one option can have focus at a time. |
