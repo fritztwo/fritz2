@@ -12,6 +12,26 @@ Sources of [www.fritz2.dev](https://www.fritz2.dev), built with [11ty](https://w
 | `src/styles/main.css` | tailwind entry point including the theme (colors, fonts)                |
 | `eleventy.config.js`  | 11ty configuration (markdown plugins, filters, local dev server)        |
 
+## Blog posts
+
+The landing page shows the newest post (by its `date`) in the section "Latest Blog Article". Set `teaser: true` in
+the front matter of a post to additionally show a small teaser at the top of the landing page as long as the post is
+the newest one:
+
+```
+---
+layout: layouts/post.njk
+image: some-title-image.jpg
+type: article
+title: Some title
+description: "Some description"
+date: 2026-12-24
+author: some-github-user
+readtime: 5
+teaser: true
+---
+```
+
 ## Prerequisites
 
 Node.js 22 or newer.

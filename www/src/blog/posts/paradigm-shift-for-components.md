@@ -7,7 +7,7 @@ description: "This article is about how we built and delivered components with f
 more and more and why a new approach is the solution for us. At the same time we're saying goodbye to the components 
 delivered with fritz2 up to version 0.14 and introduce their new and improved replacement."
 date: 2022-03-01
-author: chausknecht
+author: Lysander
 readtime: 15
 ---
 
@@ -57,7 +57,7 @@ aspects:
 It was therefore obvious to us to integrate such a component library directly into fritz2, in order to use it as the
 basis for the applications of the "Öffentliche Versicherung".
 
-We started with version [0.8](https://github.com/fritztwo/fritz2/releases/tag/v0.8), to integrate
+We started with version [0.8](https://github.com/jwstegemann/fritz2/releases/tag/v0.8), to integrate
 a [component library](https://components.fritz2.dev/#Welcome) into fritz2, which then - including a custom declarative
 language for styling - has been extended in the following versions.
 

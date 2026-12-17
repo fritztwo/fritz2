@@ -7,7 +7,7 @@ description: "fritz2's development has moved from a single project into a dedica
 and inform the community about the reasons and chances about this change. TL;TR: The development continues and there
 should be no impact for you as user!"
 date: 2025-12-08
-author: chausknecht
+author: Lysander
 readtime: 5
 ---
 
