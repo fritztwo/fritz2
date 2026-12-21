@@ -77,7 +77,7 @@ Something interesting happened after RC12 in late 2023: the release notes got sh
 
 From RC13 on, there were no more sweeping API changes. Instead, we saw bug fixes, a new serialization module, the
 headless **Combobox**, lenses for sealed hierarchies, a cleaner event API with `clicks {}` and a steady march through
-the Kotlin versions: 1.9, 2.0 with the new K2 compiler, 2.2 and now 2.3. RC20 and RC21 were, in essence,
+the Kotlin versions: 1.9, 2.0 with the new K2 compiler, 2.2 and now 2.4. RC20 and RC21 were, in essence,
 Kotlin upgrades with a few small additions.
 
 RC21 also marked a change of address: in December 2025, fritz2 moved into its own GitHub organization,
@@ -89,6 +89,13 @@ fourth and final rework. `ValidatingStore` is now an interface that offers both 
 `validate` handler, so validating on demand, for example when a user clicks "Save", no longer requires a custom
 subclass, and the initial state is validated right away. True to our new stability promise, the previous class lives
 on as a deprecated `LegacyValidatingStore`, so existing code keeps working.
+
+RC22 also took the last chance to make breaking changes before the stability promise kicks in. A review of all places
+where fritz2 creates or derives a `Job` fixed several leaks, so wherever the lifetime cannot be derived safely from a
+`RenderContext`, the job is now a mandatory parameter, e.g. for `routerOf` or for a `modal` outside of a render
+context. Together with the upgrade to Kotlin 2.4 and new minimum versions of kotlinx-coroutines and
+kotlinx-serialization, this means that some small adjustments may be needed when coming from RC21. The release notes
+of RC22 list all of them with a migration guide.
 
 While the code changes got smaller, the documentation grew. With fewer moving parts, it finally made sense to explain
 everything in depth. Starting with a complete rework in early 2023, the docs gained, among other things:
