@@ -369,7 +369,8 @@ fun <D, M> WithJob.validatingStoreOf(
 
 private const val STORE_OF_DEPRECATION: String =
     "Use `validatingStoreOf`. This factory keeps the former behaviour and does not validate the initial state; " +
-            "the replacement keeps this by `skipInitialState()`. Remove it to validate the initial state as well."
+            "the replacement keeps this by `skipInitialState()`. Remove it to validate the initial state as well. " +
+            "This factory will be removed in the next major version."
 
 /**
  * Former factory for a validating store, which does **not** validate its initial state.

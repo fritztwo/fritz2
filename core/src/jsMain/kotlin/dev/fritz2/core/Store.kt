@@ -248,7 +248,8 @@ open class RootStore<D>(
      */
     @Deprecated(
         "Carries the job of the store into foreign contexts. Create the context explicitly by " +
-            "`WithJob(job, ::errorHandler)`, so the call site shows which job the connections are bound to.",
+            "`WithJob(job, ::errorHandler)`, so the call site shows which job the connections are bound to. " +
+            "`runWithJob` will be removed in the next major version.",
         ReplaceWith("WithJob(this.job, this::errorHandler).run(init)", "dev.fritz2.core.WithJob"),
     )
     fun runWithJob(init: WithJob.() -> Unit): Unit = withJob.init()

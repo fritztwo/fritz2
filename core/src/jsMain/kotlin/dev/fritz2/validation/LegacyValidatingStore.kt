@@ -50,7 +50,7 @@ import kotlinx.coroutines.flow.drop
  */
 @Deprecated(
     "Use the `ValidatingStore` interface created by `validatingStoreOf` (with delegation for custom handlers) " +
-            "or implement `ValidatingStore` directly. `LegacyValidatingStore` will be removed in a future release."
+            "or implement `ValidatingStore` directly. `LegacyValidatingStore` will be removed in the next major version."
 )
 open class LegacyValidatingStore<D, T, M>(
     initialData: D,
