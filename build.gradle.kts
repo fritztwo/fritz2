@@ -45,6 +45,14 @@ plugins.withType<YarnPlugin> {
         // mocha
         resolution("diff", "^8.0.3")
         resolution("serialize-javascript", "^7.0.5")
+        // mocha and karma-webpack use the API of glob 9+ (`sync`, `hasMagic`) and the named
+        // export of minimatch 9+. karma (Kotlin fork) and rimraf 3 still need glob 7 and
+        // minimatch 3, so the resolutions are restricted to the packages below. glob 7 has no
+        // fixed release for GHSA-c6wh-w8c3-cv3g; karma-webpack shares the `glob@^7.1.3` entry
+        // with rimraf, which a nested resolution cannot split.
+        resolution("**/mocha/glob", "^14.0.6")
+        resolution("**/mocha/minimatch", "^11.0.8")
+        resolution("**/karma-webpack/minimatch", "^11.0.8")
         // webpack-dev-server -> sockjs; uuid 11 is the last major with a CommonJS build
         resolution("uuid", "^11.1.1")
         resolution("websocket-driver", "^0.8.2")
