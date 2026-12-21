@@ -90,7 +90,7 @@ Person.validate(invalidPerson)
 // gives a List of Messages:
 // [
 // Message(path=.name, severity=Error, text=Please provide a name), 
-// Message(path=.name, severity=Warning, text=Is the person really older than 100 years‽)
+// Message(path=.age, severity=Warning, text=Is the person really older than 100 years‽)
 // ]
 ```
 
@@ -104,7 +104,7 @@ hold the application's state.
 
 When performing validation, you are generally working with the same types that are managed in stores within the UI.
 
-By wrapping these objects in an `Inspector` and consistently using the **same** `Lense`s as with the stores,
+By wrapping these objects in an `Inspector` and consistently using the **same** `Lens`es as with the stores,
 messages are generated that refer to exactly the same part of the model (usually a specific property).
 This relationship allows the UI to later display messages precisely at the fields they were intended for.
 
@@ -131,7 +131,7 @@ of the standard fritz2 `Store` and adds exactly two members:
 | Member                                  | Role      | Use it to...                                                                                     |
 |-----------------------------------------|-----------|--------------------------------------------------------------------------------------------------|
 | `messages: StateFlow<List<M>>`          | **State** | render the messages, derive the valid state or check it synchronously via `messages.value`        |
-| `validate: EmittingHandler<T, List<M>>` | **Event** | request a validation explicitly (e.g. by a click on "Save") and react on the result of that request |
+| `validate: EmittingHandler<T, List<M>>` | **Event** | request a validation explicitly (e.g. by a click on "Save") and react to the result of that request |
 
 Both are based on the **same** `Validation`. `messages` always holds the result of the latest validation, no matter
 whether it was started automatically or explicitly. `validate` emits only the results of *explicit* requests.
@@ -310,7 +310,7 @@ For collections, the `Inspector` provides mapping functions analogous to those f
 In this case, we use a convenience function `inspectEach` on a `List`, which internally uses the index as identifier
 for each entry, which is the canonical choice for a field of type `List<T>`.
 
-There is a [complete overview](#summary-of-inspector-mappings) of all functions of an `Inspector`
+There is a [complete overview](#summary-of-inspector-mappings) of all functions of an `Inspector`.
 
 Just like with the simple integration of an external validator, we must not forget to include its validation messages.
 
@@ -386,7 +386,7 @@ data class Person(
     companion object {
         val validate: Validation<Person, Progress, Message> = validation { inspector, progress ->
             //                           ^^^^^^^^                                     ^^^^^^^^
-            //                    beware the changed metatdata type         use the additional parameter
+            //                    beware the changed metadata type         use the additional parameter
             val name = inspector.map(Person.name())
             if (name.data.trim().isBlank()) {
                 add(Message(name.path, Severity.Error, "Please provide a name"))
@@ -437,7 +437,7 @@ Now that you are familiar with [integrating validation](#integrate-validation-in
 the specialized `ValidatingStore` and understand the motivation [behind metadata](#using-metadata) in validation,
 it is time to discuss how to use both together.
 
-fritz2 offers support for both static and reactive metadata. In practice, the latter often play a crucial role,
+fritz2 offers support for both static and reactive metadata. In practice, the latter often plays a crucial role,
 as applications frequently build up their data model over a series of steps,
 resulting in parts that cannot be valid yet. Typically, you do not want to display messages for these sections yet.
 In this regard, the so-called UI state often plays an important role in validation; consequently,
@@ -721,14 +721,14 @@ If you implement `ValidatingStore` on your own, keep its contract: use the same 
 
 | Factory                                                                                   | Use case                                                                                                                                                                                      |
 |-------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `Inspector<D>.map(lens: Lens<D, X>): Inspector<X>`                                        | Most generic map-function. Maps any `Inspector` given a `Lens`. Use for model destructuring with automatic generated lenses for example.                                                      |
-| `Inspector<D?>.mapNull(default: D): Inspector<D>`                                         | Maps any nullable `Inspector` given a `Lens` to a `Inspector` of a definitely none nullable `T`.                                                                                              |
-| `Inspector<T>.mapNullable(placeholder: T): Inspector<T?>`                                 | Maps a `Inspector` of `T` to a `Inspector` of `T?`, replacing the given `placeholder` from the parent with `null` in the sub inspector. This function is the reverse equivalent of `mapNull`. |
-| `Inspector<List<D>>.mapByElement(element: D, idProvider: IdProvider<D, I>): Inspector<D>` | Maps a `Inspector` of a `List<T>` to one element of that list. Works for entities, as a stable Id is needed.                                                                                  |
-| `Inspector<List<D>>.mapByIndex(index: Int): Inspector<D>`                                 | Maps a `Inspector` of a `List<T>` to one element of that list using the index.                                                                                                                    |
-| `Inspector<Map<K, V>>.mapByKey(key: K): Inspector<V>`                                     | Maps a `Inspector` of a `Map<T>` to one element of that map using the key.                                                                                                                        |
+| `Inspector<D>.map(lens: Lens<D, X>): Inspector<X>`                                        | Most generic map-function. Maps any `Inspector` given a `Lens`. Use for model destructuring with automatically generated lenses for example.                                                  |
+| `Inspector<D?>.mapNull(default: D): Inspector<D>`                                         | Maps an `Inspector` of a nullable `D` to an `Inspector` of a definitely non-nullable `D` using a default value in case of `null`.                                                              |
+| `Inspector<T>.mapNullable(placeholder: T): Inspector<T?>`                                 | Maps an `Inspector` of `T` to an `Inspector` of `T?`, replacing the given `placeholder` from the parent with `null` in the sub inspector. This function is the reverse equivalent of `mapNull`. |
+| `Inspector<List<D>>.mapByElement(element: D, idProvider: IdProvider<D, I>): Inspector<D>` | Maps an `Inspector` of a `List<D>` to one element of that list. Works for entities, as a stable Id is needed.                                                                                  |
+| `Inspector<List<D>>.mapByIndex(index: Int): Inspector<D>`                                 | Maps an `Inspector` of a `List<D>` to one element of that list using the index.                                                                                                                    |
+| `Inspector<Map<K, V>>.mapByKey(key: K): Inspector<V>`                                     | Maps an `Inspector` of a `Map<K, V>` to one element of that map using the key.                                                                                                                        |
 
-There are also those convenience functions, that reduce the boilerplate of validating collections:
+There are also these convenience functions that reduce the boilerplate of validating collections:
 
 | Factory                                                                                        | Use case                                                                                      |
 |------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
@@ -747,7 +747,7 @@ By convention, every mapping call takes the ID of a `Lens` and appends it to the
 This process occurs during the mapping of both stores and inspectors:
 
 ```kotlin
-val chris =  Person(
+val chris = Person(
     "Chris",
     48,
     listOf(
@@ -769,10 +769,10 @@ storedPerson.current
 // Person(name=Chris, age=48, addresses=[Address(street=Rosestreet, zipCode=22, city=Oaker, country=Germany)])
 
 inspectedPerson.path
-// "" -> is empty as the person-objet is top-level
+// "" -> is empty as the person-object is top-level
 
 storedPerson.path
-// "" -> is empty as the person-objet is top-level
+// "" -> is empty as the person-object is top-level
 ```
 
 Going two levels deeper into the object tree reveals the following:
@@ -784,7 +784,7 @@ val storedAddress = storedPerson.map(Person.addresses()).mapByIndex(0)
 inspectedAddress.data
 // Address(street=Rosestreet, zipCode=22, city=Oaker, country=Germany)
 
-storedAddress.data
+storedAddress.current
 // Address(street=Rosestreet, zipCode=22, city=Oaker, country=Germany)
 
 inspectedAddress.path
@@ -837,12 +837,14 @@ data class Message(
 @Lenses
 sealed interface Wish {
     val label: String
+    @NoLens
+    val typeName: String
 
     companion object {
-        val validation: Validation<Wish, Unit, Message> = validation { inspector ->
+        val validate: Validation<Wish, Unit, Message> = validation { inspector ->
             if (inspector.data.label.isEmpty()) {
 //              ^^^^^^^^^^^^^^
-//              Since all wishes share a common name property, we simply validate it without any special lenses.
+//              Since all wishes share a common `label` property, we simply validate it without any special lenses.
 //              We could also use a delegating lens.
                 add(Message(isError = true, inspector.path, "Name is missing"))
             }
@@ -857,7 +859,7 @@ sealed interface Wish {
 //                      We delegate validation to the actual type         |
 //                                                                        |
 //                                 Being sure the actual type is `Computer`, we may now use the up-casting
-//                                 lens to create the fitting typed `Inspector<Computer>`-
+//                                 lens to create the fitting typed `Inspector<Computer>`.
                 
                     is LightSaber -> LightSaber.validate(inspector.map(Wish.lightSaber()))
 //                                   ^^^^^^^^^^^^^^^^^^^               ^^^^^^^^^^^^^^^^^ 
@@ -904,6 +906,7 @@ data class LightSaber(
     }
 }
 ```
+
 ### Migrating from the class-based ValidatingStore
 
 Former versions of fritz2 offered `ValidatingStore` as an `open class`. It is still available as

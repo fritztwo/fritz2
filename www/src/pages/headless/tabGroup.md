@@ -15,15 +15,14 @@ demoHeight: 18rem
 
 ## Basic Example
 
-TabGroups are created using the `tabGroup` factory function. It is divided into two areas: In the
-`tabList` shows the available `tab`s, `tabPanel` the content of the currently active tab.
+TabGroups are created using the `tabGroup` factory function. It is divided into two areas: The
+`tabList` shows the available `tab`s, `tabPanels` the content of the currently active tab.
 
 By clicking on a tab or by selecting via the keyboard, the current tab can be selected and the content of the panel will
 be switched accordingly.
 
 The TabGroup is completely agnostic about a tab's type as well as its content. That's why no information about the
-available tabs are needed. The tabs themselves are internally managed via the index when they get added to the `tabList`
-. Structure and content of tabs and panels can be designed completely freely.
+available tabs is needed. The tabs themselves are internally managed via the index when they get added to the `tabList`. Structure and content of tabs and panels can be designed completely freely.
 
 ::: warning
 **Beware:** Tabs cannot be removed from the TabGroup. Once a tab is added to the group by `tab`, it will remain inside
@@ -70,8 +69,8 @@ tabGroup {
 
 ## Styling the selected Tab
 
-In order to distinguish the active tab from the rest in terms of style, within the scope of `tab` the boolean data
-stream `selected` is available.
+In order to distinguish the selected tab from the rest in terms of style, within the scope of `tab` the data
+stream `selected` of the `tabGroup` is available. It provides the index of the currently selected tab.
 
 This can be used in combination with `className` to apply different styles to a tab or even show and hide entire
 elements (e.g. an icon for the selected tab).
@@ -175,7 +174,7 @@ By default, each tab is always active at first.
 
 To activate or deactivate a tab, the Boolean handler `disable` is available in the scope of `tab`.
 
-The current status can be queried via the boolean data stream `disabled`. The latter is primary relevant for styling
+The current status can be queried via the boolean data stream `disabled`. The latter is primarily relevant for styling
 reasons, because a deactivated tab should visually stand out from active ones.
 
 ```kotlin
@@ -184,14 +183,14 @@ tabGroup {
         categories.keys.forEach { category ->
             tab {
                 // reduce opacity for disabled tabs
-                className(disabled.map { sel ->
-                    if (sel == index) "opacity-50" else ""
+                className(disabled.map {
+                    if (it) "opacity-50" else ""
                 })
                 
                 +category
                 
                 // simply disable tab "Trending" forever
-                if(category == "trending") disable(true)
+                if(category == "Trending") disable(true)
                 
                 // toggle disable state of tab "Popular" every 5 seconds
                 if(category == "Popular") {
@@ -209,8 +208,8 @@ tabGroup {
 
 ## Vertical TabGroup
 
-A TabGroup can be displayed both horizontally (default) and vertically. This distinction in itself is only dependent on
-the optical design, but changes the operation via keyboard and must therefore be made known explicitly to the component.
+A TabGroup can be displayed both horizontally (default) and vertically. This distinction in itself only depends on
+the visual design, but changes the operation via keyboard and must therefore be made known explicitly to the component.
 
 With a horizontal TabGroup you can use the arrow keys [[←]] and [[→]] to switch between the tabs, use [[↑]] and [[↓]]
 for vertical TabGroups.
@@ -241,7 +240,7 @@ unless the tab is disabled.
 
 | Command                                       | Description                                        |
 |-----------------------------------------------|----------------------------------------------------|
-| [[←]] [[→]]                                   | Cyclically selects the previous / next active tab. |
+| [[←]] [[→]] when `orientation` is `Horizontal`| Cyclically selects the previous / next active tab. |
 | [[↑]] [[↓]] when `orientation` is `Vertical`  | Cyclically selects the previous / next active tab. |
 | [[Home]] [[PageUp]]                           | Selects the first active Tab.                      |
 | [[End]] [[PageDown]]                          | Selects the last active Tab.                       |
@@ -260,8 +259,8 @@ tabGroup() {
         // for each tab {
             tab() {
                 val index: Int
-                val disabled: Flow<Int>
-                val disable: SimpleHandler<Int>
+                val disabled: Flow<Boolean>
+                val disable: SimpleHandler<Boolean>
                 val active: Flow<Boolean>
             }
         // }
@@ -283,7 +282,7 @@ Default-Tag: `div`
 
 | Scope property    | Typ                        | Description                                                                              |
 |---------------|----------------------------|------------------------------------------------------------------------------------------|
-| `value`       | `DatabindingProperty<Int>` | Optionally (two-way) data binding for setting or querying the current active tab's index |
+| `value`       | `DatabindingProperty<Int>` | Optional (two-way) data binding for setting or querying the current active tab's index   |
 | `selected`    | `Flow<Int>`                | Data stream of the current tab index.                                                    |
 | `orientation` | `Orientation`              | Field for setting the orientation. Default is `Horizontal`                               |
 
@@ -303,7 +302,7 @@ Available in the scope of: `tabList`
 
 Parameters: `classes`, `scope`, `tag`, `initialize`
 
-Default-Tag: `div`
+Default-Tag: `button`
 
 | Scope property | Typ                      | Description                                                        |
 |----------------|--------------------------|--------------------------------------------------------------------|

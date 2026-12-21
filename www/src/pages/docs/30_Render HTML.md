@@ -53,7 +53,7 @@ This code results in:
 ```
 
 If you compare the result with the code, you will immediately recognize that the DOM structure is reflected by the 
-declaring code. This leads to easy to read UI definitions and is a core feature of fritz2.
+declaring code. This leads to easy-to-read UI definitions and is a core feature of fritz2.
 
 ### Make Your UI Reactive
 
@@ -63,7 +63,7 @@ First of all, we need a so-called `Store` for holding the dynamic data of our ap
 of every fritz2 application; they provide the current value in a reactive way and handle all the data changes.
 
 :::info
-The store creation and its core functionalities will be explained in-depth in [chapter](/docs/createstores). 
+The store creation and its core functionalities will be explained in depth in the [chapter about store creation](/docs/createstores). 
 So do not fret about the details - the facts relevant to understanding this chapter are explained here. 
 :::
 
@@ -72,11 +72,11 @@ use one of the `render*`-functions of the data flow on it. The function creates 
 the automatic update of the DOM on every change of the store's data. The *mount-point* uses a dedicated tag created in 
 the DOM as reference to the node where the deletion and recreation of the defined UI-fragment happens.
 
-To react to (user) events like the click onto a button, a store provides so-called `Handler`s, which create the new
+To react to (user) events like a click on a button, a store provides so-called `Handler`s, which create the new
 value of the store. The default and built-in handler `update` simply substitutes the old state with a new value.
 
 :::info
-Events and reacting to them will be explained in-depth in another chapter. The next example contains short commentary
+Events and reacting to them will be explained in depth in another chapter. The next example contains short commentary
 on this topic only to help you understand the example.
 :::
 
@@ -128,19 +128,19 @@ The DOM structure now looks as follows:
 </body>
 ```
 
-When you click the button, the whole `h1`-subtree will be removed and changed to `<h1>Hello, fritz2!</h1>`
+When you click the button, the whole `h1`-subtree will be removed and changed to `<h1>Hello, fritz2!</h1>`.
 
 ### Style and Enrich Your UI with Attributes
 
 As a final teaser, we would like to demonstrate the styling of a UI and setting attributes of a tag.
 
 The tag-factories accept static CSS-classes as a `String` as first parameter, as this is such a common use case (this is 
-why we used the named parameter for the ids throughout previous chapters).
+why we used the named parameter for the ids throughout the previous examples).
 fritz2 is totally agnostic of any CSS-framework or even handcrafted CSS - use whatever fits your needs!
 
 :::info
-fritz2 is totally agnostic of any specific CSS technology. At least there are the following possibilities you can apply:
-1. Use your custom handcrafted static CSS by adding a CSS-file under `jsMain/resources` and embed it in 
+fritz2 is totally agnostic of any specific CSS technology. There are at least the following possibilities you can apply:
+1. Use your custom handcrafted static CSS by adding a CSS-file under `jsMain/resources` and embedding it in 
 the `jsMain/resources/index.html` file.
 2. Use static CSS from [CDN](https://developer.mozilla.org/en-US/docs/Glossary/CDN) 
 (e.g. [Bootstrap](https://getbootstrap.com/docs/5.3/getting-started/introduction/#quick-start)) - include it
@@ -202,14 +202,14 @@ The final DOM structure now looks like this:
 <body id="target">
 <div class="w-48 m-4 flex flex-col gap-2">
     <div id="header"></div>
-    <div>
+    <div id="container">
         <h1>Hello,
             <div class="mount-point" data-mount-point="">
                 <span>World</span>!
             </div>
         </h1>
     </div>
-    <div>
+    <div id="footer">
         <button class="p-2 bg-blue-400 text-white border border-1 border-gray-300 rounded-md">
             Greet fritz2
         </button>
@@ -336,8 +336,8 @@ since re-rendering a subtree is work for the browser.
 fritz2 supports you in doing so, for example by
 - [precisely rendering complex / hierarchical data structure](#minimize-dom-structure-changes-within-reactive-updates%3A-precise-rendering) 
 - [efficiently rendering lists](#reactive-rendering-of-lists-of-value-objects)
-- 
-As rule of thumb, the smaller the changing parts are, the faster the result will be.
+
+As a rule of thumb, the smaller the changing parts are, the faster the result will be.
 :::
 
 Also, take a look at our [basic example](/examples/gettingstarted/) which demonstrates the `render` function.
@@ -359,7 +359,7 @@ render {
 }
 ```
 
-As result the following DOM-fragment is rendered:
+As a result, the following DOM-fragment is rendered:
 ```html
 <div>
     <span>fritz2</span>
@@ -380,7 +380,7 @@ render {
 ```
 
 The `renderText` function is useful when long text has smaller dynamic parts. 
-Since only the smaller parts will change, the other parts must not be part of the mount-point:
+Since only the smaller parts will change, the other parts do not need to be part of the mount-point:
 
 ```kotlin
 render {
@@ -408,11 +408,11 @@ render {
     }
 }
 ```
-Of course the former could also have been written with `String`-templating instead of separate text-nodes.
+Of course, the latter could also have been written with `String`-templating instead of separate text-nodes.
 
 The important advantages of the dedicated `renderText` solution compared to the general `render` based solution are:
-- The `renderText` solution fits better to the *declarative* UI approach, as it better reflects the node structure
-and thus is better to read.
+- The `renderText` solution fits the *declarative* UI approach better, as it better reflects the node structure
+and thus is easier to read.
 - The mount-point encompasses a much smaller DOM-subtree, so it is more efficient.
 
 #### Reactive Rendering of Lists of Value Objects
@@ -446,7 +446,7 @@ As a result, the following DOM-fragment is rendered:
 </div>
 ```
 
-It is important to spot the main difference to the former render-functions: The store's data type is an (ordered)
+It is important to spot the main difference from the former render-functions: The store's data type is an (ordered)
 collection type, so its value consists of an arbitrary amount of elements of the same type. 
 An inherent property of equal types is that their UI-representation is also of the same type. `renderEach` supports
 this by describing only the UI-fragment for *one* item of the list with the `content` parameter.
@@ -456,7 +456,7 @@ mount-point.
 Another important aspect of handling the reactive rendering of `List`s is *performance*
 optimization.
 
-In order to gain some understanding for this technical aspect, consider the above example realized with the standard
+In order to gain some understanding of this technical aspect, consider the above example realized with the standard
 `render`-function:
 
 ```kotlin
@@ -535,7 +535,7 @@ As the identity is stable, the following properties hold for the rendered items:
 
 The latter is an important aspect to consider before the use of `renderEach` for entities. If you still need to reflect 
 changes to the data within an entity and want to apply precise rendering, use this application of `renderEach`, 
-but add additional mount-points inside the elements subtrees. You will learn about those in the 
+but add additional mount-points inside the elements' subtrees. You will learn about those in the 
 [chapter about store mapping](/docs/storemapping/#reactive-rendering-of-entity-lists-with-auto-mapped-element-store).
 
 Otherwise, it might be a better choice to stick to the default `renderEach` application relying on equality.
@@ -549,7 +549,7 @@ of each `Tag` for `class` and `id` by using the optional parameters of its facto
 ```kotlin
 render {
     div("some-static-css-class") {
-        button(id = "someId")
+        button(id = "someId") { }
     }
 }
 ```
@@ -563,7 +563,7 @@ Additionally, the `className`-function can be used to set static classes:
 render {
     div {
         className("some-static-css-class")
-        button(id = "someId")
+        button(id = "someId") { }
     }
 }
 ```
@@ -599,7 +599,7 @@ render {
             if (it) "enabled-css-class" 
             else "disabled-css-class"
         })
-        className(readonly.data.map { if(it) "readonly-csss-class" else "" })
+        className(readonly.data.map { if(it) "readonly-css-class" else "" })
         +"Some important content"
     }
 }
@@ -607,7 +607,7 @@ render {
 
 Keep in mind that the first value of a `Flow` might take some time to be consumed and applied to the `class` 
 attribute of a tag. This could lead to flicker effects, for example with floating elements which only become
-visible when activated. The following section explains how to overcome these effets.
+visible when activated. The following section explains how to overcome these effects.
 
 ### Avoid Flicker Effects With Reactive Styling
 
@@ -674,11 +674,11 @@ render {
 
 ### Handle large Class Strings
 
-CSS classes strings can become very long and may exceed the limit of a code line. This is especially true when working
-with utility based CSS frameworks like [tailwindcss](https://tailwindcss.com/).
+CSS class strings can become very long and may exceed the limit of a code line. This is especially true when working
+with utility-based CSS frameworks like [tailwindcss](https://tailwindcss.com/).
 
-For such situations you need to split up your string into feasible, shorter parts. For this use-case fritz2 offers 
-the dedicated function `joinClasses(vararg classes: String?): String`. This functions accepts an arbitrary 
+For such situations, you need to split up your string into feasible, shorter parts. For this use case, fritz2 offers 
+the dedicated function `joinClasses(vararg classes: String?): String`. This function accepts an arbitrary 
 amount of `String`s and concatenates them together taking care of the needed white spaces:
 ```kotlin
 // example uses tailwindcss classes
@@ -696,7 +696,7 @@ render {
 }
 ```
 
-Using this function, it is also possible to conditionally construct classes strings without having to do dangerous
+Using this function, it is also possible to conditionally construct class strings without having to do dangerous
 string concatenation:
 
 ```kotlin
@@ -715,8 +715,8 @@ val classes = joinClasses(
 
 ::: warning
 You may be tempted to use Kotlin's default [multiline strings](https://kotlinlang.org/docs/strings.html#multiline-strings),
-which is generally speaking totally ok. But be aware, that you have to deal with the correct handling of separating 
-white spaces by your own! This can be quite error-prone though:
+which is generally speaking totally ok. But be aware that you have to deal with the correct handling of separating 
+white spaces on your own! This can be quite error-prone though:
 ```kotlin
 """grid grid-rows-3 grid-cols-[auto_1fr] gap-1 p-4
    | text-base font-sans cursor-pointer rounded-md
@@ -726,9 +726,9 @@ white spaces by your own! This can be quite error-prone though:
 //                   lead to an error in appearance and might be hard to identify
 ```
 
-A better approach could be the `joinToString`-Method of collection types, but it is unlikely that you already have
+A better approach could be the `joinToString`-method of collection types, but it is unlikely that you already have
 those classes inside some collection, so you would have to create some collection in place first, which is quite
-expensive and ineffective.
+expensive and inefficient.
 :::
 
 ### Apply Attributes to Your UI: Reactive or Static
@@ -742,7 +742,7 @@ dynamic data coming from a `Flow`. When coming from a `Flow`, the attribute's va
 DOM whenever a new value appears on the `Flow`, no re-rendering required:
 
 ```kotlin
-val flowOfInts = ... // i.e. get it from a store
+val flowOfInts = ... // e.g. get it from a store
 
 render {
     input {
@@ -791,7 +791,7 @@ render {
 Sometimes it is important for an attribute to only appear if a certain condition is `true`. For example, some
 [ARIA](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA) properties like
 [aria-controls](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-controls) should
-preferably appear only if the dependent element exist. The `attr` functions for `Flows` behave in such a way - they
+preferably appear only if the dependent element exists. The `attr` functions for `Flows` behave in such a way - they
 only set an attribute if the value is *not* `null`. This behaviour can be used to achieve the desired effect:
 
 ```kotlin
@@ -821,7 +821,7 @@ render {
 
 As the first value of a `Flow` might appear some time after the DOM portion of some tag is already rendered, it is
 possible that the initial value of an attribute is not set or set with the wrong value. This could lead to
-further unwanted side effects if other behaviour or rendering is derived by those attributes. Think of a falsely
+further unwanted side effects if other behaviour or rendering is derived from those attributes. Think of a falsely
 enabled `disabled` attribute of an `input` element, for example.
 
 To immediately set any attribute, the respective attribute-method is simply called twice: First with the
@@ -830,7 +830,7 @@ static value to be set immediately, then with the `Flow` providing the dynamic v
 ```kotlin
 val disabled: Flow<Boolean> = ...
 
-attr("disabled", "false")
+attr("disabled", false)
 attr("disabled", disabled) // the first value of the `Flow` will override the static value set before.
 ```
 
@@ -893,7 +893,7 @@ val storedPerson = object : RootStore<Person>(Person(1, "Fritz", 42), job = Job(
     val age: Flow<Int> = data.map { it.age }
 
     // For now, just accept that this element will change the store's state.
-    // The concept of handlers is described in the next chapter "Creating Stores"
+    // The concept of handlers is described in the next chapter "Store Creation"
     val increaseAge = handle { state -> state.copy(age = state.age + 1) }
 }
 
@@ -932,14 +932,14 @@ This way, every change to the store's value exposed by its `data`-flow will only
 some relevant properties have changed.
 
 As the example only allows the changing of the `age`-property, which is *not* part of the static-parts, the `staticPart`
-flow will not emit a new value, so the mount-point will not re-render ist subtree.
+flow will not emit a new value, so the mount-point will not re-render its subtree.
 
 On the other hand, the `age`-property is exposed by some special data-flow `storedPerson.age`. This one will emit a
 new value on every change to the main model. The latter is realized by the `<button>`-tag below, which will trigger
 a [handler in the store](/docs/createstores/#custom-handler-in-depth) which increases the `Person.age`-property.
 
 As this value is atomic, we want to place the mount-point as deep into the static UI-part as possible. In this case,
-directly as text-node inside the `<dd>`-tag. This is quite *precise*, that's why we call this concept 
+directly as text-node inside the `<dd>`-tag. This is quite *precise*, which is why we call this concept 
 *precise rendering*.
 
 You can verify the two different behaviours of rendering in the example by clicking the [[Increase Age]]-button.
@@ -970,7 +970,7 @@ render {
 }
 ```
 
-As result the following DOM-fragment is rendered:
+As a result, the following DOM-fragment is rendered:
 ```html
 <div class="mount-point" data-mount-point="">
     <dl>
@@ -985,7 +985,7 @@ As result the following DOM-fragment is rendered:
 ```
 
 Since the preliminary `<dl>` tag groups all its child UI-elements, the *artificially* created
-`<div>`-tag as mount-point reference to the DOM is overhead. We can improve ths DOM structure by telling the 
+`<div>`-tag as mount-point reference to the DOM is overhead. We can improve this DOM structure by telling the 
 `render`-function to *use* an existing tag as mount-point reference instead of creating a dedicated one:
 
 ```kotlin
@@ -1031,7 +1031,7 @@ dl {
 ```
 :::
 
-In fact all `render*`-variants offer the `into` parameter, so this applies to `renderText` and `renderEach` too.
+In fact, all `render*`-variants offer the `into` parameter, so this applies to `renderText` and `renderEach` too.
 
 ### Structure UI
 
@@ -1053,7 +1053,7 @@ render {
 Of course, you can also use a subtype of `RenderContext`, like a `Tag`, as receiver if you want to limit the 
 usage of your component to this parent type.
 
-Using plain functions, it's also straight forward to parametrize your component:
+Using plain functions, it's also straightforward to parametrize your component:
 
 ```kotlin
 fun RenderContext.myOtherComponent(person: Person) {
@@ -1075,7 +1075,7 @@ calling the lambda in:
 
 ```kotlin
 // return an HTML element if you need it
-fun RenderContext.container(content: RenderContext.() -> Unit) {
+fun RenderContext.container(content: HtmlTag<HTMLDivElement>.() -> Unit) {
     div("container") {
         content()
     }
@@ -1090,7 +1090,7 @@ render {
 }
 ```
 
-Using `Div` as receiver type in the example above allows you to access the specific attributes and events of your
+Using `HtmlTag<HTMLDivElement>` as receiver type in the example above allows you to access the specific attributes and events of your
 container-element from your content-lambda. Use `RenderContext` where this is not necessary or intended.
 
 ### Inline Styles
@@ -1178,7 +1178,7 @@ fun main() {
 ```
 
 This of course only works in combination with a matching `index.html` in the `jsMain/resources`-folder, which is just a
-normal web-page. To set it up correctly,
+normal web page. To set it up correctly,
 1. there must be one HTML-tag as target reference; by default the `document.body` tag is used.
 2. the resulting js-artifact must be included as `<script>` tag beneath the static HTML.
 
@@ -1200,7 +1200,7 @@ normal web-page. To set it up correctly,
 
 The global `render` factory accepts a 
 `selector` string (see [querySelector](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector)), 
-or alternatively a [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement), 
+or alternatively an [HTMLElement](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement), 
 to select the target HTML-tag:
 
 ```kotlin

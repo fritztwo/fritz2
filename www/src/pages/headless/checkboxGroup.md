@@ -22,7 +22,7 @@ An option can be selected or deselected by clicking on that option or by pressin
 focused. Any number of options can be selected. The focus can be switched by using the standard browser mechanisms like
 [[Tab]] or [[Shift]] + [[Tab]] keys.
 
-It is therefore mandatory to specify a data stream or a store  of a `List<T>` as data binding via the `value` property.
+It is therefore mandatory to specify a data stream or a store of a `List<T>` as data binding via the `value` property.
 The component supports two-way data binding, i.e. it reflects selected elements from the outside by a `Flow<List<T>>`
 but also emits the updated selection to the outside by some `Handler`.
 
@@ -63,13 +63,13 @@ checkboxGroup<HTMLFieldSetElement, Newsletter>(tag = RenderContext::fieldset) {
 
 ## Styling the selected Option
 
-Since a headless component does not provide any styling, the component supports the user to react to the current
+Since a headless component does not provide any styling, the component supports the user in reacting to the current
 selection.
 
 Within the scope of the `checkboxGroupOption` factory, the component provides the boolean stream `selected`. This can be
 used to query whether this option is currently selected or not.
 
-A common pattern is to dynamically add or remove CSS classes. Of course also whole elements can be added or removed from
+A common pattern is to dynamically add or remove CSS classes. Of course, whole elements can be added or removed from
 the DOM depending on the state `selected`.
 
 ```kotlin
@@ -84,7 +84,7 @@ checkboxGroup<HTMLFieldSetElement, Newsletter>(tag = RenderContext::fieldset) {
                     else "border-gray-300"
                 })
             }
-            // render some Icon to support the visual "selected" impression only if option is selected
+            // render some icon to support the visual "selected" impression only if option is selected
             selected.render {
                 if (it) {
                     svg("h-5 w-5 text-indigo-600") {
@@ -100,7 +100,7 @@ checkboxGroup<HTMLFieldSetElement, Newsletter>(tag = RenderContext::fieldset) {
 
 ## Add Label and Description
 
-The CheckboxGroup can be labeled using `checkboxGroupLabel`, the individual options can be enriched per
+The CheckboxGroup can be labeled using `checkboxGroupLabel`, the individual options can be enriched via
 `checkboxGroupOptionLabel` and `checkboxGroupOptionDescription` with a label and some descriptions.
 
 ```kotlin
@@ -165,14 +165,14 @@ Clicking on an element created with ``checkboxGroupOptionToggle`` selects or des
 | Command                                    | Description                                                                                                                                                                     |
 |--------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | [[Space]] when an option-toggle is focused | Selects or deselects the corresponding option.                                                                                                                                  |
-| [[Tab]] / [[Shift]] + [[Tab]]              | Moves the focus to the next / previous element (if no other focusable element is added in between or other manual changes to the focus management of the browser is applied!)   |
+| [[Tab]] / [[Shift]] + [[Tab]]              | Moves the focus to the next / previous element (if no other focusable element is added in between or other manual changes to the focus management of the browser are applied!)   |
 
 ## API
 
 ### Summary / Sketch
 ```kotlin
 checkboxGroup<T>() {
-    val value: DatabindingPropert<List<T>>
+    val value: DatabindingProperty<List<T>>
 
     checkboxGroupLabel() { }
     checkboxGroupValidationMessages() {
@@ -196,7 +196,7 @@ Parameters: `classes`, `id`, `scope`, `tag`, `initialize`
 
 Default-Tag: `div`
 
-| Scope property | Typ                            | Description                                                          |
+| Scope property | Type                           | Description                                                          |
 |----------------|--------------------------------|----------------------------------------------------------------------|
 | `value`        | `DatabindingProperty<List<T>>` | Mandatory (two-way) data binding for any number of selected options. |
 
@@ -218,7 +218,7 @@ Parameters: `classes`, `scope`, `tag`, `initialize`
 
 Default-Tag: `div`
 
-| Scope property | Typ                                      | Description                                                           |
+| Scope property | Type                                     | Description                                                           |
 |----------------|------------------------------------------|-----------------------------------------------------------------------|
 | `msgs`         | `Flow<List<ComponentValidationMessage>>` | provides a data stream with a list of ``ComponentValidationMessage``s |
 
@@ -229,13 +229,13 @@ Available in the scope of: `checkboxGroup`
 
 Parameters:
 - `option: T`: Mandatory instance of an option that this block should handle.
-- `classes`, `scope`, `tag`, `initialize`
+- `classes`, `id`, `scope`, `tag`, `initialize`
 
 Default-Tag: `div`
 
-| Scope property | Typ             | Description                                                                                                                         |
+| Scope property | Type            | Description                                                                                                                         |
 |----------------|-----------------|-------------------------------------------------------------------------------------------------------------------------------------|
-| `selected`     | `Flow<Boolean>` | This data stream provides the selection state of its managed option: `true` the option is part of the selection, `false` elsewhere. |
+| `selected`     | `Flow<Boolean>` | This data stream provides the selection state of its managed option: `true` if the option is part of the selection, `false` otherwise.   |
 
 
 ### checkboxGroupOptionToggle

@@ -25,7 +25,7 @@ Sending a request is pretty straightforward:
 ```kotlin
 swapiApi.get("planets/$num").body()
 ```
-`body()` returns the body of the response as a `String`. Alternatively you can use the following methods to get 
+`body()` returns the body of the response as a `String`. Alternatively, you can use the following methods to get 
 different results:
 
 * `blob(): Blob`
@@ -38,13 +38,14 @@ module, which contains a few helper functions for easy interoperability
 with [`kotlinx.serialization`](https://kotlinlang.org/api/kotlinx.serialization/).
 
 If your request was not successful (`Response.ok` property returns `false` according to the
-[fetch](https://developer.mozilla.org/en-US/docs/Web/API/Response/ok) API).
+[fetch](https://developer.mozilla.org/en-US/docs/Web/API/Response/ok) API), no exception is thrown, so check `ok`
+or `status` of the `Response` yourself.
 
 The same works for `POST` and all other HTTP methods - just use different parameters for the body to send.
 
 The remote service is primarily designed for use in your `Store`'s `Handler`s when exchanging data with the backend. 
 
-Here is a short example which uses fritz2-[serialization](https://central.sonatype.com/artifact/dev.fritz2/serialization) 
+Here is a short example which uses the fritz2-[serialization](https://central.sonatype.com/artifact/dev.fritz2/serialization) 
 module to handle the returning JSON:
 ```kotlin
 @Serializable
@@ -174,7 +175,7 @@ val logging = object : Middleware {
 val myAPI = http("/myAPI").use(logging)
 ```
 
-You can add multiple Middlewares in one row with .use(mw1, mw2, mw3). The `enrichRequest` functions will be called from 
+You can add multiple Middlewares in one row with `.use(mw1, mw2, mw3)`. The `enrichRequest` functions will be called from 
 left to right (mw1, mw2, mw3), the `handleResponse` functions from right to left (mw3, mw2, mw1). 
 
 You can stop the processing of a Response by Middlewares further down the chain by returning `response.stopPropagation()`.
@@ -194,23 +195,23 @@ abstract class Authentication<P> : Middleware {
 }
 ```
 
-fritz2's authentication allows you to specify the data type of the current authenticated user (principal).
+fritz2's authentication allows you to specify the data type of the currently authenticated user (principal).
 This could be, for example:
 
 ```kotlin
 // This class holds the information of the principal currently authenticated
 @Lenses
 @Serializable
-data class Principal(val name: String, val roles: List<String> = emptyList()) {
+data class Principal(val name: String, val roles: List<String> = emptyList(), val token: String = "") {
     companion object
 }
 ```
 
 When you add this `Middleware` to your endpoint(s), it will intercept each response with status code unauthorized
-(401) or forbidden (403). You can change this by overwriting
+(401). You can change this by overriding
 
 ```kotlin
-override val statusCodesEnforcingAuthentication: List<Int> = listOf(401, 403, /* some more */)
+override val statusCodesEnforcingAuthentication: Set<Int> = setOf(401, 403, /* some more */)
 ```
 
 Whenever the authentication middleware receives such a response, it starts the client-side authentication process
@@ -328,5 +329,5 @@ If you have to access the current principal at any given point in time, you can 
 your Authentication.
 
 If the first request requires authentication, subsequent requests that use the same authentication middleware
-will wait for the working authentication process to finish. So make sure you always complete or cancel it and use
-a fresh endpoint within for remote requests required (login, get roles, etc.).
+will wait for the running authentication process to finish. So make sure you always complete or cancel it and use
+a fresh endpoint for the remote requests required within it (login, get roles, etc.).

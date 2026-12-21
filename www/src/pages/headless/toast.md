@@ -16,9 +16,9 @@ demoHeight: 28rem
 
 ## Basic Example
 
-In order to create a ``toast`` you first need to set up a container, that will act as a host for the toasts.
+In order to create a ``toast`` you first need to set up a container that will act as a host for the toasts.
 You can create such a container via the `toastContainer` factory with a *name* as parameter. The name defines the
-identity of the container, with acts as reference for the toasts. You also have to style the container in order to
+identity of the container, which acts as reference for the toasts. You also have to style the container in order to
 define the screen position in which the toasts should appear.
 
 ```kotlin
@@ -45,7 +45,7 @@ Do not forget to include a `portalRoot()`-call at the end of your initial `Rende
 
 ::: info
 Please note that the functionality of the headless toast component is intentionally limited.
-Consider using another component (e.g. [data collection](/headless/datacollection)) for more complex uses cases like
+Consider using another component (e.g. [data collection](/headless/datacollection/)) for more complex use cases like
 filtering or sorting the toast list, or displaying more complex data.
 :::
 
@@ -77,7 +77,7 @@ toast("important") {
 
 The time in milliseconds before the toast closes itself can be overridden via the `duration` parameter of the factory.
 
-By default every toast is closed after a specific time; if no duration is set a default value of `5000` milliseconds 
+By default, every toast is closed after a specific time; if no duration is set a default value of `5000` milliseconds 
 is used.
 
 ```kotlin
@@ -104,7 +104,7 @@ toast("default") {
 
     button {
         icon(
-            joinClasses = "w-4 h-4 text-primary-900",
+            classes = "w-4 h-4 text-primary-900",
             content = HeroIcons.x
         )
         clicks handledBy close // call close handler
