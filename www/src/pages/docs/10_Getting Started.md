@@ -77,14 +77,13 @@ project.tasks.matching { it is KotlinCompilationTask<*> || it.name.startsWith("k
 }
 ```
 
-### KSP incremental builds
+### Troubleshooting: lenses disappear after a rebuild
 
 :::info
-As of now, there may be issues with generated lenses being deleted after the first build.  
-This is due to an issue with KSP's incremental build feature not seeing any code on rebuild and thus deleting previously
-generated lenses.
+If generated lenses are deleted after the first build, KSP's incremental build may not see any code on rebuild and
+therefore remove the previously generated lenses.
 
-This can be mitigated by disabling KSP incremental builds in order to force lenses-generation on each build.  
+In that case, disable KSP incremental builds in order to force the lens generation on each build.  
 __Warning__: There may be a negative impact on performance in larger projects.
 :::
 

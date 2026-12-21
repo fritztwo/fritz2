@@ -365,7 +365,8 @@ Summing up, this special property allows the user to expose and manage their dat
 reduced boilerplate code.
 
 ```kotlin
-val name = storeOf("fritz2", job = Job())
+// inside a RenderContext, the store takes its job
+val name = storeOf("fritz2")
 
 inputField {
 
@@ -445,7 +446,7 @@ someComponent {
 }
 
 // ... or with dynamic content:
-val content = storeOf<String>(/* some initial value */, job = Job())
+val content = storeOf<String>(/* some initial value */)
 someComponent {
     label(content.data)
 }
