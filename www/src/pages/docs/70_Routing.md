@@ -33,13 +33,16 @@ To make this mechanism easier to use, we implemented two ways of handling routin
 
 You can easily create a new instance of `Router` by using the global `routerOf()` function. 
 There are currently three of them, one for each type of `Route`:
-* `routerOf(default: String): Router<String>` uses `StringRoute`
-* `routerOf(default: Map<String, String>): MapRouter` uses `MapRoute`
-* `<T> routerOf(default: Route<T>): Router<T>` uses your custom implementation of the `Route` interface
+* `routerOf(default: String, job: Job): Router<String>` uses `StringRoute`
+* `routerOf(default: Map<String, String>, job: Job): MapRouter` uses `MapRoute`
+* `<T> routerOf(default: Route<T>, job: Job): Router<T>` uses your custom implementation of the `Route` interface
+
+The `job` defines how long the router lives. A router usually lives as long as the whole application, so it is
+typically created once with a new `Job()`, as in the following examples.
 
 Routing is straightforward using simple `String`s by `StringRoute`:
 ```kotlin
-val router = routerOf("welcome")
+val router = routerOf("welcome", Job())
 
 render {
     section {
@@ -59,7 +62,7 @@ render {
 In bigger web-apps often need additional routing information when navigating to another site.
 Here, use the `MapRouter` instead of the string router:
 ```kotlin
-val router = routerOf(mapOf("page" to "welcome", "foo" to "bar"))
+val router = routerOf(mapOf("page" to "welcome", "foo" to "bar"), Job())
 
 render {
     section {
@@ -99,7 +102,7 @@ class SetRoute(override val default: Set<String>) : Route<Set<String>> {
     override fun serialize(route: Set<String>): String = route.joinToString(separator)
 }
 
-val router = routerOf(SetRoute(setOf("welcome")))
+val router = routerOf(SetRoute(setOf("welcome")), Job())
 
 fun main() {
     render {
@@ -137,7 +140,7 @@ This lets you create custom handlers inside your router to improve internal stat
 If you want to change your current route (e.g. when an event fires), 
 you can do so by calling the predefined handler `navTo`: 
 ```kotlin
-val router = routerOf("welcome")
+val router = routerOf("welcome", Job())
 
 render {
     button {

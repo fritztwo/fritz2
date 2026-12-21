@@ -182,7 +182,7 @@ class WebSocketTests {
 
             init {
                 val store = this
-                runWithJob { syncWith(store, socket) }
+                WithJob(job, ::errorHandler).run { syncWith(store, socket) }
             }
         }
 

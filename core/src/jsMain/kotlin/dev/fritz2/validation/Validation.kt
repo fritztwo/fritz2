@@ -25,9 +25,9 @@ import kotlinx.coroutines.flow.*
  * [ValidationTrigger] to customize this, e.g. [skipInitialState] to restore the behaviour of the former
  * class-based store:
  * ```kotlin
- * val person: ValidatingStore<Person, Unit, Message> = validatingStoreOf(Person(), Person.validate)
- *
  * render {
+ *     // uses the job of the RenderContext
+ *     val person: ValidatingStore<Person, Unit, Message> = validatingStoreOf(Person(), Person.validate)
  *     person.messages.renderEach { message -> p { +message.text } }
  * }
  * ```
@@ -225,20 +225,21 @@ private class DefaultValidatingStore<D, T, M>(
  *
  * ```kotlin
  * val store: ValidatingStore<Person, Unit, Message> =
- *     validatingStoreOf(Person(), Person.validate, ValidationTrigger.onEachChange(Unit).skipInitialState())
+ *     validatingStoreOf(Person(), Person.validate, ValidationTrigger.onEachChange(Unit).skipInitialState(), job)
  * ```
  *
  * @param initialData first current value of this [Store]
  * @param validation [Validation] used by [ValidatingStore.messages] and [ValidatingStore.validate]
  * @param trigger defines when the automatic validation runs and with which metadata
- * @param job Job to be used by the [Store]
+ * @param job Job to be used by the [Store], it defines how long the [Store] lives. Inside a [WithJob]-context like a
+ *   [RenderContext], use the overload on [WithJob], which takes the job of the context.
  * @param id id of this [Store]. Ids of [SubStore]s will be concatenated.
  */
 fun <D, T, M> validatingStoreOf(
     initialData: D,
     validation: Validation<D, T, M>,
     trigger: ValidationTrigger<D, T>,
-    job: Job = Job(),
+    job: Job,
     id: String = Id.next(),
 ): ValidatingStore<D, T, M> = DefaultValidatingStore(initialData, validation, trigger, job, id)
 
@@ -247,20 +248,21 @@ fun <D, T, M> validatingStoreOf(
  *
  * ```kotlin
  * val store: ValidatingStore<Person, Progress, Message> =
- *     validatingStoreOf(Person(), Person.validate, Progress.Address)
+ *     validatingStoreOf(Person(), Person.validate, Progress.Address, job)
  * ```
  *
  * @param initialData first current value of this [Store]
  * @param validation [Validation] used by [ValidatingStore.messages] and [ValidatingStore.validate]
  * @param metadata metadata used by the automatic validation
- * @param job Job to be used by the [Store]
+ * @param job Job to be used by the [Store], it defines how long the [Store] lives. Inside a [WithJob]-context like a
+ *   [RenderContext], use the overload on [WithJob], which takes the job of the context.
  * @param id id of this [Store]. Ids of [SubStore]s will be concatenated.
  */
 fun <D, T, M> validatingStoreOf(
     initialData: D,
     validation: Validation<D, T, M>,
     metadata: T,
-    job: Job = Job(),
+    job: Job,
     id: String = Id.next(),
 ): ValidatingStore<D, T, M> =
     validatingStoreOf(initialData, validation, ValidationTrigger.onEachChange(metadata), job, id)
@@ -270,22 +272,23 @@ fun <D, T, M> validatingStoreOf(
  * of the reactive [metadata].
  *
  * ```kotlin
- * val progress: Store<Progress> = storeOf(Progress.Core)
+ * val progress: Store<Progress> = storeOf(Progress.Core, job)
  * val store: ValidatingStore<Person, Progress, Message> =
- *     validatingStoreOf(Person(), Person.validate, progress.data)
+ *     validatingStoreOf(Person(), Person.validate, progress.data, job)
  * ```
  *
  * @param initialData first current value of this [Store]
  * @param validation [Validation] used by [ValidatingStore.messages] and [ValidatingStore.validate]
  * @param metadata [Flow] of metadata; each new value triggers a validation
- * @param job Job to be used by the [Store]
+ * @param job Job to be used by the [Store], it defines how long the [Store] lives. Inside a [WithJob]-context like a
+ *   [RenderContext], use the overload on [WithJob], which takes the job of the context.
  * @param id id of this [Store]. Ids of [SubStore]s will be concatenated.
  */
 fun <D, T, M> validatingStoreOf(
     initialData: D,
     validation: Validation<D, T, M>,
     metadata: Flow<T>,
-    job: Job = Job(),
+    job: Job,
     id: String = Id.next(),
 ): ValidatingStore<D, T, M> =
     validatingStoreOf(initialData, validation, ValidationTrigger.onEachChange(metadata), job, id)
@@ -294,18 +297,19 @@ fun <D, T, M> validatingStoreOf(
  * Creates a [ValidatingStore] without metadata, which validates its initial state and every change.
  *
  * ```kotlin
- * val store: ValidatingStore<Person, Unit, Message> = validatingStoreOf(Person(), Person.validate)
+ * val store: ValidatingStore<Person, Unit, Message> = validatingStoreOf(Person(), Person.validate, job)
  * ```
  *
  * @param initialData first current value of this [Store]
  * @param validation [Validation] used by [ValidatingStore.messages] and [ValidatingStore.validate]
- * @param job Job to be used by the [Store]
+ * @param job Job to be used by the [Store], it defines how long the [Store] lives. Inside a [WithJob]-context like a
+ *   [RenderContext], use the overload on [WithJob], which takes the job of the context.
  * @param id id of this [Store]. Ids of [SubStore]s will be concatenated.
  */
 fun <D, M> validatingStoreOf(
     initialData: D,
     validation: Validation<D, Unit, M>,
-    job: Job = Job(),
+    job: Job,
     id: String = Id.next(),
 ): ValidatingStore<D, Unit, M> =
     validatingStoreOf(initialData, validation, ValidationTrigger.onEachChange(Unit), job, id)

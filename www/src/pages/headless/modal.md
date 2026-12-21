@@ -17,7 +17,9 @@ demoHeight: 28rem
 ## Basic Example
 
 To create a modal dialog, the `modal` factory function must be called. Since this does not render anything per se, it
-does not get any of the standard parameters as a big exception. The topmost visible structure is created by
+does not get any of the standard parameters as a big exception. Called within a `RenderContext`, the modal uses the
+job of that context, so it ends together with the surrounding content, e.g. on re-rendering. Outside of a
+`RenderContext`, pass the job explicitly by `modal(job) { … }`. The topmost visible structure is created by
 `modalPanel` factory function. Within its scope, the complete content of the modal window including the so-called
 overlay area (`modalOverlay`) is created.
 
@@ -164,6 +166,45 @@ modal {
 }
 ```
 
+## Waiting for a Result
+
+A modal can also be shown from a `suspend` function that waits until the user has decided. There is no surrounding
+`RenderContext` here, so the function creates its own job and cancels it as soon as the result is there. Cancelling
+the job also removes the modal: the data binding ends together with the job, and the modal removes itself from the
+DOM when its data binding ends. Without cancelling, each call would leave a modal behind whose connections never end.
+
+```kotlin
+suspend fun askUser(question: String): Boolean {
+    val job: Job = Job()
+    val answer: CompletableDeferred<Boolean> = CompletableDeferred()
+
+    modal(job) {
+        openState(storeOf(true, job))
+        modalPanel {
+            p { +question }
+            button {
+                type("button")
+                +"Yes"
+                clicks handledBy { answer.complete(true) }
+            }
+            button {
+                type("button")
+                +"No"
+                clicks handledBy { answer.complete(false) }
+            }
+        }
+    }
+
+    try {
+        return answer.await()
+    } finally {
+        job.cancel() // ends all connections of the modal and removes it, also if the caller is cancelled
+    }
+}
+```
+
+`modal(Job())` compiles as well, but leaves the modal and its connections behind after each call.
+
 ## Mouse Interaction
 
 By default, no mouse interaction is supported through the modal dialog. Typically, within the modal dialog there should
@@ -202,7 +243,7 @@ modal() {
 
 ### modal
 
-Parameters: **no**
+Parameters: `id` and, only outside of a `RenderContext`, a mandatory `job`, which defines how long the modal lives.
 
 Default-Tag: No tag is rendered!
 

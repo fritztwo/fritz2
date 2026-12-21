@@ -2,6 +2,7 @@ package dev.fritz2.examples.routing
 
 import dev.fritz2.core.*
 import dev.fritz2.routing.routerOf
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.map
 
 object Pages {
@@ -18,7 +19,7 @@ object Roles {
 
 fun main() {
 
-    val router = routerOf(mapOf("page" to Pages.home))
+    val router = routerOf(mapOf("page" to Pages.home), Job())
 
     render("#target") {
         div {
