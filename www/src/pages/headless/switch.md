@@ -22,7 +22,8 @@ component via the ``value`` property.
 The current status can be queried via the ``enabled`` data stream.
 
 ```kotlin
-val switchState = storeOf(false, job = Job())
+// inside a RenderContext, the store takes its job
+val switchState = storeOf(false)
 
 switch {
     value(switchState)
@@ -69,7 +70,7 @@ block `switchValidationMessages` that is only rendered when there are some messa
 within its scope as a data stream `msgs`.
 
 ```kotlin
-val switchState = storeOf(false, job = Job())
+val switchState = storeOf(false)
 
 switch {
     value(switchState)

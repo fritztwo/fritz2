@@ -43,7 +43,9 @@ val entries = listOf(
     MenuEntry("Move", HeroIcons.share),
 )
 
-val action = storeOf("", job = Job())
+
+// inside a RenderContext, the store takes its job
+val action = storeOf("")
 
 menu {
     menuButton {
@@ -107,7 +109,7 @@ val entries = listOf(
     MenuEntry("Encrypt", HeroIcons.key)
 )
 
-val action = storeOf("", job = Job())
+val action = storeOf("")
 
 menu {
     menuButton { /* ... */ }

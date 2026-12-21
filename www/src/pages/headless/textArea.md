@@ -21,7 +21,8 @@ binding named `value` has to be initialized.
 Furthermore, the actual input element must be created using `textareaTextfield`.
 
 ```kotlin
-val name = storeOf("", job = Job())
+// inside a RenderContext, the store takes its job
+val name = storeOf("")
 
 textArea {
     value(name)
@@ -40,7 +41,7 @@ If the HTML `label` tag is used for the label (by default), a mouse click on the
 focused.
 
 ```kotlin
-val name = storeOf("", job = Job())
+val name = storeOf("")
 
 textArea {
     value(name)

@@ -96,9 +96,9 @@ render {
 To see a complete example of this, visit our 
 [remote example](/examples/remote).
 
-In the real world, instead of creating the JSON manually, better use 
-[kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization).
-Get inspired by our [masterdetail example](/examples/masterdetail).
+The example above decodes the response with
+[kotlinx.serialization](https://github.com/Kotlin/kotlinx.serialization) by the `serialization` module of fritz2.
+For a larger application doing the same, get inspired by our [masterdetail example](/examples/masterdetail).
 
 
 You can easily set up your local webpack dev server to proxy services (avoid CORS, etc.) when developing locally.

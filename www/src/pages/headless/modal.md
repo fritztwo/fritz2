@@ -29,7 +29,8 @@ upcoming event, e.g. by clicking on a button.
 Closing is usually triggered within the modal dialog. The scope of `modal` provides the `close` handler for this task.
 
 ```kotlin
-val toggle = storeOf(false, job = Job())
+// inside a RenderContext, the store takes its job
+val toggle = storeOf(false)
 
 button {
     +"Open"

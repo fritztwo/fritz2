@@ -31,7 +31,7 @@ session.messages.body handledBy {
     window.alert("Server said: $it")
 }
 
-// sending messages to server
+// sending messages to server: `send` is a suspend function, so call it from a coroutine, e.g. inside a handler
 session.send("Hello")
 ```
 
@@ -50,7 +50,8 @@ More information regarding the connection status is provided by the `Session` as
 * `opens: Flow<Event>`
 * `closes: Flow<CloseEvent>`
 
-When you're done, close the session client-side. Supplying a code and a reason is optional.
+When you're done, close the session client-side. Supplying a code and a reason is optional. Like `send`, `close` is a
+suspend function.
 ```kotlin
 session.close(reason = "finished")
 ```

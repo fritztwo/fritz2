@@ -44,7 +44,8 @@ If the entries change, you must re-render the whole component.
 ```kotlin
 // some domain type for this example, a collection to choose from, and an external store
 val characters = listOf("Luke", "Leia", "Han",)
-val bestCharacter = storeOf("Luke", job = Job())
+// inside a RenderContext, the store takes its job
+val bestCharacter = storeOf("Luke")
 
 listbox<String> {
     // set up (two-way) data binding
@@ -114,7 +115,7 @@ val characters = listOf(
     "Han" to false
 )
     
-val bestCharacter = storeOf("Luke", job = Job())
+val bestCharacter = storeOf("Luke")
     
 listbox<String> {
     value(bestCharacter)

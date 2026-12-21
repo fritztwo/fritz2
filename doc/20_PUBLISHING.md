@@ -18,8 +18,9 @@ as GitHub repository secrets. Below you can find a guide on how to obtain these 
 > Note: The `snapshot`-version of the website is hosted via GitHub pages in _this_ repository, so no additional secrets
 > are needed for that.  
 > The `release`-version of the website is hosted via GitHub pages in the
-> [fritz2-web](https://github.com/jwstegemann/fritz2-web) repository, so an additional secret (`FRITZ2_WEB_TOKEN`) is
-> needed for that. It is a personal access token with write access to the `fritz2-web` repository.
+> [fritztwo/website](https://github.com/fritztwo/website) repository, so an additional secret (`RELEASE_WEBSITE_TOKEN`)
+> is needed for that. It is a personal access token with write access to the `fritztwo/website` repository
+> (see [Website](30_WEBSITES.md)).
 
 ## Obtaining Credentials
 

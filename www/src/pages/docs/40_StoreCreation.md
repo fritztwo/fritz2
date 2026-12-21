@@ -99,12 +99,12 @@ val storedInterests = object : RootStore<List<Interest>>(emptyList(), job = Job(
 
 Of course, it is also possible to declare a class and create the object later:
 ```kotlin
-class InterestsStore(initial: List<Interest> = emptyList()) : RootStore<List<Interest>>(initial, job = Job()) {
+class InterestsStore(job: Job, initial: List<Interest> = emptyList()) : RootStore<List<Interest>>(initial, job) {
     // fill with custom functionality
 }
 
-// use it
-val storedInterests = InterestsStore()
+// use it: the caller decides how long the store lives
+val storedInterests = InterestsStore(Job())
 ```
 
 :::info
@@ -253,17 +253,18 @@ have a look at the [official documentation](https://kotlinlang.org/docs/flow.htm
 As you have already learned from the [overview](#custom-handler), it often makes sense to write custom
 handlers for a dedicated task.
 
-There are three different variants of handler factories available which differ in the number of parameters available
-in the handle expression:
+There are four different variants of handler factories available which differ in the number of parameters available
+in the handle expression and in what they do with the state:
 
 | Factory                        | Parameters in handle-expression | Use case                                                                                                                                                                                                                                  |
 |--------------------------------|---------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `Store<T>.handle<Unit>`        | `state: T`                      | New state can only be generated from the old one or some external source. There is no information from the event source available. Typical use cases are resetting to initial state or clearing the store.                                |
 | `Store<T>.handle<A>`           | `state: T`, `action: A`         | New state can be based upon information passed from the event source. Typical use cases are updating some part of the overall state or adding or dropping a list item. The default handler `update` uses this, where its `A` is a `T`.    |
 | `Store<T>.handleAndEmit<A, E>` | `state: T`, `action: A`         | New state can be based upon information passed from the event source. Typical use cases are updating some part of the overall state or adding or dropping a list item. This handler is a `Flow` itself, on which one can `emit` some value `E`. |
+| `Store<T>.handleOnlyEmit<A, E>` | `state: T`, `action: A` (or only `state: T` for `Unit`) | Never changes the state, but `emit`s some value `E` derived from the state and the action. Typical use cases are passing the current state on to some further workflow, e.g. a confirmation dialog, before the store gets updated. |
 
-We will look at the first two of them here; the [emitting-handler](#emittinghandler---observer-pattern-for-handlers) 
-is a rather advanced topic and will be covered in another section.
+We will look at the first two of them here; the [emitting-handlers](#emittinghandler---observer-pattern-for-handlers) 
+are a rather advanced topic and will be covered in another section.
 
 Have a look at our [nested model](/examples/masterdetail) example as well.
 
@@ -937,6 +938,34 @@ To see a complete example, visit our
 [validation example](/examples/validation) which uses connected
 stores and validates a `Person` before adding it to a list of `Person`s.
 
+#### Emitting without changing the state
+
+Sometimes a handler should only pass something on, but must not change the state of its store, e.g. because the
+store should only be updated with the final result of a longer workflow. Of course, you could write such a handler
+with `handleAndEmit` and return the unchanged state, but forgetting this once leads to errors that are hard to find.
+Use `handleOnlyEmit` instead: its expression returns `Unit`, so it cannot change the state by design.
+
+```kotlin
+object CartStore : RootStore<Cart>(Cart(), job = Job()) {
+
+    // passes the current cart on to a confirmation dialog, the state stays unchanged
+    val checkout: EmittingHandler<Unit, Cart> = handleOnlyEmit { cart ->
+        emit(cart)
+    }
+
+    // the same with an action: the state and the action are available
+    val checkoutWithVoucher: EmittingHandler<String, Cart> = handleOnlyEmit { cart, voucher ->
+        emit(cart.copy(voucher = voucher))
+    }
+
+    // only the final result updates the store
+    val order: Handler<Cart> = handle { _, confirmed -> confirmed.copy(ordered = true) }
+}
+```
+
+The dialog receives the cart from `checkout` and only calls `order` once the user has confirmed. Until then, no other
+handler or rendering sees an intermediate state.
+
 ### React to Changes Inside the Store Itself - Skip Initial Data
 
 If you need a handler's code to be executed whenever the model is changed, use the `drop(1)` function on the store's 
@@ -988,9 +1017,9 @@ e.g. into a `RenderContext`, where the connections then survive each re-renderin
 For other stores, e.g. an object implementing a `Store` interface by delegation, which is no `RootStore` and
 therefore has no `handledBy` on its own, create the `WithJob`-context explicitly by `WithJob(job)` as well:
 ```kotlin
-object PersonStore : Store<Person> by storeOf(Person(), job = Job()) {
+object PersonStore : Store<Person> by storeOf(Person(0, "", emptyList()), job = Job()) {
     init {
-        WithJob(job).run { flowOf(Person("Chris")) handledBy update }
+        WithJob(job).run { flowOf(Person(1, "Chris", emptyList())) handledBy update }
         //      ^^^
         //      the job of the store: the connection lives as long as the store
     }
