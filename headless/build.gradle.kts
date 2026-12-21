@@ -9,7 +9,7 @@ plugins {
 
 kotlin {
     jvm()
-    js(IR).browser {
+    js().browser {
         testTask {
             useKarma {
 //                useSafari()

@@ -8,7 +8,7 @@ plugins {
 
 kotlin {
     jvm()
-    js(IR).browser {
+    js().browser {
         testTask {
             //running test-server in background
             dependsOn(":test-server:start")
@@ -31,8 +31,6 @@ kotlin {
         commonTest {
             dependencies {
                 implementation(libs.kotlin.test)
-                implementation(libs.kotlin.test.common)
-                implementation(libs.kotlin.test.annotations.common)
             }
         }
         jsMain {
