@@ -5,15 +5,13 @@ type: article
 title: fritz2 1.0 - The long road to "done".
 description: "After seven years, 22 release candidates and a fundamental rethinking of what a component is, fritz2 has
 reached version 1.0. We look back on where we came from, what we learned on the way, and what comes next."
-date: 2026-12-11
+date: 2026-12-25
 author: Lysander
 readtime: 8
 teaser: true
 ---
 
 ![fritz2 1.0](/img/fritz2-1-0.jpg)
-
-<!-- TODO: set date to the actual release day -->
 
 ## TL;DR
 
