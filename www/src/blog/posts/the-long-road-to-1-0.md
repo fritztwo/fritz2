@@ -134,8 +134,6 @@ And it is used: the insurance company where everything began today runs **dozens
 built on fritz2, plus backend services sharing fritz2 validation. Other organizations use it in production, too. The
 original dream of one language across the whole stack has become everyday reality.
 
-<!-- OPTIONAL: a short statement from a long-time user (e.g. a team at the insurance company) could go here -->
-
 ## Thank you
 
 fritz2 would not exist without **Jens Stegemann** ([@jwstegemann](https://github.com/jwstegemann)) and
