@@ -123,8 +123,6 @@ Version 1.0 does not mean fritz2 is finished. It means:
 - **Binary compatibility is checked** on every build, as it has been since RC8.
 - **fritz2 is production-proven**, which brings us to the next point.
 
-<!-- TODO: check wording of the stability promise with the team -->
-
 ## fritz2 today
 
 When fritz2 started, there were few alternatives for writing web frontends in Kotlin. Today the ecosystem is much
