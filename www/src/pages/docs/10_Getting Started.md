@@ -163,7 +163,7 @@ repositories {
     maven("https://central.sonatype.com/repository/maven-snapshots/") // new repository here
 }
 
-val fritz2Version = "1.0-SNAPSHOT" // set the newer snapshot version here
+val fritz2Version = "1.1-SNAPSHOT" // set the newer snapshot version here
 ```
 
 If you encounter any problems with these snapshot-versions, please
