@@ -17,14 +17,14 @@
     "build": "npm run clean && run-s build:*"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy": "^3.2.0",
     "@11ty/eleventy-navigation": "^1.0.5",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/typography": "^0.5.20",
     "eleventy-plugin-heroicons": "^2.1.5",
-    "markdown-it": "^14.3.3",
-    "markdown-it-anchor": "^10.1.0",
+    "markdown-it": "^14.4.1",
+    "markdown-it-anchor": "^10.1.1",
     "markdown-it-container": "^4.0.0",
     "markdown-it-imsize": "^2.0.1",
     "markdown-it-kbd": "^3.0.2",
